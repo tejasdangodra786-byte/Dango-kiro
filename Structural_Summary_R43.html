@@ -3,40 +3,341 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rorschach (Exner CS) — Structural Summary, In-Depth (R = 43)</title>
+<title>Rorschach Structural Summary — In-Depth (R = 43) | Exner's Comprehensive System</title>
 <style>
-  :root{--ink:#16202c;--mut:#5b6b7e;--acc:#1f6feb;--acc2:#0b7a4b;--acc3:#7a2fb5;--line:#d3dbe4;--soft:#f3f6fa;--warn:#c98a00;--bad:#b42318;}
-  *{box-sizing:border-box;}
-  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);margin:0;font-size:13px;line-height:1.5;}
-  .wrap{max-width:1000px;margin:0 auto;padding:28px 24px 60px;}
-  h1{font-size:24px;margin:0 0 4px;}
-  h2{font-size:17px;margin:24px 0 8px;color:#fff;background:var(--acc);padding:5px 10px;border-radius:5px;}
-  h2.g{background:var(--acc2);} h2.p{background:var(--acc3);}
-  .lead{color:var(--mut);font-size:12px;}
-  .v{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:8px 12px;margin:9px 0;}
-  .v h3{margin:0 0 4px;font-size:14.5px;color:var(--acc2);}
-  .v p{margin:3px 0;}
-  .lab{font-weight:700;color:#0f1722;}
-  .ex{background:var(--soft);border-radius:5px;padding:5px 9px;margin-top:5px;font-size:12.3px;}
-  code{background:var(--soft);padding:1px 5px;border-radius:4px;}
-  .box{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:9px 13px;margin:12px 0;font-size:12.3px;}
-  .box.red{border-left-color:var(--bad);}
-  .box ul,.box ol{margin:3px 0 3px 18px;padding:0;}
-  .small{font-size:11.3px;color:var(--mut);}
-  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px;}
-  th,td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top;}
-  th{background:var(--soft);}
-  td.n{text-align:center;}
-  @media print{body{font-size:10.4px;}.wrap{padding:0 6mm;max-width:none;}h2{page-break-after:avoid;}.v,tr{page-break-inside:avoid;}@page{size:A4;margin:10mm;}.noprint{display:none;}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fce4ec 0%, #e8eaf6 25%, #e0f7fa 50%, #f3e5f5 75%, #fff8e1 100%);
+  background-attachment: fixed;
+  color: #2d3436;
+  line-height: 1.7;
+  padding: 20px;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.92);
+  border-radius: 20px;
+  padding: 50px 60px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 0 0 1px rgba(255,255,255,0.5);
+  backdrop-filter: blur(10px);
+}
+.header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.header h1 {
+  color: #fff;
+  font-size: 2.4em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+.header h2 {
+  color: rgba(255,255,255,0.9);
+  font-size: 1.3em;
+  font-weight: 400;
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+.author-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: #fff;
+  padding: 8px 24px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1em;
+  margin-top: 20px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(238,90,36,0.3);
+  letter-spacing: 1px;
+}
+.notice-box {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  border-left: 5px solid #fdcb6e;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 30px 0;
+  font-size: 0.95em;
+}
+.notice-box strong { color: #e17055; }
+.caution-box {
+  background: linear-gradient(135deg, #ffcccc, #ffe0e0);
+  border-left: 5px solid #e74c3c;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 20px 0;
+  font-size: 0.95em;
+}
+.caution-box::before {
+  content: "CAUTION: ";
+  font-weight: 700;
+  color: #c0392b;
+}
+.tip-box {
+  background: linear-gradient(135deg, #d4efdf, #abebc6);
+  border-left: 5px solid #27ae60;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 20px 0;
+  font-size: 0.95em;
+}
+.tip-box::before {
+  content: "TIP: ";
+  font-weight: 700;
+  color: #1e8449;
+}
+.remember-box {
+  background: linear-gradient(135deg, #d6eaf8, #aed6f1);
+  border-left: 5px solid #2980b9;
+  border-radius: 10px;
+  padding: 20px 25px;
+  margin: 20px 0;
+  font-size: 0.95em;
+}
+.remember-box::before {
+  content: "REMEMBER: ";
+  font-weight: 700;
+  color: #1a5276;
+}
+h2 {
+  color: #6c5ce7;
+  font-size: 1.8em;
+  margin-top: 50px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #dfe6e9;
+  position: relative;
+}
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(to right, #6c5ce7, #a29bfe);
+}
+h3 {
+  color: #e17055;
+  font-size: 1.4em;
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+h4 {
+  color: #00b894;
+  font-size: 1.15em;
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+h5 {
+  color: #636e72;
+  font-size: 1.05em;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+p { margin-bottom: 12px; }
+ul, ol {
+  margin: 10px 0 15px 25px;
+}
+li { margin-bottom: 8px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+th {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: #fff;
+  padding: 14px 18px;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 12px 18px;
+  border-bottom: 1px solid #eee;
+}
+tr:nth-child(even) { background: #f8f9ff; }
+tr:hover { background: #eef2ff; }
+code {
+  background: #f1f2f6;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  color: #e74c3c;
+}
+.coding-example {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid #f8b500;
+}
+.coding-example h5 {
+  color: #d63031;
+  margin-top: 0;
+}
+.section-icon {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 40px;
+  color: #fff;
+  font-weight: 700;
+  margin-right: 12px;
+  font-size: 1.1em;
+  vertical-align: middle;
+}
+.toc {
+  background: linear-gradient(135deg, #f5f7fa, #e8ecf1);
+  border-radius: 14px;
+  padding: 30px 40px;
+  margin: 30px 0;
+}
+.toc h3 { color: #6c5ce7; margin-top: 0; }
+.toc ol { counter-reset: toc-counter; list-style: none; padding-left: 0; }
+.toc ol li {
+  counter-increment: toc-counter;
+  padding: 8px 0;
+  border-bottom: 1px dashed #ddd;
+}
+.toc ol li::before {
+  content: counter(toc-counter) ". ";
+  font-weight: 700;
+  color: #6c5ce7;
+}
+.toc ol li a {
+  color: #2d3436;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.toc ol li a:hover { color: #6c5ce7; }
+.step-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 10px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+  font-size: 1.3em;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(102,126,234,0.3);
+}
+.inkblot-decoration {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 3em;
+  opacity: 0.3;
+}
+.formula-box {
+  background: #f8f9fa;
+  border: 2px dashed #6c5ce7;
+  border-radius: 10px;
+  padding: 15px 25px;
+  margin: 15px 0;
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  font-size: 1.1em;
+}
+.footer {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  margin-top: 50px;
+  color: #fff;
+}
+.footer .author-badge {
+  font-size: 1.2em;
+  padding: 12px 30px;
+}
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+@media (max-width: 768px) {
+  .container { padding: 20px; }
+  .grid-2col { grid-template-columns: 1fr; }
+  .header h1 { font-size: 1.6em; }
+}
+
+.v{background:#fff;border:1px solid #e3e6f5;border-left:5px solid #6c5ce7;border-radius:12px;padding:14px 22px;margin:18px 0;box-shadow:0 2px 12px rgba(0,0,0,0.04);}
+.v h3{margin-top:0;margin-bottom:8px;font-size:1.2em;}
+.v p{margin-bottom:8px;}
+.lab{font-weight:700;color:#6c5ce7;}
+.ex{background:#f8f9ff;border-radius:8px;padding:8px 14px;margin-top:8px;font-size:0.95em;}
+.small{font-size:0.85em;color:#636e72;}
+.lead{color:#636e72;}
+td.n{text-align:center;}
+.rec{display:inline-block;background:#6c5ce7;color:#fff;border-radius:20px;padding:2px 12px;font-weight:700;font-size:0.9em;}
+@media print{body{background:#fff;padding:0;font-size:11px;}.container{box-shadow:none;padding:10px;max-width:none;}.header::before{display:none;}.v,tr{page-break-inside:avoid;}h2{page-break-after:avoid;}@page{size:A4;margin:10mm;}.noprint{display:none;}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>Rorschach — Structural Summary, In-Depth (R = 43)</h1>
-<p class="lead">Every entry of the Structural Summary for this protocol: what it is, how it was calculated from your tallies, the result, what it tells, and how it reads in this record. Formulas follow Exner’s Comprehensive System workbook (5th ed.). Interpretive notes are study notes in original wording and are provisional until the data checks below are resolved.</p>
-<div class="box noprint"><b>PDF:</b> open in a browser, then Print, then Save as PDF (A4). Print styling included.</div>
+<div class="container">
+<div class="header">
+<h1>RORSCHACH INKBLOT TEST<br>Structural Summary &mdash; In-Depth (R = 43)</h1>
+<h2>Exner's Comprehensive System (CS)</h2>
+<div class="author-badge">MADE BY TEJAS DANGODRA</div>
+</div>
 
-<div class="box red">
+<div class="notice-box">
+<strong>PURPOSE:</strong> This document is the <strong>complete Structural Summary</strong> for the protocol in your handwritten sheet. For every entry it shows what the variable is, how it was calculated from your tallies, the result, what it tells, and how it reads in this record. Formulas, tables and cut-offs follow the Exner Workbook (5th ed.); norm means are from workbook Table 13 (600 nonpatient adults).<br><br>
+<strong>Note:</strong> interpretive statements are provisional until the data checks in the red box are resolved. Formulas and cut-offs are exact; the interpretive text is a study aid, not a clinical report.
+</div>
+
+<div class="toc">
+<h3>Table of Contents</h3>
+<ol>
+<li><a href="#how">How the Structural Summary is built</a></li>
+<li><a href="#secA">Upper section &mdash; frequencies from the sheet</a></li>
+<li><a href="#secB">Core section &mdash; resources, controls, stress tolerance</a></li>
+<li><a href="#secC">Ideation section</a></li>
+<li><a href="#secD">Affect section</a></li>
+<li><a href="#secE">Mediation section</a></li>
+<li><a href="#secF">Processing section</a></li>
+<li><a href="#secG">Interpersonal section</a></li>
+<li><a href="#secH">Self-perception section</a></li>
+<li><a href="#secI">The six special indices (item by item)</a></li>
+<li><a href="#secJ">Integrated reading</a></li>
+<li><a href="#norms">This record versus the norms</a></li>
+<li><a href="#viva">High-yield viva points for this record</a></li>
+</ol>
+</div>
+
+<div class="caution-box">
 <b>Data checks before using these results (⚠ = depends on an unclear number)</b>
 <ol>
 <li><b>Zest “81”:</b> impossible for Zf = 10. Table 11 gives <b>31.0</b>. Used 31.0, so Zd = 24 – 31 = <b>–7.0</b> ⚠.</li>
@@ -47,7 +348,35 @@
 </ol>
 </div>
 
-<h2>A. UPPER SECTION — frequencies transcribed from the sheet</h2>
+
+<h2 id="how"><span class="section-icon">0</span> HOW THE STRUCTURAL SUMMARY IS BUILT</h2>
+<div class="step-header">Step 1 &mdash; Sequence of Scores</div>
+<p>Each response is coded (Location + DQ, determinants + FQ, pair, contents, Popular, Z, special scores) and listed card by card in the order given. This record has <strong>43 responses</strong>.</p>
+<div class="step-header">Step 2 &mdash; Tally frequencies (upper section)</div>
+<p>Count every code. Rules that matter for this sheet: determinants inside a <strong>blend</strong> are listed in the Blends box and are <strong>not</strong> added again to the Single column; S is <strong>not</strong> subtracted from W/D/Dd; each content is counted whether it is primary or secondary; Raw Sum6 counts the six critical special scores, WSum6 weights them.</p>
+<div class="step-header">Step 3 &mdash; Calculate the lower section</div>
+<div class="formula-box">Lambda = F / (R &minus; F) &nbsp;|&nbsp; WSumC = 0.5&times;FC + 1.0&times;CF + 1.5&times;C &nbsp;|&nbsp; EB = Sum M : WSumC &nbsp;|&nbsp; EA = Sum M + WSumC</div>
+<div class="formula-box">eb = (FM + m) : (SumC&prime; + SumT + SumV + SumY) &nbsp;|&nbsp; es = FM + m + SumC&prime; + SumT + SumV + SumY &nbsp;|&nbsp; Adj es = es &minus; (all but 1 m) &minus; (all but 1 Y)</div>
+<div class="formula-box">D = convert(EA &minus; es) &nbsp;|&nbsp; Adj D = convert(EA &minus; Adj es) &nbsp;|&nbsp; Zd = ZSum &minus; Zest</div>
+<div class="formula-box">XA% = (+,o,u)/R &nbsp;|&nbsp; WDA% = (+,o,u in W+D)/(W+D) &nbsp;|&nbsp; X&minus;% = minus/R &nbsp;|&nbsp; X+% = (+,o)/R &nbsp;|&nbsp; Xu% = u/R</div>
+<div class="formula-box">Afr = (VIII+IX+X) / (I&ndash;VII) &nbsp;|&nbsp; Egocentricity = [3(Fr+rF) + Sum(2)] / R &nbsp;|&nbsp; Isolation = (Bt + 2Cl + Ge + Ls + 2Na) / R</div>
+<div class="step-header">Step 4 &mdash; Complete the six indices</div>
+<p>PTI, DEPI, CDI, S-CON, HVI and OBS are scored last on the Constellations Worksheet, using the values above.</p>
+<div class="coding-example">
+<h5>Cross-check of this sheet (done before calculating)</h5>
+<table>
+<tr><th>Check</th><th>Expected</th><th>Found on your sheet</th><th>Status</th></tr>
+<tr><td>W + D + Dd = R</td><td class="n">43</td><td class="n">7 + 23 + 13 = 43</td><td class="n">OK</td></tr>
+<tr><td>DQ total = R</td><td class="n">43</td><td class="n">4 + 39 + 0 + 0 = 43</td><td class="n">OK</td></tr>
+<tr><td>FQx total = R</td><td class="n">43</td><td class="n">0 + 17 + 12 + 14 + 0 = 43</td><td class="n">OK</td></tr>
+<tr><td>W+D FQ total = W+D</td><td class="n">30</td><td class="n">0 + 14 + 6 + 10 + 0 = 30</td><td class="n">OK</td></tr>
+<tr><td>Single + blends = R</td><td class="n">43</td><td class="n">33 + 12 = 45</td><td class="n">Check</td></tr>
+<tr><td>MQual total = Sum M</td><td class="n">4</td><td class="n">11</td><td class="n">Check</td></tr>
+<tr><td>Raw Sum6 / WSum6</td><td class="n">5 / 21</td><td class="n">5 / 21</td><td class="n">OK</td></tr>
+<tr><td>Zest for Zf 10 (Table 11)</td><td class="n">31.0</td><td class="n">"81"</td><td class="n">Check</td></tr>
+</table>
+</div>
+<h2 id="secA"><span class="section-icon">A</span> UPPER SECTION — frequencies transcribed from the sheet</h2>
 
 <div class="v">
 <h3>Location features &amp; Developmental Quality</h3>
@@ -113,7 +442,7 @@
 <p><span class="lab">Thinking / perception here:</span> WSum6 21 is about 4.7 times the nonpatient mean (4.5), driven by <b>one CONTAM</b>, two Level 2 INCOMs and a FABCOM. This is the most clinically weighty finding of the record.</p>
 </div>
 
-<h2 class="g">B. CORE SECTION — resources, controls and stress tolerance</h2>
+<h2 id="secB"><span class="section-icon">B</span> CORE SECTION — resources, controls and stress tolerance</h2>
 
 <div class="v">
 <h3>R — Total responses = 43</h3>
@@ -173,7 +502,7 @@
 <p><span class="lab">Thinking / perception here:</span> D = Adj D = –2 means the overload is <b>chronic, not situational</b>. The person is prone to becoming overwhelmed, to impulsive or poorly controlled behaviour under stress, and to being easily disorganized. Adj D &lt; 0 is also a CDI item.</p>
 </div>
 
-<h2 class="g">C. IDEATION SECTION</h2>
+<h2 id="secC"><span class="section-icon">C</span> IDEATION SECTION</h2>
 
 <div class="v">
 <h3>a:p — Active:Passive</h3>
@@ -202,7 +531,7 @@
 <p><span class="lab">Thinking / perception here:</span> a marked thinking disturbance: a CONTAM (fusion of two percepts into one), two Level 2 INCOMs (impossible features) and a FABCOM (illogical link between accurately seen objects), plus two M– answers. Thinking is intact much of the time but breaks down at specific points. Pessimism (MOR) is low.</p>
 </div>
 
-<h2 class="g">D. AFFECT SECTION</h2>
+<h2 id="secD"><span class="section-icon">D</span> AFFECT SECTION</h2>
 
 <div class="v">
 <h3>FC:CF+C and Pure C</h3>
@@ -226,7 +555,7 @@
 <p><span class="lab">CP = 0:</span> no colour projection (no denial-based pleasant colouring).</p>
 </div>
 
-<h2 class="g">E. MEDIATION SECTION — reality testing</h2>
+<h2 id="secE"><span class="section-icon">E</span> MEDIATION SECTION — reality testing</h2>
 
 <div class="v">
 <h3>XA%, WDA%, X–%, X+%, Xu%</h3>
@@ -242,7 +571,7 @@
 <p><span class="lab">Thinking / perception here:</span> reality testing is <b>significantly impaired</b>. About one answer in three distorts the blot, and WDA% .67 shows the distortion happens even in the obvious areas, which is more serious than errors limited to unusual details. X+% .40 means conventional perception is also low, while Xu% .28 shows many unusual-but-fitting answers. X–% above .29 and XA% below .70 with WDA% below .75 satisfy PTI items 1 and 2. P (Populars) and S– are not on the sheet ⚠; P shows how consensual the perception is, and P &lt; 3 or &gt; 8 would add an S-CON point.</p>
 </div>
 
-<h2 class="g">F. PROCESSING SECTION</h2>
+<h2 id="secF"><span class="section-icon">F</span> PROCESSING SECTION</h2>
 
 <div class="v">
 <h3>Zf, W:D:Dd, W:M, Zd, DQ, PSV</h3>
@@ -252,7 +581,7 @@
 <p><span class="lab">Thinking / perception here:</span> a clear underincorporator: the person scans the field quickly and loosely, which is consistent with the high minus count and the Dd-focused, uneven approach. Even if Zest is mis-copied and the true Zd is smaller, ZSum 24 on Zf 10 is low (mean ZSum for Zf 10 is 31).</p>
 </div>
 
-<h2 class="g">G. INTERPERSONAL SECTION</h2>
+<h2 id="secG"><span class="section-icon">G</span> INTERPERSONAL SECTION</h2>
 
 <div class="v">
 <h3>COP, AG, GHR:PHR, Pure H, Human Cont, Food, PER, SumT, a:p, Isolation Index</h3>
@@ -271,7 +600,7 @@
 <p><span class="lab">Thinking / perception here:</span> a person who wants and expects positive contact (COP 3, T 2, Food 1, low isolation) but whose picture of people is distorted and part-object (Pure H 0, Hd 4, (Hd) 2, PHR 3). This mix of need and poor representation often shows up as clinging, idealized or fantasy-based relating.</p>
 </div>
 
-<h2 class="g">H. SELF-PERCEPTION SECTION</h2>
+<h2 id="secH"><span class="section-icon">H</span> SELF-PERCEPTION SECTION</h2>
 
 <div class="v">
 <h3>Egocentricity Index, Fr+rF, FD, SumV, An+Xy, MOR, H:(H)+Hd+(Hd)</h3>
@@ -281,7 +610,7 @@
 <p><span class="lab">Thinking / perception here:</span> high self-attention without grandiosity; heavy introspection that hurts (V and FD). Identity rests on imagination and fragments more than on a realistic whole.</p>
 </div>
 
-<h2 class="p">I. THE SIX SPECIAL INDICES — item by item</h2>
+<h2 id="secI"><span class="section-icon">I</span> THE SIX SPECIAL INDICES — item by item</h2>
 
 <div class="v">
 <h3>PTI — Perceptual-Thinking Index = 4</h3>
@@ -339,8 +668,8 @@
 <p><span class="lab">Reading:</span> the high Dd reflects peripheral, unusual scanning, not perfectionism.</p>
 </div>
 
-<h2 class="p">J. INTEGRATED READING (provisional)</h2>
-<div class="box">
+<h2 id="secJ"><span class="section-icon">J</span> INTEGRATED READING (provisional)</h2>
+<div class="remember-box" id="secJbox">
 <b>Order of reading (cluster approach):</b>
 <ol>
 <li><b>Controls and stress (D –2, Adj D –2, es 14 &gt; EA 7.5):</b> chronic overload; the person is easily overwhelmed and control can lapse.</li>
@@ -355,8 +684,56 @@
 </ol>
 </div>
 
-<div class="box">
+<div class="tip-box">
 <b>Golden rules:</b> never read a single score alone; compare with norms, then integrate; every frequency depends on R; confirm the unresolved sheet values (Zest, blend and M totals, P, Approach) before reporting. Formulas and cut-offs are from the Exner workbook; interpretive text is a study aid and not a clinical report.
+</div>
+
+<h2 id="norms"><span class="section-icon">K</span> THIS RECORD VERSUS THE NORMS (Table 13, nonpatient adults)</h2>
+<table>
+<tr><th>Variable</th><th>This record</th><th>Norm mean (SD)</th><th>Direction</th></tr>
+<tr><td>R</td><td class="n">43</td><td class="n">22.3 (4.4)</td><td>Long record</td></tr>
+<tr><td>Lambda</td><td class="n">0.87</td><td class="n">0.60 (0.31)</td><td>High</td></tr>
+<tr><td>EA</td><td class="n">7.5</td><td class="n">8.66 (2.38)</td><td>Low-average</td></tr>
+<tr><td>es</td><td class="n">14</td><td class="n">8.34 (2.99)</td><td>High</td></tr>
+<tr><td>D / Adj D</td><td class="n">&minus;2 / &minus;2</td><td class="n">&minus;0.03 / 0.15</td><td>Low</td></tr>
+<tr><td>FM</td><td class="n">7</td><td class="n">3.74 (1.31)</td><td>High</td></tr>
+<tr><td>SumT</td><td class="n">2</td><td class="n">0.95</td><td>High</td></tr>
+<tr><td>SumY</td><td class="n">2</td><td class="n">0.61</td><td>High</td></tr>
+<tr><td>Dd</td><td class="n">13</td><td class="n">1.16</td><td>Very high</td></tr>
+<tr><td>S</td><td class="n">5</td><td class="n">1.57</td><td>High</td></tr>
+<tr><td>DQ+</td><td class="n">4</td><td class="n">7.36 (2.23)</td><td>Low</td></tr>
+<tr><td>XA% / WDA%</td><td class="n">.67 / .67</td><td class="n">.92 / .94</td><td>Low</td></tr>
+<tr><td>X&minus;%</td><td class="n">.33</td><td class="n">.07 (.05)</td><td>Very high</td></tr>
+<tr><td>X+%</td><td class="n">.40</td><td class="n">.77 (.09)</td><td>Low</td></tr>
+<tr><td>Zd</td><td class="n">&minus;7.0 (check)</td><td class="n">+0.57 (2.98)</td><td>Under-incorporation</td></tr>
+<tr><td>WSum6</td><td class="n">21</td><td class="n">4.48 (4.08)</td><td>Very high</td></tr>
+<tr><td>Pure H</td><td class="n">0</td><td class="n">3.21 (1.71)</td><td>Low</td></tr>
+<tr><td>PHR</td><td class="n">3</td><td class="n">1.53 (1.46)</td><td>High</td></tr>
+<tr><td>Pairs (2)</td><td class="n">19</td><td class="n">8.52 (2.18)</td><td>Very high</td></tr>
+<tr><td>FD</td><td class="n">7</td><td class="n">1.18</td><td>Very high</td></tr>
+<tr><td>COP</td><td class="n">3</td><td class="n">2.00 (1.38)</td><td>Normal-high</td></tr>
+<tr><td>Isolation Index</td><td class="n">.05</td><td class="n">.19 (.09)</td><td>Low</td></tr>
+</table>
+
+<h2 id="viva"><span class="section-icon">L</span> HIGH-YIELD VIVA POINTS FOR THIS RECORD</h2>
+<div class="v">
+<ul>
+<li><strong>Controls:</strong> D = Adj D = &minus;2 means chronic overload, not a passing state. EA 7.5 is smaller than es 14.</li>
+<li><strong>Style:</strong> EB 4 : 3.5 is ambitent, so EBPer is not calculated.</li>
+<li><strong>Reality testing:</strong> X&minus;% .33 and WDA% .67 mean distortion even in obvious areas.</li>
+<li><strong>Thinking:</strong> WSum6 21 comes from one CONTAM, two Level 2 INCOM and one FABCOM. CONTAM is the heaviest weight (7). PTI = 4.</li>
+<li><strong>Inner distress:</strong> right side of eb = 7 (C&prime; 2, T 2, V 1, Y 2).</li>
+<li><strong>S-CON:</strong> 7 now, 8 (positive) if P is &lt; 3 or &gt; 8; positive means urgent direct risk assessment.</li>
+<li><strong>HVI:</strong> negative because T is not 0. <strong>OBS:</strong> negative; high Dd is not obsessiveness.</li>
+<li><strong>Relationships:</strong> wants closeness (T 2, Food 1, COP 3) but sees people poorly (Pure H 0, PHR 3).</li>
+<li><strong>Still needed to finalise:</strong> correct Zest, blend and M totals, MQual, P, S&minus;, and the Approach (for Afr).</li>
+</ul>
+</div>
+
+<div class="footer">
+<h2 style="color:#fff;border:none;margin:0 0 10px 0;">RORSCHACH STRUCTURAL SUMMARY</h2>
+<p>Exner Comprehensive System &mdash; protocol R = 43</p>
+<div class="author-badge">MADE BY TEJAS DANGODRA</div>
 </div>
 <p class="small">Norm means are for 600 nonpatient adults (workbook Table 13). Interpretive statements are provisional and must be integrated with history, behaviour and other test data.</p>
 </div>
