@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rorschach (Exner CS) — Complete In-Depth Coding Guide (Workbook-Based)</title>
+<style>
+  :root{--ink:#16202c;--mut:#5b6b7e;--acc:#1f6feb;--acc2:#0b7a4b;--acc3:#7a2fb5;--line:#d3dbe4;--soft:#f3f6fa;--warn:#c98a00;--bad:#b42318;}
+  *{box-sizing:border-box;}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);margin:0;font-size:13px;line-height:1.5;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 24px 60px;}
+  h1{font-size:25px;margin:0 0 4px;}
+  h2{font-size:17px;margin:28px 0 8px;color:#fff;background:var(--acc);padding:5px 10px;border-radius:5px;}
+  h2.g{background:var(--acc2);} h2.p{background:var(--acc3);}
+  h3.sub{font-size:14px;margin:16px 0 4px;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:2px;}
+  .lead{color:var(--mut);font-size:12px;}
+  .v{border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:8px 12px;margin:9px 0;}
+  .v h3{margin:0 0 4px;font-size:14.5px;color:var(--acc2);}
+  .v p{margin:3px 0;}
+  .lab{font-weight:700;color:#0f1722;}
+  .ex{background:var(--soft);border-radius:5px;padding:5px 9px;margin-top:5px;font-size:12.3px;}
+  code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px;}
+  .box{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:9px 13px;margin:12px 0;font-size:12.3px;}
+  .box.red{border-left-color:var(--bad);}
+  .box ul,.v ul{margin:3px 0 3px 18px;padding:0;}
+  .small{font-size:11.3px;color:var(--mut);}
+  table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12px;}
+  th,td{border:1px solid var(--line);padding:4px 7px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);}
+  .toc{columns:2;font-size:12.3px;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:8px 14px;}
+  .toc a{display:block;color:var(--acc);text-decoration:none;padding:1px 0;}
+  td.n{text-align:center;}
+  @media print{body{font-size:10.2px;}.wrap{padding:0 6mm;max-width:none;}h2{page-break-after:avoid;}.v,tr{page-break-inside:avoid;}@page{size:A4;margin:10mm;}.noprint{display:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Rorschach — Complete In-Depth Coding Guide (Exner Comprehensive System)</h1>
+<p class="lead">Rebuilt from <i>A Rorschach Workbook for the Comprehensive System</i> (Exner, 5th ed., 2001). Every coding category is covered: Location, DQ, Determinants, Form Quality, Contents, Populars, Organizational Activity (Z), all 15 Special Scores (including GHR/PHR, PER, CP, PSV, AB, AG, COP, MOR), the multiple-score rules, the nine-question scoring strategy, the full Structural Summary (every ratio, formula, constellation and age adjustment) and nonpatient norms. Coding rules come from the workbook; the “what it tells” lines are standard CS interpretive notes in original wording. Always confirm borderline decisions against Table A of the workbook.</p>
+<div class="box noprint"><b>PDF:</b> open in a browser, Print, Save as PDF (A4). Print styling is included.</div>
+
+<div class="toc noprint">
+<a href="#s0">0. The response line, the 9 coding questions &amp; inquiry rules</a>
+<a href="#s1">1. Location (W, D, Dd, S)</a>
+<a href="#s2">2. Developmental Quality (+, o, v/+, v)</a>
+<a href="#s3">3. Determinants (all 24 symbols, blends)</a>
+<a href="#s4">4. Form Quality (+, o, u, –, none; Table A)</a>
+<a href="#s5">5. Contents (27 categories) &amp; Pair</a>
+<a href="#s6">6. Popular responses (13)</a>
+<a href="#s7">7. Organizational activity (Z)</a>
+<a href="#s8">8. Special Scores (all 15)</a>
+<a href="#s9">9. Combining special scores &amp; special cases</a>
+<a href="#s10">10. Worked coding examples</a>
+<a href="#s11">11. Structural Summary: tallies</a>
+<a href="#s12">12. Core section &amp; D-score</a>
+<a href="#s13">13. Ideation, Affect, Mediation, Processing</a>
+<a href="#s14">14. Interpersonal &amp; Self-perception</a>
+<a href="#s15">15. Six indices (PTI, DEPI, CDI, S-CON, HVI, OBS)</a>
+<a href="#s16">16. Age adjustments</a>
+<a href="#s17">17. Nonpatient norms (Table 13)</a>
+<a href="#s18">18. Error checklist &amp; special-case cheat sheet</a>
+<a href="#s19">19. Practice coding structure of the workbook</a>
+</div>
+
+<!-- ============ 0 ============ -->
+<h2 id="s0">0. THE RESPONSE LINE, THE 9 QUESTIONS &amp; INQUIRY RULES</h2>
+
+<div class="v">
+<h3>Anatomy of a complete code (Sequence of Scores)</h3>
+<p><span class="lab">Order of columns:</span> Card · Response no. · Location + DQ · Location number · Determinant(s) + Form Quality · (2) Pair · Content(s) · Popular · Z score · Special Scores.</p>
+<p class="ex"><span class="lab">Workbook example:</span> <code>W+ FMa.FCo 2 A,Ls P 4.5 COP</code> (the workbook prints it as “W+ FMa.FCo 2 A,Ls 4.5 COP”). Whole blot (W), synthesized (+), active animal movement blended with form-dominant colour (FMa.FC), ordinary form (o), a pair (2), animal + landscape contents, a Popular, Z = 4.5, cooperative movement. A reader literate in the code can rebuild the response from it.</p>
+<p><span class="lab">Placement rules:</span> form quality goes at the <b>end of the determinants</b> (Fo, Fu, F–, M<sup>a</sup>o, FC.FD–); the pair (2) sits well to the right of the determinants and after FQ; content follows; P is a separate column after contents; Z follows P; special scores last. Active/passive is a superscript on every M, FM and m (written Ma, FMp, ma on the page). Blend dots (.) separate determinants.</p>
+</div>
+
+<div class="v">
+<h3>The Nine Questions (continuous scoring strategy)</h3>
+<p>Read the response and inquiry <b>once, continuously</b>, stopping at logical points, rather than re-reading separately for each column (re-reading breeds omissions and commissions). Underline or strike through key words as you go. Every response must be checked against all nine:</p>
+<ol>
+<li>What is the <b>location</b>?</li>
+<li>What is the <b>developmental quality</b>?</li>
+<li>What are the <b>determinants</b>?</li>
+<li>What is the <b>form quality</b>?</li>
+<li>Is there a <b>pair</b>?</li>
+<li>What are the <b>contents</b>?</li>
+<li>Is it <b>Popular</b>?</li>
+<li>Should there be a <b>Z score</b>?</li>
+<li>Are there any <b>Special Scores</b>?</li>
+</ol>
+<p><span class="lab">How to work:</span> start from the basic response (often content, a movement verb, a colour word and DQ are already there), mark unknowns with “?”, then let the Inquiry fill the gaps. FQ, Popular and Z cannot be decided until the location is known. The Inquiry can <i>change</i> an earlier code (e.g. FC for “red hats” is replaced by CF when the person later says “red flames darting up”). Never assume the score is finished from the basic response: check the Inquiry for new Special Scores (an “antennae on a bat” appearing in the Inquiry adds INCOM).</p>
+</div>
+
+<div class="v">
+<h3>Administration rules that directly affect coding validity</h3>
+<ul>
+<li><b>Instruction:</b> “What might this be?” and nothing else. Seating side-by-side, never face-to-face. Record every response verbatim, plus every client comment, question, and examiner reply. Mark the card position with carats (&lt; v &gt;); number responses consecutively through the whole test.</li>
+<li><b>R &lt; 14 = invalid record.</b> Do not do the Inquiry. Re-administer the Response Phase telling the person more answers are needed (may repeat earlier answers). Encourage once on Card I if only one answer is given (“Take your time and look some more, I’m sure you’ll find something else too”). Optional Card IV prompt (“Wait, don’t try to hurry… take your time”) only when a brief record is clearly inevitable.</li>
+<li><b>Very long records:</b> if the client gives 5 responses to a card and keeps it, take the card (“All right, let’s do the next one”). Continue only while 5 are given; stop the procedure the first time fewer than 5 are given on a card (gives a ceiling of 50).</li>
+<li><b>Attempted rejections:</b> on Cards I–II stop and re-establish rapport; later cards (especially VI, VII, IX) do not accept the rejection (“Take your time, we’re in no hurry. Everyone can find something”).</li>
+<li><b>Questions from client:</b> brief, honest, non-directive (“It’s up to you”; “Almost everyone finds more than one”; “People see all kinds of things”).</li>
+<li><b>Location Sheet:</b> record the area for each response (W, or D number, or outline); an outline must be exact enough that anyone can rebuild the response. If the location is vague: “Run your finger around it” / “Point to some of the features.”</li>
+<li><b>Inquiry introduction:</b> “I want to see the things that you said you saw and make sure that I see them like you do… show me where it is and then tell me what there is there that makes it look like that to you, so that I can see it too.”</li>
+<li><b>Basic prompts:</b> “I’m not sure I see it as you do, help me.” / “I’m not sure what there is there that makes it look like that.” Combine them if the client is vague.</li>
+<li><b>Question on key words</b> (pretty, delicate, bumpy, gloomy, fierce, hurt, bright, sad, fur, blood, circus, night…): always ask when they come up in the response or spontaneously early in the inquiry (“You said it is pretty?”). A key word that first appears as an afterthought in a late answer, provoked by the examiner, is not pursued. If unsure whether to ask, ask.</li>
+<li><b>Never ask:</b> direct or leading questions (“Did the colour help?”, “Are they doing anything?”, “Did you see that in perspective?”, “Which side of the skin is up?”, “Anything else you can tell me?”) and questions about material that is not needed for coding (sex of a figure, why a cat is sad).</li>
+<li><b>Younger clients:</b> standard procedure works for children; very active children may need altered seating. Do not over-test.</li>
+<li><b>Inquiry after each card</b> (modified procedure, last resort for people who could not do the standard method): instruction changes to “tell me what it might be and show it to me so I can see it just like you do”; only basic prompts; key words in the Inquiry are not pursued.</li>
+<li><b>Testing the limits:</b> only after the Inquiry, on cards (usually VIII, II, V) where a Popular was not given: “Sometimes people see ___ in this one. Do you see anything like that?” Use sparingly; it can influence a retest.</li>
+</ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. LOCATION — where in the blot the response was seen</h2>
+<p class="small">Table 3 of the workbook. Every response gets a location symbol; every symbol is also paired with a DQ code (Section 2).</p>
+
+<div class="v">
+<h3>W — Whole response</h3>
+<p><span class="lab">Criterion:</span> the <b>entire blot</b> is used; all portions must be included. It is an either/or decision.</p>
+<p><span class="lab">Special caution:</span> verify. A person who gives the common bat or butterfly to Cards I or V but leaves out some parts (e.g. excludes the lateral D10 areas on Card V) is <b>not coded W</b> and the answer is <b>not Popular</b>; about 97% of bat/butterfly givers do use the whole blot, the rest are detail answers.</p>
+<p><span class="lab">Calculation/use:</span> tallied in W:D:Dd (Economy Index) and W:M (Aspirational ratio). A W answer with DQ +, o or v/+ earns a Z score (ZW); Wv does not.</p>
+<p><span class="lab">What it tells:</span> reaching for the big picture and wanting to integrate the whole field. Norm (nonpatient adults): mean W ≈ 8.3. Many W with poor form = over-reaching; W with good form = good synthetic capacity.</p>
+<p class="ex"><span class="lab">Example:</span> “The whole thing is a bat” (Card I, upright apex) = <code>Wo Fo A P 1.0</code>.</p>
+</div>
+
+<div class="v">
+<h3>D — Common detail</h3>
+<p><span class="lab">Criterion:</span> a frequently identified area. The CS defines <b>82 D areas</b> (numbered on each card in Table A of the workbook; some are large, some small). If the area is in Table A as a D, any response to it is D, even if it is a composite of smaller D areas (e.g. Card II D1 = two D9 + D7; Card IX D12 = D1 + D3).</p>
+<p><span class="lab">Combining D areas:</span> if two or more D areas are combined into <b>one object</b>, the combination is rare, so code <b>Dd</b>. If each D area is kept as its own <b>separate object</b> in a relationship, each keeps its D integrity and the response stays D (it is a synthesis, coded by DQ +).</p>
+<p class="ex"><span class="lab">Workbook example (Card III):</span> “a person (D9) working on some pottery (D7)” = D, DQ+ (two separate objects). “A person (D9) with a grotesque hand (D7)” = <b>Dd</b>: D9 and D7 fused as one object.</p>
+<p><span class="lab">What it tells:</span> practical, economical engagement with the obvious (norm mean D ≈ 12.9). Predominance of D is the healthy default.</p>
+</div>
+
+<div class="v">
+<h3>Dd — Unusual detail</h3>
+<p><span class="lab">Criterion:</span> <b>any response that is not W or D</b> is automatically Dd. Size is irrelevant (some Dd are tiny, some large). Some Dd areas carry numbers in Table A (e.g. Dd21, Dd22, Dd26); an area not in Table A is always <b>Dd99</b>.</p>
+<p><span class="lab">What it tells:</span> idiosyncratic, peripheral attention (norm mean ≈ 1.2). Dd &gt; 3 is a component of the OBS index; many Dd suggest fussy over-attention, guardedness or avoidance of the larger demand.</p>
+</div>
+
+<div class="v">
+<h3>S — White space</h3>
+<p><span class="lab">Criterion:</span> the white space is used, either integrated with blot areas or as the sole area. S is <b>never scored alone</b>: always attached as WS, DS, DdS. The S tally is <b>not subtracted</b> from the W/D/Dd counts (a WS counts in both W and S).</p>
+<p><span class="lab">Z link:</span> white space integrated with other blot areas earns ZS; a response using <b>only</b> white space gets no Z. Face answers on Cards III and X that merely close the broken figure do <b>not</b> earn ZS unless the white is specifically used (“white paint on a clown face”).</p>
+<p><span class="lab">What it tells:</span> oppositional or negativistic features; S &gt; 3 is a flag (HVI, S-CON); S– (white-space answer with minus FQ) links anger/negativism to distorted perception (norm S mean ≈ 1.6).</p>
+<p class="ex"><span class="lab">Example:</span> Card II centre “a rocket ship (DS5) with red flame exhaust (D3)” = DS with ZS; “a rocket” on DS5 alone = no Z.</p>
+</div>
+
+<div class="v">
+<h3>Location number and approach</h3>
+<p>The Sequence of Scores has a <b>Loc. No.</b> column (e.g. D4, DdS26, W=1, Dd99). The <b>Approach</b> summary lists the sequence of locations used for each card (e.g. Card I: W, D, WS). Unnumbered Dd areas use 99.</p>
+</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. DEVELOPMENTAL QUALITY (DQ) — sophistication of the percept</h2>
+<p class="small">Table 4. DQ is coded for every response, regardless of location. The key concept is <b>form demand</b>: does the noun naturally imply a specific shape?</p>
+
+<table>
+<tr><th>Code</th><th>Name</th><th>Criterion</th><th>Workbook examples</th></tr>
+<tr><td>+</td><td>Synthesized</td><td>Two or more objects, separate but in a meaningful relationship; at least one has (or is described with) a specific form demand.</td><td>dog walking among bushes; man with a funny hat; airplane flying through clouds; head of a little girl with a hair ribbon</td></tr>
+<tr><td>o</td><td>Ordinary</td><td>A single object with natural form demand, or described so as to create a form demand.</td><td>fir tree, cat, totem pole, maple leaf, bat, flag, man’s head</td></tr>
+<tr><td>v/+</td><td>Synthesized-vague</td><td>Two or more separate-but-related objects, <b>none</b> with a form demand.</td><td>clouds coming together; a bay with vegetation around the shore; a rock and some dirt around it</td></tr>
+<tr><td>v</td><td>Vague</td><td>One object with no form demand and no form demand introduced by the description.</td><td>a cloud, the sky, colours of sunset, some ice</td></tr>
+</table>
+
+<div class="v">
+<h3>Rules that decide DQ</h3>
+<ul>
+<li><b>Synthesis needs a relationship.</b> “Two birds sitting on a fence” = + (three objects, all related). “Two birds” (just symmetry) = o: no relationship between them.</li>
+<li>“Two clouds coming together” = v/+ (relation, no form demand). “Two clouds building up, expanding and coming together” = <b>+</b> if the person gave the clouds a form demand.</li>
+<li><b>Clothing:</b> counts as a separate object (so +) only if it <b>alters the natural contour</b> of the figure or is a <b>discrete blot area</b>. A person “in a tuxedo” where the dark colour is the same area as the figure = <b>o</b>. A lapel sticking out (Dd27 on D9), mittens on a person (Dd31), shoes (Dd33) = +.</li>
+<li><b>Form demand injected by elaboration:</b> words like cloud, leaf, bush, blood are normally v, but “a leaf with three pointed parts,” “a leaf, here’s the stem and the pointed top,” “blood running down,” “a bush with all the branches sticking up” add a form demand and become <b>o</b>.</li>
+<li>An object with a form demand in a relationship with a formless object still gives <b>+</b> (one form-demanding object is enough).</li>
+<li><b>Link to Z:</b> DQ + and v/+ come with Z via ZA/ZD; Wv never gets Z; W with +, o, v/+ always gets ZW.</li>
+</ul>
+<p><span class="lab">What it tells:</span> + = integrative, organized processing; o = ordinary, economical; v/+ = organizing intent with imprecise material; v = diffuse, immature, low-effort perception (norm means: DQ+ 7.4, DQo 13.6, DQv/+ 0.4, DQv 1.0). Elevated DQv is typical of young children, impaired, constricted or highly distressed records.</p>
+</div>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. DETERMINANTS — what made the object look that way</h2>
+<p class="small">7 categories, 24 symbols (Table 5). Coding is based on the <b>client’s words</b>; never on what the examiner thinks the blot invites. Key question: “what makes it look like that?”</p>
+
+<table>
+<tr><th>Category</th><th>Symbols</th><th>Criterion in brief</th></tr>
+<tr><td>Form</td><td>F</td><td>Based exclusively on shape/outline.</td></tr>
+<tr><td>Movement</td><td>M, FM, m (+ a/p)</td><td>M human or human-like action; FM animal action natural to species; m inanimate movement.</td></tr>
+<tr><td>Chromatic colour</td><td>FC, CF, C, Cn</td><td>FC form primary; CF colour primary; C no form; Cn colours named as the answer.</td></tr>
+<tr><td>Achromatic colour</td><td>FC′, C′F, C′</td><td>Black/white/grey used clearly as <i>colour</i>.</td></tr>
+<tr><td>Shading–texture</td><td>FT, TF, T</td><td>Shading read as a tactual quality.</td></tr>
+<tr><td>Shading–dimension (vista)</td><td>FV, VF, V</td><td>Shading read as depth/dimension.</td></tr>
+<tr><td>Shading–diffuse</td><td>FY, YF, Y</td><td>Light/dark shading with no texture or depth.</td></tr>
+<tr><td>Form dimension</td><td>FD</td><td>Depth/distance from size or contour, not shading.</td></tr>
+<tr><td>Pairs &amp; reflections</td><td>(2), Fr, rF</td><td>Based on blot symmetry.</td></tr>
+</table>
+<p class="small">Pattern for the three-level symbols: the letter order shows dominance. Form first (FC) = form dominant, secondary other element; form second (CF) = other element dominant, form secondary; pure letter alone (C) = no form at all.</p>
+
+<div class="v">
+<h3>F — Pure Form</h3>
+<p><span class="lab">Coding rule:</span> used when the answer rests only on shape. “Form” need not be spoken: “these are the wings, body and tail” is enough. <b>No determinant ≠ no form:</b> “a rain cloud, all black” has no form use → C′; “irregular and narrower at the top like rain clouds” → F. The symbol F is added to every other determinant when form is used, <b>except</b> with M and m, where form is already subsumed (so M, m never need F).</p>
+<p><span class="lab">Calculation:</span> counts drive Lambda = F / (R – F). Norm mean F ≈ 8.0; Lambda ≈ 0.60.</p>
+<p><span class="lab">What it tells:</span> economical, logical, affect-distanced processing. Moderate F = healthy control; Lambda &gt; 0.99 = avoidant/over-simplifying; very low = flooding by stimulation.</p>
+</div>
+
+<div class="v">
+<h3>M — Human movement (with a/p)</h3>
+<p><span class="lab">Coding rule:</span> any human activity, from very active (fighting, lifting, sawing) to very passive (thinking, sleeping, pondering, leaning, looking). Also coded for <b>humanlike activity by animals or objects</b> (“two bears playing poker,” “two insects arguing,” “a very happy tree”) and for <b>sensory/emotional experience</b> even in abstract form (“reminds me of gloom,” “looks like love,” “I hear a loud sound”). Formless M exists: it is coded with no FQ and normally DQv, content Hx, special score AB.</p>
+<p><span class="lab">Tallies:</span> Sum M enters EB, W:M, a:p, Ma:Mp; M– counts toward the PTI (M– &gt; 1); M with no form (Mnone) is tracked separately in the Ideation block (MQual distribution).</p>
+<p><span class="lab">What it tells:</span> ideation, imagination, planning, capacity to delay; M– = reality-distorted reasoning, often about people; passive-dominant M = retreat into fantasy. Norm mean M ≈ 4.3.</p>
+<p class="ex"><span class="lab">Example:</span> “two people lifting a basket” = <code>D+ Ma.Fo 2 H, Hh P COP</code>.</p>
+</div>
+
+<div class="v">
+<h3>FM — Animal movement</h3>
+<p><span class="lab">Coding rule:</span> animal action that is <b>common to the species</b>. If the activity is not natural to the species (“bears playing poker,” “insects pushing a wheelbarrow,” “a fish standing next to a tree,” “a frog that is flying”), code <b>M</b> instead.</p>
+<p><span class="lab">What it tells:</span> need-driven, instinctual ideation (left side of eb). Norm mean ≈ 3.7. Elevated FM = need states intruding on concentration.</p>
+</div>
+
+<div class="v">
+<h3>m — Inanimate movement</h3>
+<p><span class="lab">Coding rule:</span> movement of inanimate, inorganic or insensate objects (rockets blasting off, smoke blowing, explosion). Includes <b>static but unnatural tension</b>: “a coat hanging on a post,” “a skin stretched out to dry,” “a hanged man dangling from a rope” = m. A rug lying on the floor or “a dead person, lying there” = no m (no unnatural tension). “A dead person lying there, his head tilted upward” = m.</p>
+<p><span class="lab">Tallies:</span> counts in eb/es; all but one m are removed for Adj es. Norm mean ≈ 1.3.</p>
+<p><span class="lab">What it tells:</span> situational stress, feeling acted upon by outside forces.</p>
+</div>
+
+<div class="v">
+<h3>Active vs Passive superscripts (a / p)</h3>
+<p><span class="lab">Rule:</span> every M, FM and m must be marked a or p. Benchmark verb: <b>“talking” = passive</b>. Judge other verbs against it: whispering, looking, standing, slouching, bending, sighing = passive; arguing, yelling, glaring, reaching, lifting = active.</p>
+<ul>
+<li><b>Static/qualified answers are always p:</b> when the whole scene is labelled an abstract, a caricature, a painting or a picture (“a painting of two dogs fighting,” “a picture of two men lifting something”). Check that the person truly qualifies the response; children often say “picture” for the blot itself (“it looks like a picture of a bat”). When repeated across answers it is a style, not a qualification; if in doubt, ask in the Inquiry.</li>
+<li><b>Active and passive in one response with different objects</b> (“two people dancing around a person standing in the middle”): both superscripts, written Ma-p; the determinant is counted once but adds to both active and passive tallies.</li>
+<li><b>Same object</b> moves both ways (“a dog sitting there howling at the moon”): code only the <b>active</b> (FMa).</li>
+</ul>
+<p><span class="lab">Ratios:</span> a:p (all movement) = flexibility of attitudes (Ma+FMa+ma : Mp+FMp+mp, with Ma-p items added to both sides); Ma:Mp (human only) = active vs fantasy-escape thinking. Norms: a ≈ 6.4, p ≈ 2.9; Ma ≈ 2.9, Mp ≈ 1.4. Passive &gt; Active+1 appears in the CDI.</p>
+</div>
+
+<div class="v">
+<h3>Chromatic colour: FC, CF, C, Cn</h3>
+<p><span class="lab">FC:</span> form dominant, colour secondary/“passing comment.” Example: “two people leaning toward each other whispering, they have red hats on”; “two little pink mice… see their legs, head, tail.” Weight 0.5 in WSumC.</p>
+<p><span class="lab">CF:</span> colour dominant, form secondary/modest. Examples: “a beautiful orange flower with green leaves and a stem,” “a forest, all different coloured plants and trees,” “a very exotic butterfly, a beautiful red, unusual in its colour, the wings are out,” “eggs fried in butter, they’re yellow.” Also C-like answers where a modest form requirement is injected: “red like blood <i>running down</i>,” “colours like fireworks <i>exploding outward</i>,” “pink like strawberry ice cream, <i>two scoops</i>.” Weight 1.0.</p>
+<p><span class="lab">C (pure colour):</span> blatant colour only: “this red, it’s like blood,” “it’s blue so it could be water,” “a lot of different coloured paint.” No form at all. Weight 1.5.</p>
+<p><span class="lab">Cn:</span> colours are <b>named as the answer</b> with the intention of giving a response (“that’s red, that’s blue”). <b>Not included in WSumC</b> but counted on the right of FC:CF+C+Cn. Rare; marks serious failure to integrate affect.</p>
+<h3 class="sub">Deciding FC vs CF</h3>
+<ul>
+<li>When both words and inquiry leave it ambiguous, ask a vague prompt (“I’m not sure I see it like you do, can you help me?”). If the person re-emphasizes shape (“it just looks like a rose, see the petals and the stem”) = FC; if they re-emphasize colour (“it’s just so pretty, like a bright red rose”) = CF.</li>
+<li>If the client merely repeats earlier wording, take the more conservative reading from the weight of the whole inquiry. The workbook rates “a very pretty flower — it’s red like a rose, here are the petals and stem” as FC if “pretty” is not repeated, but calls it a close judgement call.</li>
+<li>Comparison set: “the orange there could be fire” = C (no form). “The orange reminds me of fire; it looks like flames <i>darting upward</i>” = CF. “The orange looks like flames, <i>darting upward like in a campfire where all the logs burn evenly, symmetrical</i>” = FC.</li>
+<li><b>Step-down principle:</b> an object that would be C but <b>touches a form-dominant object</b> is stepped down to CF: “the red must be blood, <b>on</b> these bears.” If the blood is merely in the background (“in the background, like blood”) it stays C.</li>
+</ul>
+<h3 class="sub">Confirming that colour was used</h3>
+<ul>
+<li>Colour used only to locate (“this red looks like a butterfly,” “this blue is like a spider”) is a <b>location statement</b>, not a determinant.</li>
+<li>If colour is never mentioned, <b>do not code it</b>, even if the area is coloured and you are “almost certain” (“a beautiful flower… it looks thin and delicate” = no colour).</li>
+<li>Direct unequivocal use is scored (“that red sure looks like blood to me”). Equivocal wording (“could be,” “might be,” “probably”) must be questioned (“I’m not sure what makes it look like ___”).</li>
+</ul>
+<p><span class="lab">What they tell:</span> FC = modulated, socially controlled emotion; CF = less modulated, more spontaneous; C = raw discharge; Cn = severe affective-cognitive failure.</p>
+</div>
+
+<div class="v">
+<h3>Achromatic colour: FC′, C′F, C′</h3>
+<p><span class="lab">Rule:</span> black, white or grey must be clearly and unequivocally used <b>as colour</b> (“this bat is black like most bats,” “white like snow,” “a shadow because it’s all grey”). The same level logic as chromatic colour (C′ no form; C′F; FC′).</p>
+<p><span class="lab">Light / dark words are ambiguous:</span> “all dark like at night” = achromatic colour; “dark like it is deeper here” = vista; “darker here so it looks furry” = texture; if intent is unclear, ask again, and if still unclear code <b>diffuse shading (Y)</b>. Equally, “this white part looks like…” or “this dark area could be…” only locates.</p>
+<p><span class="lab">Smoke and X-ray</span> answers nearly always carry C′ or Y (“it’s dark like that”); only if the person never articulates grey-black features is F coded. “The way the colours are” may mean either; clarify.</p>
+<p><span class="lab">Tallies:</span> SumC′ = FC′ + C′F + C′ (right of eb; SumC′:WSumC; SumC′ &gt; 2 appears in DEPI). Norm mean ≈ 1.5. Tells: emotion held in/suppressed (internalized affect).</p>
+</div>
+
+<div class="v">
+<h3>Shading — Texture (FT, TF, T)</h3>
+<p><span class="lab">Rule:</span> shading features translated into a tactile impression (soft, rough, smooth, furry, wet, hot to touch). The person must convey use of shading, but rarely says “shading”: “the way the colours are here,” “the lines in there,” rubbing the card while describing it all count.</p>
+<p><span class="lab">Differentiating:</span> “fur, it’s irregular around the edges” = F (contour). “Bumpy — the lines make it look like indentations” can be vista or texture: if the impression is visual depth = V; if “it would feel bumpy if you touched it” = T. “Different shades of blue, like ice gets when it’s really cold” = diffuse shading; “these shades of blue give the impression of ice that <i>feels</i> cold” (or rubbing the card) = texture.</p>
+<p><span class="lab">Tallies:</span> SumT. The expected value is <b>1</b>; T = 0 suggests guardedness; T &gt; 1 (CDI, HVI uses T = 0) suggests unmet need for closeness. Norm mean 0.95.</p>
+</div>
+
+<div class="v">
+<h3>Shading — Vista (FV, VF, V)</h3>
+<p><span class="lab">Rule:</span> shading features create <b>depth or dimension</b>: “it’s down in,” “it’s behind,” “rounded at the edges,” “higher than,” “folded over,” “an aerial view.” If depth arises from size or contour instead of shading, code <b>FD</b>, not vista.</p>
+<p>The brain with “convolutions, bumpy” is V because the impression is visual; if it would “feel” bumpy, T. For subtle cases such as “a monster with his head between his legs” (Card IV), always inquire: you may get shading (V) or form-based dimension (FD).</p>
+<p><span class="lab">Tallies:</span> SumV; any V (V &gt; 0) is notable (DEPI, S-CON). Norm mean 0.28. Tells: painful self-scrutiny, guilt, shame.</p>
+</div>
+
+<div class="v">
+<h3>Shading — Diffuse (FY, YF, Y)</h3>
+<p><span class="lab">Rule:</span> any shading answer that is <b>not texture and not vista</b>. Often conveyed by contrasts: “the different pinks make it look rotten,” “different greys like during a storm,” “colours mixed here, like finger painting,” “hazy,” “smoke,” “X-ray.” Ambiguous light/dark → Y.</p>
+<p><span class="lab">Tallies:</span> SumY. All but one Y are removed for Adj es. Norm mean 0.61. Tells: anxiety, helplessness, situational distress.</p>
+<p><span class="lab">Do not double-score:</span> “dark wavy lines make it look furry” is texture only. The same wording is never coded for two determinants.</p>
+</div>
+
+<div class="v">
+<h3>FD — Form dimension</h3>
+<p><span class="lab">Rule:</span> depth, distance or dimensionality from <b>size or contour</b>: “the feet are so much bigger than the head, he must be lying down,” “so small it must be far in the distance,” “in perspective, like I’m looking up at him,” or hidden features (“I can only see part of the leg, so it must be behind this”). Subtle cases (a person “with a hood on” — only part of the face visible?) need inquiry.</p>
+<p><span class="lab">Tells:</span> self-inspection capacity. 1–2 FD is adaptive; DEPI/S-CON use FD &gt; 2. Norm mean 1.2.</p>
+</div>
+
+<div class="v">
+<h3>(2) — Pair</h3>
+<p><span class="lab">Rule:</span> two identical objects reported from the blot’s symmetry. The word “two” need not appear: plurals (bears, dogs), “a couple of,” or “there is one on each side” in the Inquiry all qualify. <b>If the two are differentiated</b> in any way (a man and a woman; this one bigger/fatter/darker) <b>do not code the pair</b>. Place (2) to the right, after FQ. <b>A pair is not coded when a reflection is coded.</b></p>
+<p><span class="lab">Use:</span> Sum (2) in Egocentricity Index; norm mean 8.5.</p>
+</div>
+
+<div class="v">
+<h3>Fr, rF — Reflection</h3>
+<p><span class="lab">Rule:</span> same symmetry requirement as the pair, plus the person calls it a <b>reflection or mirror image</b> (“someone looking in a mirror,” “an animal seeing his reflection in a lake,” “this is all being reflected in the water”). <b>rF</b> if the object has no specific form demand (clouds, landscape, shadows); <b>Fr</b> if it has a specific form demand. Reflections are entered in the determinant segment and are weighted ×3 in the Egocentricity Index. Norm mean Fr+rF ≈ 0.1.</p>
+</div>
+
+<div class="v">
+<h3>Blends — multiple determinants</h3>
+<ul>
+<li>Separate determinants with a dot (MP.FC.Fr). Most blends have 2 determinants, many 3. <b>More than three determinants:</b> re-check the coding for accuracy (though complex answers happen, e.g. M<sup>a</sup>.m<sup>p</sup>.CF.FT.FD).</li>
+<li><b>Order of entry:</b> the order in which determinants appeared in the response: “a fire (colour) and a butterfly flying over it” = C.FMa; “a butterfly flying over a fire” = FMa.C.</li>
+<li><b>Unrelated component:</b> if an object is injected without integration (“two people picking something up, and there’s a butterfly there”) the response may be two answers. In the Inquiry, ask about each component in order. If the butterfly is genuinely separate, code Ma.F (F alone inside a blend marks a concrete, unintegrated component). If the unrelated object comes last, the examiner may ask “you said <i>and</i> there’s a butterfly. Did you mean those as separate answers?”; if it was placed mid-answer, that question is not appropriate, so probe each component indirectly.</li>
+<li><b>Same-category conflict:</b> a response must never be coded FC.CF, FY.YF or FC′.C′F (erroneous). When two elements of the same determinant category appear, <b>use the one with the least form emphasis</b>: “two bears with red hats, fighting, and the red down here is blood on them” → FMa.CF (red hats FC is superseded by the CF blood).</li>
+<li>Different shading types may co-occur (FV.FT, FT.FY) but <b>the same words cannot be used for two codes</b>.</li>
+<li><b>Colour-shading blend</b> = a blend with chromatic colour plus T, V, Y or C′ (counts in DEPI, S-CON). <b>Shading blend</b> = more than one shading-type determinant in one response (standard CS usage; the workbook does not define it separately).</li>
+<li>Blends are tallied in the Blends box of the Structural Summary and their determinants are <b>not</b> counted again in the Single column.</li>
+</ul>
+<p><span class="lab">What blends tell:</span> psychological complexity. Blends:R norm mean 5.2 : 22 (Blends/R ≈ 0.24). Very few = simple/constricted; many = complex, possibly overloaded; the specific mix shows how thought and feeling combine.</p>
+</div>
+
+<div class="v">
+<h3>The determinant summary indices (Sum C′, SumT, SumV, SumY, Sum Shading, WSumC)</h3>
+<ul>
+<li><b>WSumC</b> = 0.5 FC + 1.0 CF + 1.5 C (Cn excluded). Norm mean 4.4.</li>
+<li><b>Sum Color</b> (FC+CF+C+Cn). Norm mean 6.1.</li>
+<li><b>Sum Shading</b> = SumC′ + SumT + SumV + SumY (norm 3.3).</li>
+</ul>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. FORM QUALITY (FQ) — fit of the percept to the blot (reality testing)</h2>
+<p class="small">Table 6. FQ is coded on <b>every response that uses form</b> and is written at the end of the determinants (Fo, M<sup>a</sup>-, FC.FD–). It rests on Table A, a card-by-card, area-by-area list of 5,018 items built from 9,500 protocols (205,701 responses).</p>
+
+<table>
+<tr><th>Symbol</th><th>Name</th><th>Criterion</th></tr>
+<tr><td>+</td><td>Ordinary-elaborated</td><td>An answer that would otherwise be <b>o</b>, with unusually detailed, precise articulation of form that enriches it without sacrificing fit. Not necessarily original or creative.</td></tr>
+<tr><td>o</td><td>Ordinary</td><td>Common response; general form features easily articulated. Frequency basis: at least 2% of records for W and D areas (190+ of 9,500); for Dd areas: at least 50 people used the area and at least two-thirds of them gave the object.</td></tr>
+<tr><td>u</td><td>Unusual</td><td>Low-frequency answer (&lt; 2%) whose contours are still appropriate and which is seen quickly and easily (unanimous judgement of 3 judges).</td></tr>
+<tr><td>– (minus)</td><td>Minus</td><td>Distorted, arbitrary, unrealistic form use; imposed on the blot with total or near-total disregard for contours. Often creates arbitrary lines or contours that do not exist.</td></tr>
+<tr><td>none</td><td>No form</td><td>No form used (pure C, C′, T, V, Y answers, and formless M, m). No FQ symbol is entered; counted as “none” in FQx.</td></tr>
+</table>
+
+<div class="v">
+<h3>Table A counts (for orientation)</h3>
+<p>W/D areas: 865 items ordinary, 1,611 unusual, 1,395 minus (minus items entered if they occurred ≥ 4 times). Dd areas: 146 ordinary, 565 unusual, 436 minus (minus entered if ≥ 3 occurrences). Many minus answers are simply not listed.</p>
+<p><span class="lab">Caret marks</span> (&lt; v &gt;) in Table A: if no caret, the listed FQ applies only when the apex is upright or the object is described consistently with the upright position.</p>
+</div>
+
+<div class="v">
+<h3>Deciding o versus +</h3>
+<ul>
+<li>If the object matches an ordinary item in Table A, the FQ is <b>always o or +</b>. Most are o.</li>
+<li>+ is chosen when the person describes <b>more form detail than most people</b> giving that answer. A typical human description includes head, body, legs; an elaborated one adds 3–4 other features (facial characteristics, arms, waist, feet or shoes). A typical animal includes head, body, sometimes legs; the elaborated adds 2–3 more (nose, ears, tail, feet).</li>
+<li>Length or creativity alone is <b>not</b> +. The answer must have been o with less elaboration. Educated clients often give 1–2 +, but less-educated clients can too, so look for it.</li>
+<li><b>u answers are never scored +</b> even when elaborate (so X+% and Xu% stay meaningful). Optional private note <b>u/+</b> is allowed for interpretation but the response is treated as <b>u</b> in all calculations.</li>
+<li>Examples of + in the workbook (Table B): a vulture with “legs out in front and a split tail, huge jagged wings that slant backward, irregular contours, talon-like ends”; two children on a see-saw with “head, little nose and mouth, pony tail, a bar they lean against, squatting, base curved upward”; a submarine with “conning tower, bow, waterline, hull, stern, and a bomb blast out in front.”</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Using Table A and conservative extrapolation</h3>
+<ul>
+<li>Locate the object under the correct card and area. Check classes (“animal,” “human”) that list several members.</li>
+<li><b>Extrapolate from similar shapes</b> when the item is not listed. Examples from the workbook: a <b>cougar</b> on Card VIII D1 = o (class “animal”, four-legged, includes cat). A <b>gyroscope</b> on Card II DS5 = o because a <b>top</b> is o. A bat/butterfly/bird on Card V ignoring only the small external D10 areas = extrapolate from the W list. <b>Four cherries</b> on Card IX D6 = o: apples are o, radishes and raspberries are u, a cherry is a small apple; also check the D4 list because of the number “four.”</li>
+<li>If extrapolation is impossible: seen quickly and easily and not violating contours significantly = <b>u</b>; otherwise <b>minus</b>. If the object is as bad as listed minus answers, it is minus.</li>
+<li>Extrapolation is a judgement call: if resemblance to listed items is only remote, abandon it and apply the u vs – rule.</li>
+<li><b>Rule of thumb:</b> when in doubt, code <b>minus</b>. One or two minus responses do not alter interpretation; almost every record from every group has some. Do not be afraid of a minus code.</li>
+<li>Most minus answers still use <b>some</b> contours of the area; they are minus when the contours that are critical for defining the object do not exist.</li>
+<li>Items listed as minus in Table A stay minus even if popular among a subgroup (e.g. adolescents seeing a face on inverted Card X).</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Responses with several objects</h3>
+<ul>
+<li>Check each important object; assign the <b>least favourable</b> FQ of the <b>important</b> objects (o &gt; u &gt; minus). “Two people (D9) bending over pulling on some lungs (D7)”: people o, lungs are minus and important → <b>minus</b>.</li>
+<li>If the poorer object is a <b>casual addition</b>, ignore it: “two people (D9) dancing around the thing in the centre (D7), something like a drum, maybe” → o (people are the focus).</li>
+<li>Card II example: “two bears (D1) standing behind a red flower (D3)” → u, because flower is u and important. “Two dogs in a circus balancing something on their noses (D4), probably a ball”: the ball is not essential, logic is consistent, so the distortion is not serious → o.</li>
+<li>Card X lists of insects/sea creatures: if one unusual or minus item is not critical to the whole answer, code o.</li>
+</ul>
+<p class="small">Martin Mayman’s point quoted in the workbook: FQ is, in miniature, the attitude with which the person holds on to the object world. Never treat it lightly or too concretely.</p>
+</div>
+
+<div class="v">
+<h3>Form-quality distributions on the Structural Summary</h3>
+<ul>
+<li><b>FQx</b> (all responses): counts of +, o, u, –, none.</li>
+<li><b>MQual</b>: FQ distribution of human movement answers (M+, Mo, Mu, M–, Mnone).</li>
+<li><b>W+D</b>: FQ distribution of answers given to W and D areas only (the “common areas”).</li>
+</ul>
+<p><span class="lab">Percentages</span> (formulas in Section 13): XA% = (+ + o + u)/R; WDA% = same for W+D only; X+% = (+ + o)/R; Xu% = u/R; X–% = minus/R. <b>Norm means (nonpatient adults):</b> XA% .92, WDA% .94, X+% .77, X–% .07, Xu% .15; FQx+ 0.71, o 16.4, u 3.5, – 1.6, none 0.1. S– mean 0.25, M– mean 0.07.</p>
+<p><span class="lab">What it tells:</span> o and + = consensual reality contact; u = individualistic but intact perception; minus = impaired reality testing; X–% &gt; .20 raises concern, &gt; .29 is a PTI item, &gt; .40 is a severe flag.</p>
+</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. CONTENTS — what was seen (27 categories)</h2>
+<p class="small">Table 7. Every content in a response is coded (omissions distort ratios that depend on total content). Order: the <b>most central</b> content first, usually the first object mentioned but not always.</p>
+
+<table>
+<tr><th>Symbol</th><th>Category</th><th>Criterion / examples from the workbook</th></tr>
+<tr><td>H</td><td>Whole human</td><td>Whole human form. A real historical figure (Napoleon, Joan of Arc) also gets <b>Ay</b> as a secondary content.</td></tr>
+<tr><td>(H)</td><td>Whole human, fictional/mythological</td><td>Clowns, fairies, giants, witches, fairy-tale characters, angels, dwarfs, devils, ghosts, humanoid sci-fi creatures, human-like monsters, <b>silhouettes of humans</b>.</td></tr>
+<tr><td>Hd</td><td>Human detail</td><td>Incomplete human: arm, head, leg, fingers, feet, lower part of a person, person without a head.</td></tr>
+<tr><td>(Hd)</td><td>Human detail, fictional</td><td>Head of the devil, arm of a witch, eyes of an angel, parts of humanoid sci-fi creatures, jack-o-lantern, <b>all masks except animal masks</b>.</td></tr>
+<tr><td>Hx</td><td>Human experience</td><td>Clear, unequivocal attribution of human emotion or sensory experience: “two people in love looking at each other,” “a very sad cat,” “people angry at each other,” “a woman smelling something,” “in great pain.” <b>Not Hx</b> if equivocal: “people at a party,” “an angry-looking face,” “a mean-looking person,” “two people who look tired.” Usually secondary; <b>primary</b> for formless M answers (love, hate, depression, sound, smell, fear), which also get <b>AB</b>.</td></tr>
+<tr><td>A</td><td>Whole animal</td><td>Real animal.</td></tr>
+<tr><td>(A)</td><td>Whole animal, fictional</td><td>Unicorn, dragon, magic frog, flying horse, Black Beauty, Jonathan Livingston Seagull.</td></tr>
+<tr><td>Ad</td><td>Animal detail</td><td>Hoof, lobster claw, head of a dog, <b>animal skin</b>.</td></tr>
+<tr><td>(Ad)</td><td>Animal detail, fictional</td><td>Wing of Pegasus, head of Peter Rabbit, legs of Pooh Bear, <b>all animal masks</b>.</td></tr>
+<tr><td>An</td><td>Anatomy</td><td>Skeletal, muscular or internal anatomy: bone structure, skull, rib cage, heart, lungs, stomach, liver, muscle fibre, vertebrae, brain. A <b>tissue slide</b> = An + Art.</td></tr>
+<tr><td>Art</td><td>Art</td><td>Paintings, drawings, illustrations (abstract or definite), art objects, statues, jewelry, chandelier, candelabra, crests, badges, seals, decorations. A <b>feather worn as decoration</b> (often Card VII) = Art. A second content usually follows: painting of two dogs = Art, A; sculpture of two witches = Art, (H); caricature of two people bending = Art, H.</td></tr>
+<tr><td>Ay</td><td>Anthropology</td><td>Specific cultural/historical connotation: totem, Roman helmet, Magna Carta, Santa Maria, Napoleon’s hat, Cleopatra’s crown, arrowhead, prehistoric axe, Indian war bonnet.</td></tr>
+<tr><td>Bl</td><td>Blood</td><td>Human or animal blood.</td></tr>
+<tr><td>Bt</td><td>Botany</td><td>Any plant life: bushes, flowers, seaweed, trees, leaves, petals, trunk, root, bird’s nest.</td></tr>
+<tr><td>Cg</td><td>Clothing</td><td>Hat, boots, belt, dress, necktie, jacket, trousers, scarf.</td></tr>
+<tr><td>Cl</td><td>Clouds</td><td>Only the content “cloud.” Fog or mist = <b>Na</b>.</td></tr>
+<tr><td>Ex</td><td>Explosion</td><td>Blast or explosion, including fireworks.</td></tr>
+<tr><td>Fi</td><td>Fire</td><td>Fire <b>or smoke</b>.</td></tr>
+<tr><td>Fd</td><td>Food</td><td>Edible human food (fried chicken, ice cream, shrimp, vegetables, cotton candy, gum, steak, a fillet of fish) or animals eating food natural to their species (bird eating a worm).</td></tr>
+<tr><td>Ge</td><td>Geography</td><td>A map, specified or unspecified.</td></tr>
+<tr><td>Hh</td><td>Household</td><td>Bed, carving knife, chair, cooking utensil, cup, garden hose, glass, lamp, lawn chair, plate, rug, silverware. An animal-skin rug = Ad with Hh secondary. Some Hh are also Art (candelabra, chandelier, centrepiece bowl).</td></tr>
+<tr><td>Ls</td><td>Landscape</td><td>Mountain, mountain range, hill, island, cave, rocks, desert, swamp, seascapes (coral reef, underwater scene).</td></tr>
+<tr><td>Na</td><td>Nature</td><td>Natural environment not Bt or Ls: sun, moon, planet, sky, water, ocean, lake, river, ice, snow, rain, fog, mist, rainbow, storm, tornado, night, raindrop.</td></tr>
+<tr><td>Sc</td><td>Science</td><td>Direct or indirect products of science/science fiction: airplane, building, bridge, car, light bulb, microscope, motorcycle, motor, musical instrument, radar station, road, rocket ship, ship, spaceship, train, telescope, TV aerial, weapons.</td></tr>
+<tr><td>Sx</td><td>Sex</td><td>Sex organs or sexual activity: penis, vagina, buttocks, breasts (not when merely identifying the sex of a figure), testes, menstruation, abortion, intercourse. Usually <b>secondary</b>; primary contents are typically H, Hd or An.</td></tr>
+<tr><td>Xy</td><td>X-ray</td><td>X-ray of skeleton or organs. When Xy is coded, <b>do not add An</b>.</td></tr>
+<tr><td>Id</td><td>Idiographic</td><td>Content that fits no category. Be sure it truly fits none first: a test tube = Sc; a carousel can be Sc (and Art if carved), so not Id.</td></tr>
+</table>
+
+<div class="v">
+<h3>Rules for multiple contents</h3>
+<ul>
+<li><b>Na outranks Bt and Ls.</b> If a response has Na with Bt and/or Ls, <b>only Na is scored</b>: “an animal stepping on stones in the water, trying to get to this bush” → A, Na (not Ls, Bt).</li>
+<li>If Bt and Ls occur without Na, score <b>only one</b> of them (A,Bt or A,Ls). Reason: Na, Bt, Ls feed the Isolation Index; this prevents one answer from inflating it.</li>
+<li>“A painting of a person with a large hat standing next to a tree” → Art, H, Cg, Bt (the painting is the central content; the picture’s contents follow). “A tree, I suppose, and a person standing next to it with a big hat” → H, Bt, Cg (person is central).</li>
+<li>All other contents in the answer are listed (primary first).</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>How contents are used</h3>
+<ul>
+<li><b>Human Cont</b> = H + (H) + Hd + (Hd) (Hx not included). <b>Pure H</b> = H only. Norm Human Cont mean 5.5; Pure H mean 3.2.</li>
+<li><b>A%</b> (animal content) shows stereotypy; A mean 8.0. Very high = stereotyped, economical.</li>
+<li><b>Isolation Index</b> = (Bt + 2Cl + Ge + Ls + 2Na)/R. Norm mean .19; &gt; .24 is a DEPI/CDI item; .33+ marked withdrawal.</li>
+<li><b>An + Xy</b> = body concern; <b>Fd</b> = dependency; <b>Bl, Fi, Ex</b> = intense, poorly modulated affect or aggression imagery; <b>Cg</b> &gt; 3 in HVI; <b>2AB + Art + Ay</b> = intellectualization; <b>Sx</b> = sexual preoccupation; <b>Sc</b> = impersonal/mechanical focus; <b>Hx</b> = intellectualized emotion.</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Content means (nonpatient adults, Table 13)</h3>
+<p class="small">H 3.21 · (H) 1.22 · Hd 0.84 · (Hd) 0.21 · Hx 0.03 · A 7.96 · (A) 0.27 · Ad 2.30 · (Ad) 0.10 · An 0.54 · Art 0.90 · Ay 0.35 · Bl 0.20 · Bt 2.37 · Cg 1.41 · Cl 0.14 · Ex 0.20 · Fi 0.56 · Food 0.21 · Ge 0.05 · Hh 0.99 · Ls 0.86 · Na 0.36 · Sc 1.12 · Sx 0.11 · Xy 0.05 · Idio 1.36.</p>
+</div>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. POPULAR RESPONSES (P)</h2>
+<div class="v">
+<h3>P — Popular</h3>
+<p><span class="lab">Definition:</span> the 13 answers that appear at least once in every three protocols. P is an either/or code, written in a separate column after contents.</p>
+<p><span class="lab">General rules:</span> the card need not be upright, but for Cards I, II, III, IV, V, VII, VIII, IX the <b>head of the figure must lie in the same position</b> as if upright. A near-popular (altered content or location) is <b>not P</b>: the commonest case is Card V bat/butterfly with the external D10 areas excluded.</p>
+<table>
+<tr><th>Card</th><th>Location</th><th>Popular answer</th></tr>
+<tr><td>I</td><td>W</td><td>Bat (apex = top of bat, whole blot)</td></tr>
+<tr><td>I</td><td>W</td><td>Butterfly (apex = top, whole blot)</td></tr>
+<tr><td>II</td><td>D1</td><td>Animal specifically identified as <b>bear, dog, elephant or lamb</b> (usually head/upper body; whole animal also P)</td></tr>
+<tr><td>III</td><td>D9</td><td>Human figure or representations (dolls, caricatures). If D1 is used as two humans, D7 or Dd31 must <b>not</b> be part of the human figure for P</td></tr>
+<tr><td>IV</td><td>W or D7</td><td>Human or human-like figure (giant, monster, sci-fi creature). <b>Animal figures are not P</b></td></tr>
+<tr><td>V</td><td>W</td><td>Bat (apex = top, whole blot)</td></tr>
+<tr><td>V</td><td>W</td><td>Butterfly (apex = top, whole blot)</td></tr>
+<tr><td>VI</td><td>W or D1</td><td>Animal skin, hide, rug or pelt (also inside a whole-animal description if the skin/hide is mentioned or clearly implied)</td></tr>
+<tr><td>VII</td><td>D9</td><td>Human head or face specifically female, child or Indian; or D1, D2, Dd23 (D5 usually hair/feather). If entire D2 or Dd23 is used, P only if the head/face is restricted to D9</td></tr>
+<tr><td>VIII</td><td>D1</td><td>Whole animal, usually canine, feline or rodent, head adjacent to D4</td></tr>
+<tr><td>IX</td><td>D3</td><td>Human or human-like figure (witch, giant, monster, sci-fi creature)</td></tr>
+<tr><td>X</td><td>D1</td><td>Crab, all appendages in D1</td></tr>
+<tr><td>X</td><td>D1</td><td>Spider, all appendages in D1</td></tr>
+</table>
+<p><span class="lab">Tallies:</span> P norm mean 6.6 (range 3–10). Low P = idiosyncratic/oppositional perception; very high P = over-conventional. P &lt; 3 or &gt; 8 counts in S-CON; P &gt; 7 counts in OBS. Populars also feed GHR/PHR (Step 5: Populars on Cards II, IV, VII, IX).</p>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. ORGANIZATIONAL ACTIVITY (Z SCORES)</h2>
+<p class="small">An individual Z has no meaning; the frequency (Zf), sum (ZSum) and difference from expected (Zd) are what matter.</p>
+
+<div class="v">
+<h3>When is a Z scored?</h3>
+<p>A Z is assigned to any response that <b>includes form</b> and meets <b>at least one</b> of four criteria:</p>
+<ol>
+<li><b>ZW</b>: a whole response with DQ +, o or v/+ (not Wv).</li>
+<li><b>ZA</b>: two or more separate objects in <b>adjacent</b> (touching) detail areas, reported in a meaningful relationship.</li>
+<li><b>ZD</b>: two or more separate objects in <b>distant</b> (non-touching) detail areas, in a meaningful relationship.</li>
+<li><b>ZS</b>: white space <b>integrated</b> with other blot areas.</li>
+</ol>
+<ul>
+<li>ZA/ZD answers always have DQ + or v/+ (“two people looking at each other,” “an animal walking across a creek,” “fire coming out of a rocket,” “a monster sitting on a stump”).</li>
+<li><b>Form must be used.</b> Paint splotches (C, DQv) and smoke “all grey” (C′) get no Z. Wv responses get no Z.</li>
+<li>White-space-only answers get no Z; the response must use other blot areas too. “A mask… these are the eyes” on Card I (white as eyes and mouth) earns ZS. DS5 alone as a rocket does not.</li>
+<li><b>Guard against false ZS</b> on Cards III and X: when a face is built from separate D/Dd areas and the outline simply swallows the white background, that is closure, not integration; do not score ZS unless the white is specifically used (clown with white paint).</li>
+<li>If more than one criterion applies, <b>assign the highest value</b> (e.g. Card I whole answer “a person in the middle (D4) and two people dancing around her (D2)”: ZW = 1.0, ZA = 4.0 → 4.0).</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Table 9 — Z values</h3>
+<table>
+<tr><th>Card</th><th>W (DQ +, v/+, o)</th><th>Adjacent detail</th><th>Distant detail</th><th>White-space integration</th></tr>
+<tr><td>I</td><td class="n">1.0</td><td class="n">4.0</td><td class="n">6.0</td><td class="n">3.5</td></tr>
+<tr><td>II</td><td class="n">4.5</td><td class="n">3.0</td><td class="n">5.5</td><td class="n">4.5</td></tr>
+<tr><td>III</td><td class="n">5.5</td><td class="n">3.0</td><td class="n">4.0</td><td class="n">4.5</td></tr>
+<tr><td>IV</td><td class="n">2.0</td><td class="n">4.0</td><td class="n">3.5</td><td class="n">5.0</td></tr>
+<tr><td>V</td><td class="n">1.0</td><td class="n">2.5</td><td class="n">5.0</td><td class="n">4.0</td></tr>
+<tr><td>VI</td><td class="n">2.5</td><td class="n">2.5</td><td class="n">6.0</td><td class="n">6.5</td></tr>
+<tr><td>VII</td><td class="n">2.5</td><td class="n">1.0</td><td class="n">3.0</td><td class="n">4.0</td></tr>
+<tr><td>VIII</td><td class="n">4.5</td><td class="n">3.0</td><td class="n">3.0</td><td class="n">4.0</td></tr>
+<tr><td>IX</td><td class="n">5.5</td><td class="n">2.5</td><td class="n">4.5</td><td class="n">5.0</td></tr>
+<tr><td>X</td><td class="n">5.5</td><td class="n">4.0</td><td class="n">4.5</td><td class="n">6.0</td></tr>
+</table>
+</div>
+
+<div class="v">
+<h3>Zf, ZSum, Zest, Zd</h3>
+<p><span class="lab">Zf</span> = number of responses with a Z score (norm mean 11.8). <span class="lab">ZSum</span> = sum of the Z values. <span class="lab">Zest</span> = expected ZSum from Table 11 for that Zf. <span class="lab">Zd = ZSum – Zest</span> (norm mean +0.57; interpretable range ±3.0).</p>
+<p><span class="lab">Table 11 (Zf → Zest):</span></p>
+<table>
+<tr><th>Zf</th><th>Zest</th><th>Zf</th><th>Zest</th><th>Zf</th><th>Zest</th><th>Zf</th><th>Zest</th></tr>
+<tr><td>1</td><td>—</td><td>14</td><td>45.5</td><td>26</td><td>88.0</td><td>39</td><td>134.0</td></tr>
+<tr><td>2</td><td>2.5</td><td>15</td><td>49.0</td><td>27</td><td>91.5</td><td>40</td><td>137.5</td></tr>
+<tr><td>3</td><td>6.0</td><td>16</td><td>52.5</td><td>28</td><td>95.0</td><td>41</td><td>141.0</td></tr>
+<tr><td>4</td><td>10.0</td><td>17</td><td>56.0</td><td>29</td><td>98.5</td><td>42</td><td>144.5</td></tr>
+<tr><td>5</td><td>13.5</td><td>18</td><td>59.5</td><td>30</td><td>102.5</td><td>43</td><td>148.0</td></tr>
+<tr><td>6</td><td>17.0</td><td>19</td><td>63.0</td><td>31</td><td>105.5</td><td>44</td><td>152.0</td></tr>
+<tr><td>7</td><td>20.5</td><td>20</td><td>66.5</td><td>32</td><td>109.5</td><td>45</td><td>155.5</td></tr>
+<tr><td>8</td><td>24.0</td><td>21</td><td>70.0</td><td>33</td><td>112.5</td><td>46</td><td>159.0</td></tr>
+<tr><td>9</td><td>27.5</td><td>22</td><td>73.5</td><td>34</td><td>116.5</td><td>47</td><td>162.5</td></tr>
+<tr><td>10</td><td>31.0</td><td>23</td><td>77.0</td><td>35</td><td>120.0</td><td>48</td><td>166.0</td></tr>
+<tr><td>11</td><td>34.5</td><td>24</td><td>81.0</td><td>36</td><td>123.5</td><td>49</td><td>169.5</td></tr>
+<tr><td>12</td><td>38.0</td><td>25</td><td>84.5</td><td>37</td><td>127.0</td><td>50</td><td>173.0</td></tr>
+<tr><td>13</td><td>41.5</td><td></td><td></td><td>38</td><td>130.5</td><td></td><td></td></tr>
+</table>
+<p class="small">Table values transcribed from the workbook; Zf = 1 has no entry in the OCR copy. Check against the printed table before clinical use.</p>
+<p><span class="lab">What Zd tells:</span> Zd &gt; +3.0 overincorporation (thorough, slow, perfectionistic); Zd &lt; –3.0 underincorporation (hasty, impulsive scanning that misses cues). |Zd| &gt; 3.5 is an S-CON item; Zd &gt; +3.5 is in HVI; Zd &gt; +3.0 in OBS. <b>Zf &gt; 12</b> flags effort (HVI, OBS). Example from the workbook: Zf 15, ZSum 51.0, Zest 49.0 → Zd +2.0.</p>
+<p class="ex"><span class="lab">Worked Z example (Card VIII):</span> <code>W+ FMa.FCo 2 A,Ls P 4.5 COP</code>. Whole + related objects, so both ZW and ZA apply; the higher Card VIII value (4.5) is used.</p>
+</div>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. SPECIAL SCORES — all 15, in depth</h2>
+<p class="small">Fifteen special scores: <b>six critical (cognitive)</b> DV, INCOM, DR, FABCOM, ALOG, CONTAM; <b>one</b> perseveration PSV; <b>four special content characteristics</b> AB, AG, COP, MOR; <b>two human-representation scores</b> GHR, PHR; <b>one</b> personalized answer PER; <b>one</b> special colour phenomenon CP. (Counted this way the workbook lists DV, INCOM, DR, FABCOM, ALOG, CONTAM, PSV, AB, AG, COP, MOR, GHR, PHR, PER, CP = 15.)</p>
+
+<div class="v">
+<h3>Level 1 vs Level 2 (DV, DR, INCOM, FABCOM)</h3>
+<p>Gauge how far the answer disregards reality. <b>Level 1</b>: mild, naïve, careless wording or loose judgement that sounds immature or poorly thought through. <b>Level 2</b>: severe, manifestly bizarre, markedly flawed judgement, striking detachment from the task. When in doubt, <b>choose Level 1</b> (conservative). Do <b>not</b> consider age, education or culture when choosing the level (those matter only in interpretation).</p>
+<p>ALOG and CONTAM have no levels. Implausible transparencies are always FABCOM Level 2.</p>
+</div>
+
+<h3 class="sub">8A. Deviant verbalizations</h3>
+<div class="v">
+<h3>DV — Deviant Verbalization (weight 1 for DV1, 2 for DV2)</h3>
+<p><span class="lab">Definition/rule:</span> an inapplicable word. Two forms.</p>
+<ul>
+<li><b>Neologism:</b> an invented or wrongly used word. DV1: “spiders trying to <i>squish</i> each other,” “a <i>flyplopping</i>,” “a <i>misappropriated</i> person, like from Russia,” “flowers have a <i>butterscotchy</i> center,” “this blood is all <i>smushy</i>.” DV2: “a woman with a <i>disrethal</i> air,” “some bacteria you see under a <i>telescope</i>,” “the <i>public arch</i> of somebody,” “snakes in the Bible, from the garden of <i>evil</i>,” “people <i>cahooping</i> on this rock.”</li>
+<li><b>Redundancy:</b> twice naming the nature of the object. DV1: “a tiny little bird,” “the dead corpse of a person,” “empty, like a hollow void.” DV2: “the two twin lips of a vagina,” “a trio of three people,” “a matched brace of lungs,” “the double two balls on a pawnbroker’s sign.” (“Little tiny” is not DV.)</li>
+<li><b>Wrong word for a part</b> (tentacles for antennae on a butterfly) is <b>not DV</b>; it is INCOM.</li>
+<li><b>Misnamed chromatic colour:</b> pursue in the Inquiry. If the person corrects the verbal slip (or colour vision is intact and no correction is given) code DV; misidentified colour may also alter the colour determinant.</li>
+<li>A DV inside a DR is <b>not scored separately</b>; only DR is coded.</li>
+</ul>
+<p><span class="lab">What it tells:</span> slippage in word choice rather than logic; occasional DV1 is common and benign (norm DV mean 0.59).</p>
+</div>
+
+<div class="v">
+<h3>DR — Deviant Response (weight 3 for DR1, 6 for DR2)</h3>
+<p><span class="lab">Definition/rule:</span> wording that signals detachment from or distortion of the task. Two forms; <b>if a DV is present in a DR answer, score only DR</b>.</p>
+<ul>
+<li><b>Inappropriate phrase</b>, <i>embedded in the response and relating to it</i>. DR1: “it could be oysters but I guess they’re out of season,” “it might be a cat, my father always hated cats,” “a bird, but I wanted to see a butterfly,” “a vagina, whoever made these was preoccupied.” DR2: “some kind of bug that no one has ever seen,” “the face of Clinton if you’re a Democrat.”</li>
+<li><b>Parenthetical comments are not DR</b>: “These are really hard to figure out,” “Oh, we’re getting colour for a change,” “I guess I could find a lot of things here if I try.”</li>
+<li><b>Circumstantial response</b>: rambling, fluid elaboration that moves off target, sometimes never returning to the object. DR1: “like chicken from Colonel Sanders, but my mother makes it better, I think I must be getting hungry”; “trees way off on a hill, so peaceful, a place you’d want to get away from everything.” DR2: “an animal nose, maybe equine or bovine, like in that play so filled with passion and psychological drama. I saw it twice. Yes, the nose of a horse”; the oil-on-water answer that turns to “filthy people… ought to be forced to wallow in their own filth.”</li>
+<li><b>Not circumstantial:</b> self-corrections or careful, stilted articulation that still stays on the object (“Over here, no wait. O.k., a head, maybe… a dog. No, a fox is better”) or a long but task-appropriate elaboration of the organization of the response.</li>
+<li>Strained reasoning that appears <b>only because an examiner question provoked it</b> is not ALOG; DR can be scored for the concreteness added (“they do that all the time”).</li>
+</ul>
+<p><span class="lab">What it tells:</span> loose, poorly bounded thinking; DR2 = problems maintaining ideational control. Norm DR mean 0.39.</p>
+</div>
+
+<h3 class="sub">8B. Inappropriate combinations</h3>
+<div class="v">
+<h3>INCOM — Incongruous Combination (weight 2 for INCOM1, 4 for INCOM2)</h3>
+<p><span class="lab">Rule:</span> one or more highly implausible or impossible <b>features or activities attributed to a <u>single</u> object</b>. <b>Cartoon-like answers</b> (“a cartoon of…”) are not INCOM. Condensation across discrete blot areas into one object.</p>
+<p><span class="lab">Examples:</span> INCOM1: “a bat, here are the wings, body and these are his hands”; “red bears”; “a man with yellow eyes”; “a spider with a lot of antlers”; “a cat’s face, it looks like he’s smiling.” INCOM2: “a frog with four testicles”; “a woman with the head of a chicken”; “a marvelous penis with wings”; “a dog there, he’s laughing out loud”; “a person with two heads.”</p>
+<p><span class="lab">What it tells:</span> condensation error; Level 2 indicates more serious slippage. Norm mean 0.56.</p>
+</div>
+
+<div class="v">
+<h3>FABCOM — Fabulized Combination (weight 4 for FAB1, 7 for FAB2)</h3>
+<p><span class="lab">Rule:</span> an implausible or impossible <b>relationship between two or more objects</b> (or an implausible activity). Except for transparencies it always involves two or more objects. Level 1 often reads like something that, if called a cartoon, would not be scored. <b>Implausible transparencies are always Level 2.</b></p>
+<p><span class="lab">Examples:</span> FAB1: “two chickens holding basketballs,” “two ants dancing,” “mice on a merry-go-round,” “two dogs doing a high five,” “insects having a party,” “two beavers trimming a Christmas tree.” FAB2: “two women attacking a submarine,” “a big man sitting there and you can see his heart pumping,” “the head of a rabbit with smoke coming out of his eyes.”</p>
+<p><span class="lab">What it tells:</span> illogical linkage of accurately perceived objects; FAB2 (Level 2) is a PTI criterion. Norm mean 0.27.</p>
+</div>
+
+<div class="v">
+<h3>CONTAM — Contamination (weight 7)</h3>
+<p><span class="lab">Rule:</span> two or more impressions fused into one response in a way that clearly violates reality and impairs the adequacy of both (like a double exposure). Unlike INCOM (discrete areas into one object), CONTAM uses <b>a single discrete area</b> for both. Often (not always) includes a neologism.</p>
+<p><span class="lab">Examples:</span> “the face of a <i>bug-ox</i>”; Card III D3 “a <i>butterflower</i>”; “blood and an island, so it must be a <i>bloody island</i>”; “fire and a mountain, so some sort of <i>fire mountain</i>”. Subtle one that appears in the Inquiry: Card I “a butterfly” whose inquiry gives wings, body, <b>and</b> eyes, mouth, ears of a face in the same area: <code>WSo Fo A P 3.5 CONTAM</code>.</p>
+<p><b>When CONTAM is coded, do not add DV, DR, INCOM, FABCOM or ALOG</b> (it already implies ALOG).</p>
+<p><span class="lab">What it tells:</span> the most serious cognitive code (norm mean 0.00 in nonpatient adults); a breakdown of boundaries between ideas.</p>
+</div>
+
+<h3 class="sub">8C. Inappropriate logic</h3>
+<div class="v">
+<h3>ALOG — Inappropriate Logic (weight 5)</h3>
+<p><span class="lab">Rule:</span> strained, simplistic, illogical reasoning used <b>spontaneously</b> to justify a response, typically a concrete “because” based on size, position, colour or some feature: “this must be the North Pole <i>because it is at the top of the card</i>,” “he must be a coal miner <i>because he’s all black</i>,” “it must be lettuce <i>because it’s next to this rabbit</i>,” “a giant bird <i>because it takes up all of it</i>.”</p>
+<p><span class="lab">Spontaneity test:</span> score ALOG when the logic appears in the basic response, at the onset of the Inquiry, or in answer to a question about a <b>key word in the response</b> (e.g. “he must be evil, he’s wearing a black hat”; “a sad man, it has to be, his mustache droops”; “dragons, because they’re the only ones that eat women”). If the strained logic is <b>provoked by an examiner question</b> unrelated to a key word (“African people?” → “that must be a drum because that’s what they dance around”), <b>do not code ALOG</b>; add a DR for the concreteness if appropriate.</p>
+<p><span class="lab">What it tells:</span> a breakdown in the logic of thought, not just wording. Norm mean 0.04.</p>
+</div>
+
+<h3 class="sub">8D. Perseveration</h3>
+<div class="v">
+<h3>PSV — Perseveration</h3>
+<p>Three separate types (identify the type; the code is the same):</p>
+<ol>
+<li><b>Within-card:</b> <b>consecutive</b> answers with identical location, DQ, determinants, FQ, content category and Z (if assigned). The exact content can vary slightly within the same category; P need not match; special scores need not match. Most common on Card V.</li>
+<li><b>Content:</b> the person identifies the new object as the same one seen earlier (“there are those people again, but they aren’t fighting now”). The codes of the second answer may differ markedly.</li>
+<li><b>Mechanical:</b> the same answer repeated card after card (“bat” for Card I, II, III…). Usually in short, impaired records (R &lt; 14 = invalid; consider re-test).</li>
+</ol>
+<p><span class="lab">What it tells:</span> cognitive inflexibility, neuropsychological problems, or a strong preoccupation. Norm mean 0.07.</p>
+</div>
+
+<h3 class="sub">8E. Special content characteristics</h3>
+<div class="v">
+<h3>AB — Abstract Content</h3>
+<p><span class="lab">Two classes:</span> (1) <b>Hx-only content with a formless M</b> (DQv): “This whole thing represents depression, it’s all black and gloomy” <code>Wv Mp.C′ Hx AB</code>; “It’s all anger, intense colours blended” <code>Wv Ma.C.Y Hx AB</code>; “It’s a mess, like a tremendously loud sound” <code>Wv Ma Hx AB</code>. (2) <b>Form is used and the person articulates a clear symbolic representation</b>: “a design representing the love of life” <code>Do Fu Art AB</code>; “two people in love, the red in the middle shows their love and longing” <code>D+ Ma.Co 2 H,Hx P 4.0 AB</code>; “a statue representing communist tyranny,” “a heart, it’s a symbol for Valentine’s Day,” “a mask that represents evil,” “two people holding hands, they’re blue to symbolize their serenity.” <b>Abstract paintings are not AB</b> unless a specific representation is stated.</p>
+<p><span class="lab">Use:</span> counts double in the Intellectualization Index 2AB + Art + Ay (norm AB mean 0.16).</p>
+</div>
+
+<div class="v">
+<h3>AG — Aggressive Movement</h3>
+<p><span class="lab">Rule:</span> any movement response (M, FM, m) in which the action is clearly aggressive (fighting, arguing, attacking, tearing, glaring, smashing). Examples: “a man glaring right at you,” “a bullet smashing through something,” “a piece of denim being torn,” “two people arguing,” “a face of a man, he’s furious.”</p>
+<p><span class="lab">Caution:</span> the <b>object must be doing the aggressive act</b>. An object that <i>has been</i> bombed, shot or damaged (“a city that has been bombed”) is not AG; an explosion per se is not AG. Norm mean 1.11.</p>
+</div>
+
+<div class="v">
+<h3>COP — Cooperative Movement</h3>
+<p><span class="lab">Rule:</span> two or more objects in <b>unequivocally positive or cooperative interaction</b>. “Two people looking at something” or “talking” alone are <b>not</b> COP. <b>Dancing</b> is always COP when two or more objects dance. Both AG and COP can be coded for cooperation in an aggressive act (“two wolves attacking some other animal,” “two insects trying to knock down this post”). Other examples: “two men lifting something,” “two people leaning toward each other sharing a secret,” “a bird feeding her young,” “two children on a see-saw.” Norm mean 2.00; COP &lt; 2 in DEPI and CDI.</p>
+</div>
+
+<div class="v">
+<h3>MOR — Morbid Content</h3>
+<p><span class="lab">Two classes:</span> (1) object identified as <b>dead, destroyed, ruined, spoiled, damaged, injured or broken</b>: a broken mirror, a dead dog, a worn-out pair of boots, a bear that is hurt, a wound, a torn coat, a decaying leaf, a lab slide of an amoeba, roots torn out of the ground, a bleeding face, a broken-down house, a battered butterfly. (2) object given a clearly <b>dysphoric feeling or characteristic</b>: a gloomy house, a sad tree, an unhappy person, a person crying, depression. Norm mean 0.79; MOR &gt; 2 (DEPI), &gt; 3 (S-CON).</p>
+</div>
+
+<h3 class="sub">8F. Human representation</h3>
+<div class="v">
+<h3>GHR / PHR — Good vs Poor Human Representation</h3>
+<p><span class="lab">Which answers qualify (“human representational”)?</span> Score GHR/PHR only for responses that meet any of: (1) <b>any human content</b> H, (H), Hd, (Hd), Hx; (2) <b>determinant M</b>; (3) an <b>FM response with COP or AG</b>. Every such answer receives exactly one of GHR or PHR.</p>
+<p><span class="lab">Table 10 — apply the steps in order, stop at the first that decides:</span></p>
+<ol>
+<li><b>GHR</b> if Pure H, FQ +/o/u, no cognitive special scores except DV, and no AG or MOR.</li>
+<li><b>PHR</b> if (a) FQ minus or none, or (b) FQ +/o/u with ALOG, CONTAM or any Level 2 cognitive special score.</li>
+<li><b>GHR</b> for remaining answers with COP and without AG.</li>
+<li><b>PHR</b> for remaining answers with (a) FABCOM or MOR, or (b) content An.</li>
+<li><b>GHR</b> for remaining answers to Cards II, IV, VII, IX that are Popular.</li>
+<li><b>PHR</b> for remaining answers with (a) AG, INCOM or DR, or (b) an <b>Hd</b> coding (not (Hd)).</li>
+<li><b>GHR</b> for everything else.</li>
+</ol>
+<table>
+<tr><th>Code</th><th>Decision</th></tr>
+<tr><td><code>Do Fo H</code></td><td>GHR at Step 1</td></tr>
+<tr><td><code>Do Fo Hd</code></td><td>PHR at Step 6 (Hd, not pure H)</td></tr>
+<tr><td>Card III <code>D+ Ma.FYo 2 H,Cg P 3.0 FABCOM</code></td><td>PHR at Step 4</td></tr>
+<tr><td>Card IX <code>DSo FC′o (Hd)</code></td><td>GHR at Step 7</td></tr>
+<tr><td>Card VIII <code>W+ FMa.FCo 2 A,Bt 4.5 COP,ALOG</code></td><td>PHR at Step 2</td></tr>
+<tr><td>Card VII <code>D+ Ma.mpo 2 Hd,Art P 3.0 DV</code></td><td>GHR at Step 5</td></tr>
+</table>
+<p><span class="lab">What it tells:</span> quality of internalized human relationship templates; GHR &gt; PHR is adaptive. Norm: GHR 4.9, PHR 1.5.</p>
+</div>
+
+<h3 class="sub">8G. Personalized answers and colour phenomenon</h3>
+<div class="v">
+<h3>PER — Personalized Answer</h3>
+<p><span class="lab">Rule:</span> the person refers to <b>personal knowledge or experience</b> to justify or clarify a response (usually I, me, my, we, but not always). Examples: “we had one like that once,” “I see them all the time in the yard,” “I used to make them like this,” “my father showed me some once,” “if you ever took biology you know they look like that,” “I bought one like it for my daughter,” “my grandfather used to collect them,” “people use them for decorations a lot.”</p>
+<p><span class="lab">Not PER:</span> ordinary commentary (“they used them a long time ago,” “I’ve never seen one but I think they’re like that,” “I don’t like them,” “it looks like a bat to me”).</p>
+<p><span class="lab">What it tells:</span> defensive authoritarianism/needing to be right; norm mean 0.92.</p>
+</div>
+
+<div class="v">
+<h3>CP — Color Projection</h3>
+<p><span class="lab">Rule:</span> the person reports <b>chromatic colour in an achromatic blot or area</b> (rare, mostly Cards IV, V; often hinted at: “Oh what a beautiful butterfly,” then “it has a pleasant purple colouring”). The determinant is usually <b>diffuse shading</b> (FY, YF, Y) because the person uses shading features to delineate the colour. Chromatic-colour determinants (FC, CF, C) are <b>never</b> coded for CP answers. Norm mean 0.01.</p>
+<p><span class="lab">What it tells:</span> denial-based defence that replaces unpleasant affect with a pleasant, unreal one (a DEPI/affect-cluster flag).</p>
+</div>
+
+<div class="v">
+<h3>WSum6 and Sum6</h3>
+<table>
+<tr><th>Special score</th><th>Level 1 weight</th><th>Level 2 weight</th></tr>
+<tr><td>DV</td><td class="n">1</td><td class="n">2</td></tr>
+<tr><td>INCOM</td><td class="n">2</td><td class="n">4</td></tr>
+<tr><td>DR</td><td class="n">3</td><td class="n">6</td></tr>
+<tr><td>FABCOM</td><td class="n">4</td><td class="n">7</td></tr>
+<tr><td>ALOG</td><td colspan="2" class="n">5</td></tr>
+<tr><td>CONTAM</td><td colspan="2" class="n">7</td></tr>
+</table>
+<p><b>Raw Sum6</b> = total count of all Level 1 and Level 2 DV, INCOM, DR, FABCOM plus ALOG and CONTAM (norm mean 1.9). <b>WSum6</b> = Σ(weight × frequency) (norm mean 4.5; Level 2 mean 0.06). The formula in the workbook: 1×DV1 + 2×DV2 + 2×INCOM1 + 4×INCOM2 + 3×DR1 + 6×DR2 + 4×FAB1 + 7×FAB2 + 5×ALOG + 7×CONTAM.</p>
+</div>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. COMBINING SPECIAL SCORES &amp; SPECIAL CASES</h2>
+<div class="v">
+<h3>Independence vs overlap</h3>
+<ul>
+<li><b>Nine scores are independent</b> and are always entered whenever present: PSV, AB, AG, COP, MOR, GHR, PHR, PER, CP.</li>
+<li><b>CONTAM</b> excludes all other critical scores in the same response.</li>
+<li><b>The remaining critical scores</b> (DV, DR, INCOM, FABCOM, ALOG): code more than one only if the verbiage that earns each is <b>separate and non-overlapping</b>. The same words or the same instance of confusion must never produce two critical scores.</li>
+<li>“Two bears slapping their hands together”: INCOM (hands) is embedded in the wording that earns FABCOM → code <b>FABCOM only</b>.</li>
+<li>“Two pink bears climbing the sides of an ice cream sundae”: INCOM1 (pink bears) and FABCOM2 (climbing the sundae) are independent → code <b>both</b>.</li>
+<li>A DV inside a DR answer is not coded (DR only).</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Special cases collected from the workbook</h3>
+<table>
+<tr><th>Situation</th><th>Rule</th></tr>
+<tr><td>Bat/butterfly on I or V, small external areas omitted</td><td>Not W (Dd/D), not P.</td></tr>
+<tr><td>D areas combined into a single object</td><td>Dd. Separate objects, each kept intact: D with DQ +.</td></tr>
+<tr><td>Area not in Table A</td><td>Dd99.</td></tr>
+<tr><td>S answer with no other blot area</td><td>No Z.</td></tr>
+<tr><td>Face on III/X outlined with white inside</td><td>No ZS unless white is specifically used.</td></tr>
+<tr><td>Formless “cloud / blood / leaf”</td><td>DQv, unless a form demand is added in the description (→ o).</td></tr>
+<tr><td>Colour used only to point to location</td><td>No colour determinant.</td></tr>
+<tr><td>Beautiful/pretty/delicate on coloured area with no colour mention</td><td>Do not score colour.</td></tr>
+<tr><td>C touching a formed object (“red blood on the bears”)</td><td>Step down to CF.</td></tr>
+<tr><td>Animal doing a human-type act</td><td>M, not FM.</td></tr>
+<tr><td>Abstract/painting/picture/caricature of an action</td><td>Passive superscript.</td></tr>
+<tr><td>Same object both active and passive</td><td>Active only.</td></tr>
+<tr><td>Static unnatural tension (hanging coat, stretched skin, hanged man)</td><td>m.</td></tr>
+<tr><td>Smoke / X-ray with no grey-black wording</td><td>F; usually C′ or Y.</td></tr>
+<tr><td>“Dark/light” unclear</td><td>Y (diffuse shading).</td></tr>
+<tr><td>Bumpy surface: visual → V; tactile → T</td><td>Ask if unclear.</td></tr>
+<tr><td>Depth from size/contour (no shading)</td><td>FD.</td></tr>
+<tr><td>Two objects differentiated (man and woman)</td><td>No pair.</td></tr>
+<tr><td>Reflection coded</td><td>No pair.</td></tr>
+<tr><td>Same category twice in a blend (FC and CF)</td><td>Use the one with least form (CF).</td></tr>
+<tr><td>More than 3 determinants</td><td>Re-check.</td></tr>
+<tr><td>Real historical figure</td><td>H plus Ay.</td></tr>
+<tr><td>Animal mask</td><td>(Ad). Other masks: (Hd).</td></tr>
+<tr><td>Animal skin rug</td><td>Ad, Hh.</td></tr>
+<tr><td>Na with Bt/Ls</td><td>Na only.</td></tr>
+<tr><td>Tissue slide</td><td>An, Art.</td></tr>
+<tr><td>Xy coded</td><td>No An.</td></tr>
+<tr><td>Bombed city / damaged object</td><td>Not AG; MOR if damage.</td></tr>
+<tr><td>Object portrayed as a cartoon</td><td>No INCOM (cartoon characters can take any form). Level 1 FABCOM answers are the type that would escape scoring if explicitly called a cartoon.</td></tr>
+<tr><td>Wrong word for a part (tentacles for antennae)</td><td>INCOM, not DV.</td></tr>
+<tr><td>Examiner-provoked strained logic</td><td>No ALOG; consider DR.</td></tr>
+<tr><td>Hx primary, formless M</td><td>DQv, no FQ, AB.</td></tr>
+<tr><td>R &lt; 14</td><td>Invalid; re-administer; do not interpret structural data.</td></tr>
+</table>
+</div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. WORKED CODING EXAMPLES (from the workbook)</h2>
+
+<div class="v">
+<h3>Example A — Card III (information from the basic response)</h3>
+<p><i>Response:</i> “The dark area looks like two men picking something up.” <i>Inquiry:</i> “One here and here (D9), their heads, arms, legs, picking up this thing (D7), I don’t know what it is.”</p>
+<p><span class="lab">Reasoning:</span> men = H; “something” = Id; movement (picking up) = Ma; cooperative = COP; two separate related objects → DQ +; location = whole D1 (D9 as men, D7 as thing) → D; one man each side → pair; Table A: o and Popular; D1 is all connected → Z for adjacent detail = 3.0 on Card III.</p>
+<p class="ex"><code>D+ Ma.Fo 2 H,Id P 3.0 COP</code> (the first draft had ? for location, FQ, pair, second content, Z).</p>
+</div>
+
+<div class="v">
+<h3>Example B — Card I (basic response nearly complete)</h3>
+<p><i>Response:</i> “The whole thing looks like a flying bat, it’s black. The wings are out like it’s flying, here and here’s the body.”</p>
+<p><span class="lab">Reasoning:</span> W, DQo, FC′ (black), FMa (flying), A, P; Z (whole, DQo) = 1.0 on Card I. <code>Wo FMa.FC′o A P 1.0</code>. If the Inquiry adds “and these are the antennae like bats have,” add INCOM1 (feature not belonging to the object).</p>
+</div>
+
+<div class="v">
+<h3>Example C — Card VI (all information in the Inquiry)</h3>
+<p><i>Response:</i> “It’s pretty gruesome, a bullet I guess.” Inquiry reveals: the bullet (D6) is tearing through a cat (D1) with the impact (Dd22) in the rest of the blot; “those dark lines like on a tabby cat”; the head got blown away.</p>
+<p><span class="lab">Reasoning:</span> location W; DQ + (separate, related objects, both with form); determinants m<sup>a</sup> (tearing through) and FY (dark lines; emphasis was on form so FY not YF); contents Sc, Ad (head missing); FQ o (D6 bullet o; D1 animal hide o); Popular (animal skin); Z = 2.5 (W and ZA are equal on Card VI); special scores AG and MOR.</p>
+<p class="ex"><code>W+ ma.FYo Sc,Ad P 2.5 AG,MOR</code> (the workbook’s sequence-of-scores line reads “W + ma.FY o … 2.5 AG,MOR”).</p>
+</div>
+
+<div class="v">
+<h3>Example D — Card II (inquiry changes the code)</h3>
+<p><i>Response:</i> “Two witches huddled together, they have black cloaks and red hats.” Inquiry: sitting/kneeling behind a fire, leaning toward each other whispering; hats up here; red down here is flames darting up; the fire covers where their feet would be.</p>
+<p><span class="lab">Reasoning:</span> W; DQ +; Mp (huddled/whispering) + FC′ (black cloaks) + CF (red flames darting up; <b>replaces</b> the earlier FC for hats) + ma (flames darting) + FD (behind, covers feet); pair; contents (H) → (H), Cg, Fi; COP (whispering); Z: ZW 4.5 vs ZA 3.0 → 4.5.</p>
+<p class="ex"><code>W+ Mp.FC′.CF.ma.FDo 2 (H),Cg,Fi 4.5 COP</code> (the workbook prints the blend as MP.FC.CF.ma.FD; the prime on FC′ for the black cloaks is lost in the scanned copy).</p>
+</div>
+
+<div class="v">
+<h3>Example E — one-line examples of tricky codes</h3>
+<ul>
+<li>“Red must be blood on these fighting bears” → <code>FMa.CF</code> (colour on the form object: step-down).</li>
+<li>“A very pretty flower” + “it looks thin and very delicate” → <code>Fo Bt</code> (no colour verbalized).</li>
+<li>“It looks like love to me” → <code>Wv Ma Hx AB</code> (formless M; no FQ).</li>
+<li>“Two bears playing poker” → <code>M</code>, not FM; also FABCOM1.</li>
+<li>“A dog sitting there, howling at the moon” → FMa (active only).</li>
+<li>“Blood and an island, so a bloody island” → CONTAM; no other critical score.</li>
+</ul>
+</div>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11" class="g">11. THE STRUCTURAL SUMMARY — how the codes become data</h2>
+<p class="small">The Structural Summary Blank has six pages: (1) demographics, (2) Sequence of Scores, (3) Structural Summary, (4) Constellations Worksheet, (5) Z-score table, Zest and age-adjustment data, (6) Location Sheet. Three steps: <b>list the sequence of scores → tally frequencies → compute ratios, percentages and derivations</b>.</p>
+
+<div class="v">
+<h3>Step 1: Sequence of Scores</h3>
+<p>List each response’s code card by card, numbered consecutively, with columns for Card, Response no., Location + DQ, Loc. No., Determinant(s) + FQ, (2), Contents, Pop, Z, Special Scores. Entering scores beneath the response on the protocol first and copying them later is common. The Sequence itself is interpretively useful (e.g. what happens on colour cards, shifts in location, repeated codes).</p>
+</div>
+
+<div class="v">
+<h3>Step 2: Upper-section tallies</h3>
+<ul>
+<li><b>Location features:</b> Zf, ZSum, Zest; counts of W, D, Dd, S (S is not subtracted from W/D/Dd).</li>
+<li><b>DQ:</b> counts of +, o, v/+, v (regardless of location).</li>
+<li><b>Determinants:</b> each determinant tallied in the <b>Single</b> column unless it occurs in a blend; blends are listed in the Blends box and their parts are <b>not</b> added again to Single.</li>
+<li><b>Form quality:</b> FQx (+, o, u, –, none) for all responses; MQual for human movement answers; W+D for answers to W and D areas.</li>
+<li><b>Contents:</b> count of all 27 categories, whether primary or secondary in the code.</li>
+<li><b>Approach:</b> the sequence of locations per card (e.g. I: W, D, WS).</li>
+<li><b>Special scores:</b> tallies for all 15, with Level 1 / Level 2 columns; compute <b>Raw Sum6</b> and <b>WSum6</b> (Section 8).</li>
+</ul>
+</div>
+
+<div class="v">
+<h3>Sample record (19-year-old female, R = 17) — computed values from the workbook</h3>
+<p class="small">Zf 15, ZSum 51.0, Zest 49.0 · W:D:Dd 10:5:2 · EB 7:4.0 · EA 11.0 · EBPer 1.8 · eb 1:2 · es 3 · D +3 · Adj D +3 · Lambda 0.55 · Afr .55 · FC:CF+C 3:2 · Pure C 1 · SumC′:WSumC 0:4.0 · Blends:R 5:17 · XA% .71 · WDA% .80 · X–% .24 · X+% .53 · Xu% .18 · P 5 · a:p 6:2 · Ma:Mp 5:2 · 2AB+Art+Ay 5 · WSum6 3 · GHR:PHR 5:4 · Human Cont 8 · Isolation .18 · 3r+(2)/R .35 · H:(H)+Hd+(Hd) 2:6 · PTI 0 · DEPI 5 · CDI 1 · S-CON 3 · HVI Yes · OBS No.</p>
+</div>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12" class="g">12. CORE SECTION &amp; THE D-SCORE (lower section, block 1)</h2>
+
+<div class="v">
+<h3>Frequencies in the Core</h3>
+<p>R (total responses; ≥ 14 required), FM, m, SumC′ (= FC′ + C′F + C′), SumT (= FT + TF + T), SumV (= FV + VF + V), SumY (= FY + YF + Y).</p>
+</div>
+
+<div class="v">
+<h3>Lambda (L)</h3>
+<p><code>L = F / (R – F)</code>, where F = number of responses with <b>only</b> pure F as determinant. Sample: 6 pure F, 17 responses → 6/11 = 0.55. Norm mean 0.60 (range 0.11–2.33). Interpretation: L &gt; 0.99 = avoidant/simplifying style (data from such records are interpreted with their own tables); very low L = over-involvement.</p>
+</div>
+
+<div class="v">
+<h3>EB — Erlebnistypus</h3>
+<p><code>EB = Sum M : WSumC</code> with <code>WSumC = (0.5)×FC + (1.0)×CF + (1.5)×C</code> (Cn excluded). Sample: M = 7; FC 3, CF 1, C 1 → WSumC = 1.5 + 1.0 + 1.5 = 4.0 → <b>EB 7:4.0</b>.</p>
+<p><span class="lab">Style (standard CS convention):</span> introversive if M is clearly larger than WSumC, extratensive if WSumC is clearly larger, ambitent if the two are close (using the same 2.0 / 2.5 margins as EBPer; avoidant style = L &gt; 0.99). Introversive: decides by thinking things through; extratensive: uses feelings and trial-and-error; ambitent: inconsistent, less efficient.</p>
+</div>
+
+<div class="v">
+<h3>EA — Experience Actual</h3>
+<p><code>EA = Sum M + WSumC</code> (resources available for deliberate action). Sample 7 + 4.0 = 11.0. Norm mean 8.66 (SD 2.38). EA &lt; 4.0 → EB not interpretable for style; EA &lt; 6 is a CDI item.</p>
+</div>
+
+<div class="v">
+<h3>EBPer — EB Pervasive</h3>
+<p>Calculated only if <b>all three</b> hold: (1) <b>EA ≥ 4.0</b>; (2) <b>Lambda &lt; 1.0</b>; (3) the sides of EB differ by at least <b>2 points</b> if EA is 4.0–10.0, or at least <b>2.5 points</b> if EA &gt; 10.0. Then <code>EBPer = larger EB side ÷ smaller side</code> (sample: 7/4.0 = 1.8). Rule of thumb: ≥ 2.5 = rigid, pervasive use of the style (the user’s earlier sheet already said this).</p>
+</div>
+
+<div class="v">
+<h3>eb — Experience Base</h3>
+<p><code>eb = (FM + m) : (SumC′ + SumT + SumV + SumY)</code>. Left = need/stress ideation; right = shading and achromatic affect (internalized discomfort). Sample 1 : 2 (FM 1, m 0 | V 1, Y 1). Norm: left ≈ 5.0, right ≈ 3.3.</p>
+</div>
+
+<div class="v">
+<h3>es and Adj es</h3>
+<p><code>es = (FM + m) + (SumC′ + SumT + SumV + SumY)</code> (sample 3). <code>Adj es = es minus all but one m and all but one Y</code> (situational elements removed; sample unchanged, 3). Norm es mean 8.34.</p>
+</div>
+
+<div class="v">
+<h3>D Score and Adj D Score</h3>
+<p><code>D: raw difference EA – es</code>, then convert with Table 12 (each SD rounded to 2.5). <code>Adj D: EA – Adj es</code>, converted with the same table. Sample: 11.0 – 3 = +8.0 → <b>D = +3</b>, Adj D = +3.</p>
+<table>
+<tr><th>EA – es</th><th>D</th><th>EA – es</th><th>D</th></tr>
+<tr><td>+13.0 to +15.0</td><td class="n">+5</td><td>–3.0 to –5.0</td><td class="n">–1</td></tr>
+<tr><td>+10.5 to +12.5</td><td class="n">+4</td><td>–5.5 to –7.5</td><td class="n">–2</td></tr>
+<tr><td>+8.0 to +10.0</td><td class="n">+3</td><td>–8.0 to –10.0</td><td class="n">–3</td></tr>
+<tr><td>+5.5 to +7.5</td><td class="n">+2</td><td>–10.5 to –12.5</td><td class="n">–4</td></tr>
+<tr><td>+3.0 to +5.0</td><td class="n">+1</td><td>–13.0 to –15.0</td><td class="n">–5</td></tr>
+<tr><td>–2.5 to +2.5</td><td class="n">0</td><td colspan="2"></td></tr>
+</table>
+<p><span class="lab">What it tells:</span> 0 = average stress tolerance and control; positive = sturdy resources; negative = demand exceeds resources, risk of impulsive lapses. D below Adj D = situational stress is lowering control now; equal = chronic. Norm D mean –0.03, Adj D 0.15.</p>
+</div>
+
+<!-- ============ 13 ============ -->
+<h2 id="s13" class="g">13. IDEATION, AFFECT, MEDIATION &amp; PROCESSING (blocks 2–5)</h2>
+
+<h3 class="sub">Ideation section (9 entries)</h3>
+<div class="v">
+<ul>
+<li><b>a:p</b> = (Ma + FMa + ma) : (Mp + FMp + mp); a-p items count in both. Flexibility of attitudes. Sample 6:2.</li>
+<li><b>Ma:Mp</b> = active : passive human movement; a-p counts in both. Sample 5:2.</li>
+<li><b>Intellectualization Index</b> = 2×AB + (Art + Ay). Sample 2×2 + 1 = 5. Norm mean 1.57; 4–5 notable, 6+ major.</li>
+<li>Frequencies transcribed: <b>MOR</b>, <b>Sum6</b>, <b>Level 2</b> special scores, <b>M–</b>, <b>Mnone</b> (M with no form), plus <b>WSum6</b>.</li>
+</ul>
+<p><span class="lab">Tells:</span> lopsided a:p = fixed attitudes; Mp &gt; Ma = fantasy retreat; M– and Mnone = ideation that departs from reality; WSum6 shows the amount/severity of disordered thinking (norm mean 4.5).</p>
+</div>
+
+<h3 class="sub">Affect section (7 entries)</h3>
+<div class="v">
+<ul>
+<li><b>FC:CF+C</b> — FC on the left; CF + C + Cn on the right, all weighted equally here. Sample 3:2. (Norm FC 3.6, CF 2.4.)</li>
+<li><b>Pure C</b> (frequency); <b>S</b> (frequency); <b>CP</b> (frequency).</li>
+<li><b>SumC′:WSumC</b> — constriction ratio. Sample 0:4.0.</li>
+<li><b>Afr</b> = (responses to Cards VIII + IX + X) / (responses to Cards I–VII). Sample 6/11 = 0.55. <i>(The workbook text prints “VII+IX+X” in the numerator; the correct last three cards are VIII, IX, X. The old sheet’s definition was already right.)</i> Norm mean 0.67 (SD 0.16); DEPI/CDI cut-off &lt; .46 for adults.</li>
+<li><b>Blends:R</b> — number of blends vs R. Sample 5:17; norm 5.2 per ≈22.</li>
+</ul>
+<p><span class="lab">Tells:</span> FC &gt; CF+C = modulated; CF+C dominating or any Pure C = reduced modulation; SumC′ high = held-in affect; Afr low = avoidance of emotional stimuli; S = oppositional anger; CP = denial.</p>
+</div>
+
+<h3 class="sub">Mediation section (7 entries)</h3>
+<div class="v">
+<ul>
+<li><b>P</b> — count of Populars (norm 6.6).</li>
+<li><b>X+%</b> = (FQ+ + FQo)/R. Sample 9/17 = .53 (norm .77).</li>
+<li><b>XA%</b> = (FQ+ + o + u)/R. Sample 12/17 = .71 (norm .92).</li>
+<li><b>WDA%</b> = (appropriate W+D answers: +, o, u)/(W+D). Sample 12/15 = .80 (norm .94).</li>
+<li><b>X–%</b> = minus / R. Sample 4/17 = .24 (norm .07).</li>
+<li><b>S–</b> — number of minus answers using white space.</li>
+<li><b>Xu%</b> = FQu / R. Sample 3/17 = .18 (norm .15).</li>
+</ul>
+<p><span class="lab">Tells:</span> XA% and WDA% quantify reality-testing; low WDA% (distortion in obvious areas) is more serious than low XA% alone; high Xu% with low X–% = individualistic but intact; low X+% = less conventional perception.</p>
+</div>
+
+<h3 class="sub">Processing section (7 entries)</h3>
+<div class="v">
+<ul>
+<li><b>Zf</b>, <b>PSV</b>, <b>DQ+</b>, <b>DQv</b> — frequencies transcribed.</li>
+<li><b>W:D:Dd</b> — economy index. Sample 10:5:2.</li>
+<li><b>W:M</b> — aspirational ratio (W on left, M on right; not reduced). Sample 10:7. W far above M = aspirations beyond ideational capacity; norm 8.3:4.3.</li>
+<li><b>Zd</b> = ZSum – Zest. Sample 51.0 – 49.0 = +2.0.</li>
+</ul>
+<p><span class="lab">Tells:</span> amount of effort (Zf), approach (W:D:Dd), aspirations (W:M), scanning efficiency (Zd), sophistication (DQ+/DQv), flexibility (PSV).</p>
+</div>
+
+<!-- ============ 14 ============ -->
+<h2 id="s14" class="g">14. INTERPERSONAL &amp; SELF-PERCEPTION (blocks 6–7)</h2>
+
+<h3 class="sub">Interpersonal section (10 entries)</h3>
+<div class="v">
+<ul>
+<li>Frequencies: <b>COP</b>, <b>AG</b>, <b>Food</b>, <b>Pure H</b>, <b>PER</b>; ratio <b>GHR:PHR</b> (sum of each); <b>SumT</b> (from Core); <b>a:p</b> (from Ideation).</li>
+<li><b>Human Cont</b> = H + (H) + Hd + (Hd) (Hx excluded). Sample 2 + 1 + 4 + 1 = 8.</li>
+<li><b>Isolation Index</b> = (Bt + 2Cl + Ge + Ls + 2Na) / R. Sample: Ls 1 + Na 1×2 = 3 → 3/17 = .18. Norm .19.</li>
+</ul>
+<p><span class="lab">Tells:</span> COP &gt; AG and GHR &gt; PHR = adaptive relating; T = 0 = guarded distance (T &gt; 1 = unmet need); low Pure H = poor realism about people; high Food = dependency; high PER = defensive authoritarianism; Isolation &gt; .24 = withdrawal; a:p lopsided = inflexible stance with others.</p>
+</div>
+
+<h3 class="sub">Self-perception section (7 entries)</h3>
+<div class="v">
+<ul>
+<li>Frequencies: <b>Fr + rF</b>, <b>FD</b>, <b>MOR</b>, <b>An + Xy</b>, <b>SumV</b> (from Core).</li>
+<li><b>H:(H)+Hd+(Hd)</b> — Pure H on the left, other human contents on the right. Sample 2:6.</li>
+<li><b>Egocentricity Index 3r+(2)/R</b> = [3×(Fr + rF) + Sum(2)] / R. Sample: 3×1 + 3 = 6; 6/17 = .35. Norm .40 (SD .09); expected adult range roughly .33 to .44. High with reflections = self-absorbed; low = poor self-worth; V = painful self-inspection; An + Xy = body concern; MOR = damaged self-image; H ratio right-heavy = identity built on imagination/part-objects.</li>
+</ul>
+</div>
+
+<!-- ============ 15 ============ -->
+<h2 id="s15" class="g">15. THE SIX SPECIAL INDICES (Constellations Worksheet)</h2>
+<p class="small">Entered at the bottom of the Structural Summary: positive counts for PTI, DEPI, CDI, S-CON; Yes/No for HVI and OBS. Four variables are age-adjusted (see Section 16). Criteria below are copied from the workbook worksheet.</p>
+
+<div class="v">
+<h3>PTI — Perceptual-Thinking Index (0–5)</h3>
+<ol>
+<li>XA% &lt; .70 <b>and</b> WDA% &lt; .75 (both, to count as one)</li>
+<li>X–% &gt; .29</li>
+<li>Level 2 special scores &gt; 2 <b>and</b> FAB2 &gt; 0</li>
+<li>R &lt; 17 and WSum6 &gt; 12*, <b>or</b> R &gt; 16 and WSum6 &gt; 17*</li>
+<li>M– &gt; 1 <b>or</b> X–% &gt; .40</li>
+</ol>
+<p>Count of positive conditions = PTI (higher is worse; 4–5 strongly suggests serious perceptual/thinking disturbance; 3 is still meaningful).</p>
+</div>
+
+<div class="v">
+<h3>DEPI — Depression Index (positive if ≥ 5 of 7)</h3>
+<ol>
+<li>(FV + VF + V &gt; 0) <b>OR</b> (FD &gt; 2)</li>
+<li>(Colour-shading blends &gt; 0) <b>OR</b> (S &gt; 2)</li>
+<li>(3r+(2)/R &gt; .44 <b>and</b> Fr + rF = 0) <b>OR</b> (3r+(2)/R &lt; .33)*</li>
+<li>(Afr &lt; .46) <b>OR</b> (Blends &lt; 4)*</li>
+<li>(Sum Shading &gt; FM + m) <b>OR</b> (SumC′ &gt; 2)</li>
+<li>(MOR &gt; 2) <b>OR</b> (2AB + Art + Ay &gt; 3)</li>
+<li>(COP &lt; 2) <b>OR</b> (Isolate/R &gt; .24)</li>
+</ol>
+<p class="small">Correction to the earlier sheet: item 7 is COP &lt; 2 <b>or</b> Isolation &gt; .24 (not “and”). The reading is: 5 = potential for affective disruption, 6–7 = serious depressive organization.</p>
+</div>
+
+<div class="v">
+<h3>CDI — Coping Deficit Index (positive if 4 or 5 of 5)</h3>
+<ol>
+<li>(EA &lt; 6) <b>OR</b> (Adj D &lt; 0)</li>
+<li>(COP &lt; 2) <b>and</b> (AG &lt; 2)</li>
+<li>(WSumC &lt; 2.5) <b>OR</b> (Afr &lt; .46)*</li>
+<li>(Passive &gt; Active + 1) <b>OR</b> (Pure H &lt; 2)</li>
+<li>(SumT &gt; 1) <b>OR</b> (Isolate/R &gt; .24) <b>OR</b> (Food &gt; 0)</li>
+</ol>
+</div>
+
+<div class="v">
+<h3>S-CON — Suicide Constellation (positive if ≥ 8 of 12; applicable to subjects over 14)</h3>
+<ol>
+<li>FV + VF + V + FD &gt; 2</li>
+<li>Colour-shading blends &gt; 0</li>
+<li>3r+(2)/R &lt; .31 <b>or</b> &gt; .44</li>
+<li>MOR &gt; 3</li>
+<li>Zd &gt; +3.5 <b>or</b> &lt; –3.5</li>
+<li>es &gt; EA</li>
+<li>CF + C &gt; FC</li>
+<li>X+% &lt; .70</li>
+<li>S &gt; 3</li>
+<li>P &lt; 3 <b>or</b> P &gt; 8</li>
+<li>Pure H &lt; 2</li>
+<li>R &lt; 17</li>
+</ol>
+<p class="small">8 or more = urgent risk evaluation; the item list is reviewed first in any record.</p>
+</div>
+
+<div class="v">
+<h3>HVI — Hypervigilance Index</h3>
+<p>Positive if <b>condition 1 is true and at least 4 of conditions 2–8 are true</b>:</p>
+<ol>
+<li>FT + TF + T = 0 (prerequisite)</li>
+<li>Zf &gt; 12</li>
+<li>Zd &gt; +3.5</li>
+<li>S &gt; 3</li>
+<li>H + (H) + Hd + (Hd) &gt; 6</li>
+<li>(H) + (A) + (Hd) + (Ad) &gt; 3</li>
+<li>H + A : Hd + Ad &lt; 4:1</li>
+<li>Cg &gt; 3</li>
+</ol>
+</div>
+
+<div class="v">
+<h3>OBS — Obsessive Style Index</h3>
+<p>Five conditions are counted: (1) Dd &gt; 3; (2) Zf &gt; 12; (3) Zd &gt; +3.0; (4) Populars &gt; 7; (5) FQ+ &gt; 1. The index is <b>positive if ANY one</b> of these holds:</p>
+<ul>
+<li>Conditions 1 to 5 are all true;</li>
+<li>Two or more of conditions 1–4 are true <b>and</b> FQ+ &gt; 3;</li>
+<li>Three or more of conditions 1–5 are true <b>and</b> X+% &gt; .89;</li>
+<li>FQ+ &gt; 3 <b>and</b> X+% &gt; .89.</li>
+</ul>
+<p class="small">Correction to the earlier sheet, which said “positive if all five, or various subsets”.</p>
+</div>
+
+<!-- ============ 16 ============ -->
+<h2 id="s16" class="g">16. AGE ADJUSTMENTS (for younger clients)</h2>
+<div class="v">
+<p>These starred variables are adjusted on the worksheet (WSum6 in PTI; 3r+(2)/R in DEPI; Afr in DEPI and CDI).</p>
+<table>
+<tr><th>WSum6 cut-off (PTI)</th><th>R ≥ 17</th><th>R &lt; 17</th></tr>
+<tr><td>Ages 5–7</td><td>&gt; 20</td><td>&gt; 16</td></tr>
+<tr><td>Ages 8–10</td><td>&gt; 19</td><td>&gt; 15</td></tr>
+<tr><td>Ages 11–13</td><td>&gt; 18</td><td>&gt; 14</td></tr>
+</table>
+<table>
+<tr><th>Age</th><th>3r+(2)/R significant if less than</th><th>…or more than</th></tr>
+<tr><td>5</td><td>.55</td><td>.83</td></tr><tr><td>6</td><td>.52</td><td>.82</td></tr><tr><td>7</td><td>.52</td><td>.77</td></tr>
+<tr><td>8</td><td>.48</td><td>.74</td></tr><tr><td>9</td><td>.45</td><td>.69</td></tr><tr><td>10</td><td>.45</td><td>.63</td></tr>
+<tr><td>11</td><td>.45</td><td>.58</td></tr><tr><td>12</td><td>.38</td><td>.58</td></tr><tr><td>13</td><td>.38</td><td>.56</td></tr>
+<tr><td>14</td><td>.37</td><td>.54</td></tr><tr><td>15</td><td>.33</td><td>.50</td></tr><tr><td>16</td><td>.33</td><td>.48</td></tr>
+</table>
+<table>
+<tr><th>Afr significant if below</th><th>Value</th></tr>
+<tr><td>Ages 5–6</td><td>&lt; .57</td></tr><tr><td>Ages 7–9</td><td>&lt; .55</td></tr><tr><td>Ages 10–13</td><td>&lt; .53</td></tr>
+</table>
+<p class="small">Age table values were read from a scanned page; verify against the printed workbook before using in a clinical report.</p>
+</div>
+
+<!-- ============ 17 ============ -->
+<h2 id="s17" class="g">17. NONPATIENT ADULT NORMS (Table 13, N = 600)</h2>
+<div class="v">
+<p class="small">Means (SD). Brackets mark SDs that are unreliable; use median/mode for J-shaped variables. The workbook also gives separate tables for introversive, ambitent, extratensive and avoidant (high-Lambda) subgroups (Tables 15–22), children (23–24), outpatients (25–34), and inpatient depressed, schizophrenic and other groups (35+); those subgroup tables are better for interpretation than the mixed totals.</p>
+<table>
+<tr><th>Variable</th><th>Mean (SD)</th><th>Variable</th><th>Mean (SD)</th><th>Variable</th><th>Mean (SD)</th></tr>
+<tr><td>R</td><td>22.32 (4.40)</td><td>W</td><td>8.28 (2.36)</td><td>D</td><td>12.88 (3.77)</td></tr>
+<tr><td>Dd</td><td>1.16 [1.67]</td><td>S</td><td>1.57 [1.28]</td><td>DQ+</td><td>7.36 (2.23)</td></tr>
+<tr><td>DQo</td><td>13.58 (3.67)</td><td>DQv</td><td>0.98 [1.26]</td><td>DQv/+</td><td>0.39 [0.61]</td></tr>
+<tr><td>FQx+</td><td>0.71 (0.88)</td><td>FQxo</td><td>16.44 (3.34)</td><td>FQxu</td><td>3.49 (2.03)</td></tr>
+<tr><td>FQx–</td><td>1.56 (1.20)</td><td>FQxNone</td><td>0.11 [0.37]</td><td>S–</td><td>0.25 [0.56]</td></tr>
+<tr><td>M</td><td>4.30 (1.95)</td><td>FM</td><td>3.74 (1.31)</td><td>m</td><td>1.28 (0.99)</td></tr>
+<tr><td>FC</td><td>3.56 (1.88)</td><td>CF</td><td>2.41 (1.31)</td><td>C</td><td>0.12 [0.37]</td></tr>
+<tr><td>Cn</td><td>0.01 [0.08]</td><td>WSumC</td><td>4.36 (1.78)</td><td>SumC′</td><td>1.49 [1.16]</td></tr>
+<tr><td>SumT</td><td>0.95 [0.61]</td><td>SumV</td><td>0.28 [0.61]</td><td>SumY</td><td>0.61 [0.96]</td></tr>
+<tr><td>Sum Shading</td><td>3.32 (2.09)</td><td>Fr+rF</td><td>0.11 [0.43]</td><td>FD</td><td>1.18 [0.94]</td></tr>
+<tr><td>F</td><td>7.95 (2.83)</td><td>(2)</td><td>8.52 (2.18)</td><td>3r+(2)/R</td><td>0.40 (0.09)</td></tr>
+<tr><td>Lambda</td><td>0.60 (0.31)</td><td>EA</td><td>8.66 (2.38)</td><td>es</td><td>8.34 (2.99)</td></tr>
+<tr><td>D</td><td>–0.03 (0.97)</td><td>Adj D</td><td>0.15 (0.82)</td><td>a</td><td>6.44 (2.23)</td></tr>
+<tr><td>p</td><td>2.90 (1.64)</td><td>Ma</td><td>2.90 (1.57)</td><td>Mp</td><td>1.42 (1.03)</td></tr>
+<tr><td>Intellect</td><td>1.57 (1.48)</td><td>Zf</td><td>11.84 (2.78)</td><td>Zd</td><td>0.57 (2.98)</td></tr>
+<tr><td>Blends</td><td>5.15 (2.08)</td><td>Blends/R</td><td>0.24 (0.10)</td><td>Col-Shd Blends</td><td>0.45 [0.68]</td></tr>
+<tr><td>Afr</td><td>0.67 (0.16)</td><td>Populars</td><td>6.58 (1.39)</td><td>XA%</td><td>0.92 (0.06)</td></tr>
+<tr><td>WDA%</td><td>0.94 (0.06)</td><td>X+%</td><td>0.77 (0.09)</td><td>X–%</td><td>0.07 (0.05)</td></tr>
+<tr><td>Xu%</td><td>0.15 (0.07)</td><td>Isolate/R</td><td>0.19 (0.09)</td><td>All H Cont</td><td>5.49 (1.75)</td></tr>
+<tr><td>Pure H</td><td>3.21 (1.71)</td><td>A</td><td>7.96 (2.25)</td><td>Cg</td><td>1.41 (1.09)</td></tr>
+<tr><td>DV</td><td>0.59 [0.78]</td><td>INCOM</td><td>0.56 [0.78]</td><td>DR</td><td>0.39 [0.69]</td></tr>
+<tr><td>FABCOM</td><td>0.27 [0.52]</td><td>ALOG</td><td>0.04 [0.20]</td><td>CONTAM</td><td>0.00</td></tr>
+<tr><td>Sum6</td><td>1.91 (1.47)</td><td>Lvl 2 Sp Sc</td><td>0.06 [0.25]</td><td>WSum6</td><td>4.48 (4.08)</td></tr>
+<tr><td>AB</td><td>0.16 [0.43]</td><td>AG</td><td>1.11 (1.15)</td><td>COP</td><td>2.00 (1.38)</td></tr>
+<tr><td>CP</td><td>0.01 [0.09]</td><td>GHR</td><td>4.93 (1.78)</td><td>PHR</td><td>1.53 (1.46)</td></tr>
+<tr><td>MOR</td><td>0.79 [0.89]</td><td>PER</td><td>0.92 [0.91]</td><td>PSV</td><td>0.07 [0.25]</td></tr>
+</table>
+</div>
+
+<!-- ============ 18 ============ -->
+<h2 id="s18" class="p">18. ERROR CHECKLIST (run on every response)</h2>
+<div class="box red">
+<ol>
+<li><b>Location:</b> did the person really use the whole blot for W? Combined D areas as one object → Dd? Unnumbered Dd → 99? S attached, not alone?</li>
+<li><b>DQ:</b> relationship between objects for + / v/+? Form demand introduced? Clothing counted as a separate object only if it changes contour or is its own area?</li>
+<li><b>Determinants:</b> every code supported by the client’s <b>own words</b>? Colour only a location pointer? Key words questioned? FC vs CF resolved? C stepped down to CF if touching a formed object? Colour in a blend of the same category reduced to the least form? F not written with M or m? a/p superscripts on every M, FM, m? “Same words used twice” avoided? Blends in order of appearance?</li>
+<li><b>FQ:</b> Table A checked for each important object; lowest FQ of important objects used; + only if it would otherwise be o; u never +; doubt → minus.</li>
+<li><b>Pair:</b> identical objects, not differentiated; not with a reflection.</li>
+<li><b>Contents:</b> all coded, central first; Na &gt; Bt/Ls; one of Bt/Ls; Ay with historical figures; Xy without An; Id only if nothing fits.</li>
+<li><b>P:</b> exact Popular, head position, whole-blot criterion; no P for Card V bat with D10 removed.</li>
+<li><b>Z:</b> form present? Not Wv? Not white space only? Face on III/X without real white-space use → no ZS? Highest of applicable values from Table 9.</li>
+<li><b>Special scores:</b> CONTAM excludes other critical scores; no double use of the same wording; Level 1 when in doubt; ALOG only when spontaneous; independent nine always coded (PSV, AB, AG, COP, MOR, GHR, PHR, PER, CP); GHR/PHR through Table 10 steps in order.</li>
+<li><b>Summary:</b> R ≥ 14; blends not double-tallied; WSumC excludes Cn; Afr uses VIII–X over I–VII; Zest from Table 11; D converted through Table 12; EBPer criteria met; age-adjusted cut-offs for children.</li>
+</ol>
+</div>
+
+<div class="box">
+<b>Golden rules for interpretation:</b> (1) never read a single score alone; interpret variables in combination and against the proper reference group; (2) every frequency depends on R; (3) anchor meanings to the engine: Form = control, Movement = mental activity (M ideation, FM needs, m stress), Colour = emotion expressed, C′ and shading = emotion or pain held in, Texture = closeness, Vista = painful self-look, Reflection = self-regard; (4) the clusters (Controls/Stress, Affect, Processing, Mediation, Ideation, Self-perception, Interpersonal) are read together; (5) high-Lambda, introversive, extratensive and ambitent records have different expected values; (6) the single code of a response carries little meaning, the pattern of frequencies carries the information.
+</div>
+
+<!-- ============ 19 ============ -->
+<h2 id="s19" class="p">19. PRACTICE CODING STRUCTURE OF THE WORKBOOK (Part III &amp; Appendix)</h2>
+<div class="v">
+<p>Practice coding is divided into <b>eight sections</b> of increasing complexity (book pages 246–312), with answer keys in the Appendix (from p. 314). Use them in order: code each response blind using the Nine Questions, then check against the key. The workbook also gives Table A (location figures with D and Dd numbers and the o/u/– lists) and Table B (examples of FQ+ responses) in Chapter 10.</p>
+<table>
+<tr><th>Workbook section</th><th>Book page</th></tr>
+<tr><td>Part I: 1 Procedures · 2 Location &amp; DQ · 3 Determinants · 4 Form Quality · 5 Contents &amp; Populars · 6 Organizational Activity · 7 Special Scores · 8 Strategy for Scoring · 9 Structural Summary</td><td>2, 24, 30, 47, 54, 59, 62, 81, 88</td></tr>
+<tr><td>Part II: 10 Working Tables (A, B) · 11 Descriptive Statistics (Tables 13 onward)</td><td>104, 171</td></tr>
+<tr><td>Part III: 12 Practice Coding, Sections 1–8</td><td>244; 246, 253, 261, 267, 276, 285, 296, 307</td></tr>
+<tr><td>Part IV: Appendix A, scoring keys for practice responses</td><td>314</td></tr>
+</table>
+</div>
+
+<p class="small">Source: Exner, J. E. Jr. (2001), <i>A Rorschach Workbook for the Comprehensive System</i>, 5th ed., Rorschach Workshops. Coding rules, tables, formulas and constellation criteria were taken from the scanned workbook (OCR plus page images); interpretive comments are standard CS study notes in original wording. Verify exact Table A entries, norms and cut-offs against the printed workbook before clinical use. Examples are illustrative, not scoring keys.</p>
+
+</div>
+</body>
+</html>
