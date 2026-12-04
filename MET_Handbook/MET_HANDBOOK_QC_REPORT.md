@@ -6,6 +6,7 @@ Dango_Psych by Tejas Dangodra
 
 | File | Content | Approx. words |
 |---|---|---|
+| MET_HANDBOOK_COMPLETE.html | **All-in-one edition**: the home page and all five parts in one file, with in-page navigation. Use this on phones, in e-mail or WhatsApp attachments, or in any preview window where links to other files cannot open | 86,000 |
 | MET_HANDBOOK_HOME.html | Dashboard: introduction, how to use, five part cards with "opened" indicators, direct links to every session of both programmes, title search across all parts, full table of contents, references link | 1,100 |
 | MET_PART_1_FOUNDATIONS.html | Chapters 1–13: introduction, history, MI vs MET, motivation, MI theory, TTM (each stage separately), self-efficacy, SDT, cognitive-behavioural aspects, ambivalence, further foundations, change mechanisms, evidence | 16,500 |
 | MET_PART_2_PRINCIPLES_TECHNIQUES.html | Chapters 14–24: spirit and five principles, competencies and traps, change talk, reflective listening in depth, 30 technique cards using headings A–P, sustain talk and discord, FRAMES / 5 As / 5 Rs, clinical challenges | 22,000 |
@@ -52,6 +53,8 @@ The total is about 86,000 words, compared with about 30,000 in the previous sing
 6. **Print layout (A4 pagination) could not be tested.** No browser could run in this environment. Print-mode switching was tested in jsdom.
 
 ## Checks performed
+
+- All-in-one edition: 614 links and table-of-contents entries were clicked in a simulated browser. Each one opened the correct part and section. Search and worksheet printing also work.
 
 - jsdom load of all six files: no script errors, no duplicate IDs.
 - 590 internal and cross-file links checked. Every target file and anchor exists, including worksheet anchors generated at run time.
