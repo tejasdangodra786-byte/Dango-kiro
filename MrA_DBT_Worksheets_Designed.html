@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mr. A - DBT Worksheets</title>
+<style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 10pt; color: #2b2b2b; margin: 0; line-height: 1.35; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+
+/* Banner */
+.banner { border-radius: 12px; padding: 12px 16px; color: #fff; margin-bottom: 10px; }
+.banner .tag { font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; opacity: .9; }
+.banner h1 { margin: 2px 0 2px 0; font-size: 19pt; }
+.banner p { margin: 0; font-size: 9.5pt; opacity: .95; }
+.b-navy   { background: linear-gradient(120deg, #1d3557, #457b9d); }
+.b-coral  { background: linear-gradient(120deg, #e76f51, #f4a261); }
+.b-teal   { background: linear-gradient(120deg, #2a9d8f, #52b69a); }
+.b-purple { background: linear-gradient(120deg, #6a4c93, #9d79bc); }
+.b-red    { background: linear-gradient(120deg, #c1121f, #e85d04); }
+
+.name { font-size: 9pt; color: #555; margin: 0 0 8px 2px; }
+.line { display: inline-block; border-bottom: 1px solid #999; min-width: 120px; }
+
+/* Cards */
+.card { border-radius: 10px; padding: 8px 11px; margin: 6px 0; border: 1.5px solid #ddd; background: #fafafa; page-break-inside: avoid; }
+.card h3 { margin: 0 0 3px 0; font-size: 10.5pt; }
+.hint { font-size: 8.5pt; color: #666; margin: 0 0 4px 0; }
+.write { border-bottom: 1px dashed #aaa; height: 20px; }
+.write2 { border-bottom: 1px dashed #aaa; height: 20px; }
+
+/* Chain */
+.chain-row { display: table; width: 100%; margin: 0; page-break-inside: avoid; }
+.chain-num { display: table-cell; width: 34px; vertical-align: top; padding-top: 8px; }
+.chain-body { display: table-cell; }
+.dot { width: 26px; height: 26px; border-radius: 13px; color: #fff; font-weight: bold; text-align: center; line-height: 26px; font-size: 10pt; }
+.arrow { text-align: left; padding-left: 8px; color: #bbb; font-size: 11pt; margin: -3px 0; line-height: 11pt; }
+.c1 { background: #f1f6fb; border-color: #a8c5e0; } .d1 { background: #457b9d; }
+.c2 { background: #fff5ec; border-color: #f4c095; } .d2 { background: #e76f51; }
+.c3 { background: #f6f0fb; border-color: #c9b3e0; } .d3 { background: #6a4c93; }
+.c4 { background: #fdeff0; border-color: #f0a6ab; } .d4 { background: #c1121f; }
+.c5 { background: #effaf7; border-color: #9fd8cb; } .d5 { background: #2a9d8f; }
+.c6 { background: #fff9e6; border-color: #f2d57e; } .d6 { background: #d4a106; }
+
+.chips span { display: inline-block; border: 1px solid #c9b3e0; border-radius: 10px; padding: 1px 8px; margin: 2px 2px 0 0; font-size: 8.5pt; background: #fff; }
+.scale { font-size: 8.5pt; color: #555; }
+.scale b { display: inline-block; width: 15px; height: 15px; border: 1px solid #999; border-radius: 8px; text-align: center; font-weight: normal; line-height: 15px; font-size: 7.5pt; margin-right: 1px; }
+
+/* Two columns */
+.cols { display: table; width: 100%; border-spacing: 8px 0; margin: 0 -8px; }
+.col { display: table-cell; width: 50%; vertical-align: top; }
+.me { background: #e9f5f3; border-color: #52b69a; }
+.dad { background: #eef3fa; border-color: #457b9d; }
+.and { text-align: center; margin: 8px 0; }
+.and span { display: inline-block; background: #6a4c93; color: #fff; font-weight: bold; font-size: 15pt; padding: 4px 26px; border-radius: 20px; letter-spacing: 2px; }
+.quote { border-left: 5px solid #6a4c93; background: #f6f0fb; padding: 8px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; font-size: 10.5pt; }
+.big-rule { text-align: center; background: #1d3557; color: #fff; border-radius: 10px; padding: 9px; font-size: 13pt; font-weight: bold; margin-top: 10px; }
+.big-rule small { display: block; font-size: 9pt; font-weight: normal; opacity: .9; }
+
+/* Steps */
+.step { display: table; width: 100%; page-break-inside: avoid; margin: 5px 0; }
+.step .n { display: table-cell; width: 34px; vertical-align: top; }
+.step .t { display: table-cell; border-radius: 10px; border: 1.5px solid #f4c095; background: #fff8f2; padding: 7px 10px; }
+.meter { margin-top: 4px; font-size: 8.5pt; }
+.meter span { display: inline-block; width: 8.4%; text-align: center; border: 1px solid #ccc; margin-right: 1px; padding: 1px 0; border-radius: 3px; background: #fff; }
+.fork { display: table; width: 100%; border-spacing: 8px 0; margin: 4px -8px 0 -8px; }
+.fork > div { display: table-cell; width: 50%; border-radius: 10px; padding: 7px 10px; font-size: 9pt; vertical-align: top; }
+.no  { background: #fdeff0; border: 1.5px solid #f0a6ab; }
+.yes { background: #effaf7; border: 1.5px solid #9fd8cb; }
+
+/* Thermometer */
+.zone { display: table; width: 100%; border-radius: 10px; margin: 6px 0; page-break-inside: avoid; }
+.zone .lvl { display: table-cell; width: 92px; color: #fff; font-weight: bold; text-align: center; vertical-align: middle; border-radius: 10px 0 0 10px; padding: 8px 4px; font-size: 10.5pt; }
+.zone .lvl small { display: block; font-weight: normal; font-size: 8pt; }
+.zone .what { display: table-cell; padding: 7px 11px; border-radius: 0 10px 10px 0; vertical-align: middle; }
+.g .lvl { background: #2a9d8f; } .g .what { background: #effaf7; }
+.y .lvl { background: #e9a100; } .y .what { background: #fff9e6; }
+.r .lvl { background: #c1121f; } .r .what { background: #fdeff0; }
+.letter { display: inline-block; width: 20px; height: 20px; border-radius: 10px; color: #fff; text-align: center; line-height: 20px; font-weight: bold; font-size: 9pt; margin-right: 4px; }
+.ly { background: #e9a100; } .lr { background: #c1121f; }
+.safety { border: 2px solid #c1121f; border-radius: 10px; padding: 8px 11px; background: #fff; margin-top: 8px; page-break-inside: avoid; }
+
+table.log { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 6px; font-size: 8.5pt; border-radius: 10px; overflow: hidden; border: 1.5px solid #457b9d; }
+table.log th { background: #457b9d; color: #fff; padding: 5px; text-align: left; }
+table.log td { border-top: 1px solid #d6e2ee; padding: 4px; height: 25px; }
+table.log tr:nth-child(odd) td { background: #f4f8fc; }
+
+/* Therapist page */
+table.plan { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.plan th { background: #1d3557; color: #fff; padding: 5px; text-align: left; }
+table.plan td { border-bottom: 1px solid #dde4ec; padding: 5px; vertical-align: top; }
+.check li { margin-bottom: 2px; }
+ul { margin: 3px 0 3px 16px; padding: 0; }
+.footer { font-size: 7.5pt; color: #999; text-align: center; margin-top: 8px; }
+
+.ex { color: #1d4ed8; font-family: "DejaVu Sans", sans-serif; font-style: italic; font-size: 9.5pt; border-bottom: 1px dashed #93b4f5; padding: 1px 0 2px 0; margin-top: 2px; }
+.tip { background: #fff; border: 1px dashed #bbb; border-radius: 8px; padding: 4px 8px; font-size: 8.5pt; margin-top: 4px; color: #444; }
+.q { margin: 2px 0 0 0; font-size: 9pt; }
+.q li { margin-bottom: 1px; }
+.stamp { display: inline-block; background: #1d4ed8; color: #fff; border-radius: 10px; padding: 1px 9px; font-size: 8pt; font-weight: bold; letter-spacing: 1px; }
+.intro { background: #f1f6fb; border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; border: 1.5px solid #a8c5e0; }
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE 1: THERAPIST GUIDE ========== -->
+<div class="page">
+  <div class="banner b-navy">
+    <div class="tag">Therapist guide &middot; DBT booster session</div>
+    <h1>Mr. A &mdash; Session Plan</h1>
+    <p>Target: anger at family &middot; Core pattern: "No to my idea = no to me"</p>
+  </div>
+  <p class="name">Date: <span class="line"></span> &nbsp; Session no.: <span class="line" style="min-width:50px"></span> &nbsp; Therapist: <span class="line"></span></p>
+
+  <div class="card" style="border-color:#c1121f; background:#fff5f5;">
+    <h3 style="color:#c1121f;">First: risk screen</h3>
+    Since the last session: any self-harm, suicidal statements, or hitting/threatening anyone (especially sister)? If yes, that episode becomes today's chain.
+  </div>
+
+  <div class="card c1">
+    <h3 style="color:#1d3557;">Remember from the case file</h3>
+    <ul class="check">
+      <li>Already learned: Wise Mind, 5-4-3-2-1, JPMR, box breathing, thought diary, TIPP, downward arrow, DEAR MAN. <b>STOP is new.</b></li>
+      <li>Earlier core beliefs: "I am not understood", "I am treated unfairly".</li>
+      <li>Intellectualizes, avoids feelings: use the emotion chips, not "what did you feel?"</li>
+      <li>Insight Grade 1: talk about his goals (freedom, being heard), not illness.</li>
+      <li>Ask about headaches, study pressure, mother's chemotherapy.</li>
+      <li>Confirm no heart or medical problem before cold water / exercise.</li>
+    </ul>
+  </div>
+
+  <table class="plan">
+    <tr><th style="width:12%">Minutes</th><th style="width:30%">Step</th><th>How</th></tr>
+    <tr><td>0&ndash;7</td><td>Check-in and risk</td><td>Which skills is he still using?</td></tr>
+    <tr><td>7&ndash;10</td><td>Choose one target</td><td>"Three problems; today we go deep on one." Hostel and enclosed spaces get their own chains later.</td></tr>
+    <tr><td>10&ndash;25</td><td>Self-guide + Example (pp. 2&ndash;4)</td><td>Walk through the steps using the example, so he can do it alone at home.</td></tr>
+    <tr><td>25&ndash;35</td><td>Blank chain (p. 5)</td><td>Fill together: one recent, specific time Papa said no.</td></tr>
+    <tr><td>35&ndash;43</td><td>Both Right + Check Facts (pp. 6&ndash;7)</td><td>At the thought link. Validate first, then check the facts.</td></tr>
+    <tr><td>43&ndash;48</td><td>STOP + TIPP (p. 8)</td><td>Rehearse STOP with his own trigger. Practise paced breathing.</td></tr>
+    <tr><td>48&ndash;50</td><td>Close</td><td>Homework: one self-chain this week. "Aaj ka main takeaway kya hai?"</td></tr>
+  </table>
+
+  <div class="quote"><b>Validation lines (Hinglish)</b><br>
+  "Jab Papa no bolte hain, toh feel hota hai ki unhone <i>aapko</i> reject kiya, sirf idea ko nahi."<br>
+  "Itne saal comparison ke baad, obviously ek 'no' bahut hurt karta hai."<br>
+  "Dono cheezein true ho sakti hain: aap apni life khud decide karna chahte ho, AND Papa aapke future ko leke worried hain."
+  </div>
+  <div class="footer">Based on the previous case file and DBT module (Linehan, 2015; Van Dijk, 2012). Confidential.</div>
+</div>
+
+<!-- ========== PAGE 2: SELF GUIDE PART 1 ========== -->
+<div class="page">
+  <div class="banner b-coral">
+    <div class="tag">Self-help guide &middot; Part 1</div>
+    <h1>Chain Analysis Khud Kaise Karein</h1>
+    <p>Ek step-by-step guide, taaki aap ghar pe bhi apna gussa samajh sako.</p>
+  </div>
+
+  <div class="intro">
+    <b>Chain analysis kya hai?</b> Gussa kabhi achanak nahi aata. Wo ek <b>chain</b> ki tarah hota hai: ek cheez doosri ko trigger karti hai, phir teesri, aur end mein hum kuch aisa kar dete hain jiska baad mein regret hota hai. Chain analysis mein hum us chain ki har <b>link</b> ko slowly dekhte hain, jaise kisi video ko slow-motion mein replay karna. Jab aapko links dikhne lagte hain, toh aap kisi bhi link pe chain ko <b>break</b> kar sakte ho.
+    <p class="hint" style="margin-top:4px;"><b>Kab karein?</b> Gussa shaant hone ke baad (usi time nahi). Same din ya next din, jab sab fresh yaad ho. 15&ndash;20 minute lagte hain. Ek quiet jagah, ek pen, aur ye sheet.</p>
+  </div>
+
+  <div class="card c6"><h3><span class="dot d6" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">0</span> &nbsp;Pehle problem behaviour choose karo</h3>
+    Sirf <b>ek</b> incident lo, aur clearly likho ki aapne exactly kya kiya. "Main gussa ho gaya" bahut vague hai. Specific likho: "Maine Papa pe chillaaya aur door zor se band kiya."
+    <div class="tip"><b>Tip:</b> Behaviour = jo camera mein dikhe. Aapne kya bola, kya kiya, kitni der tak.</div>
+  </div>
+
+  <div class="card c1"><h3><span class="dot d1" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">1</span> &nbsp;Vulnerability: Main pehle se kitna "weak" tha?</h3>
+    Kuch cheezein hume pehle se hi sensitive bana deti hain. Jaise phone ki battery 10% pe ho, toh jaldi off ho jaata hai. Waise hi tired ya stressed mind jaldi react karta hai.
+    <ul class="q">
+      <li>Neend kaisi thi? Khana time pe khaya?</li>
+      <li>Headache tha? Body mein tension thi?</li>
+      <li>Studies ya exam ka pressure tha?</li>
+      <li>Mummy ki health ko leke worry tha?</li>
+      <li>Us din pehle koi fight ya bad news hui thi?</li>
+    </ul>
+    <div class="tip"><b>Kyun important:</b> Agar pata chale ki headache ya kam neend wale din gussa zyada aata hai, toh un dino ke liye pehle se plan bana sakte ho.</div>
+  </div>
+
+  <div class="card c2"><h3><span class="dot d2" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">2</span> &nbsp;Trigger: Exactly kya hua?</h3>
+    Wo specific moment jab chain start hui. Isko <b>camera ki tarah</b> likho: sirf facts, koi opinion nahi.
+    <ul class="q">
+      <li>Kisne kya bola? Unke exact words kya the?</li>
+      <li>Kahaan the, kya time tha, kaun-kaun tha?</li>
+    </ul>
+    <div class="tip"><b>Galat:</b> "Papa ne hamesha ki tarah mujhe insult kiya." &nbsp; <b>Sahi:</b> "Papa ne bola, 'Nahi, abhi bike nahi milegi, pehle padhai karo.'"</div>
+  </div>
+
+  <div class="card c3"><h3><span class="dot d3" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">3</span> &nbsp;Thought: Maine apne aap ko kya bola?</h3>
+    Trigger ke turant baad mind mein ek story banti hai. Ye story hi decide karti hai ki gussa kitna aayega. Same "no" pe alag thought, alag feeling.
+    <ul class="q">
+      <li>Us "no" ka mere baare mein kya matlab nikala?</li>
+      <li>Kya laga: "Meri koi value nahi", "Ye kabhi samajhte hi nahi", "No to my idea = no to me"?</li>
+    </ul>
+    <div class="tip"><b>Tip:</b> Thought hamesha ek sentence hota hai. "Angry" thought nahi, feeling hai. Thought hai: "Ye mujhe control karna chahte hain."</div>
+  </div>
+</div>
+
+<!-- ========== PAGE 3: SELF GUIDE PART 2 ========== -->
+<div class="page">
+  <div class="banner b-coral">
+    <div class="tag">Self-help guide &middot; Part 2</div>
+    <h1>Chain Analysis Khud Kaise Karein</h1>
+    <p>Feeling se lekar result tak, aur phir chain todna.</p>
+  </div>
+
+  <div class="card c4"><h3><span class="dot d4" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">4</span> &nbsp;Emotion + Body: Andar kya feel hua?</h3>
+    Aksar gussa sabse upar dikhta hai, lekin uske neeche koi aur feeling hoti hai, jaise <b>hurt</b>, <b>insult</b>, ya <b>ignore</b> hone ka feel. Sab feelings likho, sirf anger nahi.
+    <div class="chips" style="margin:3px 0;"><span>Anger</span><span>Hurt</span><span>Insulted</span><span>Ignored</span><span>Sad</span><span>Helpless</span><span>Shame</span><span>Fear</span><span>Jealous</span></div>
+    <ul class="q">
+      <li>Har feeling ko 0 se 10 tak rate karo.</li>
+      <li>Body mein kahaan feel hua? Head, jaw, fists, chest, hot face, heart fast?</li>
+    </ul>
+    <div class="tip"><b>Kyun important:</b> Body signals sabse pehle aate hain. Agar aap "jaw tight" ya "headache start" pakad lo, toh wahi aapka early warning sign hai.</div>
+  </div>
+
+  <div class="card c6"><h3><span class="dot d6" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">5</span> &nbsp;Urge &gt; Action: Kya karne ka mann hua, aur kya kiya?</h3>
+    <b>Urge</b> matlab andar ka push ("chillaana hai", "kuch tod du", "room lock kar lu"). <b>Action</b> matlab jo actually kiya. Dono alag hain. Urge aana normal hai; hum sirf action pe kaam karte hain.
+    <div class="tip"><b>Tip:</b> Beech ke chhote steps bhi likho. Jaise: "Pehle aawaz unchi hui &gt; phir maine phone pheka &gt; phir door band kiya." Har step ek link hai.</div>
+  </div>
+
+  <div class="card c5"><h3><span class="dot d5" style="display:inline-block;width:22px;height:22px;line-height:22px;font-size:9pt;">6</span> &nbsp;Consequences: Uske baad kya hua?</h3>
+    Do level pe socho:
+    <ul class="q">
+      <li><b>Short-term (turant):</b> Kya mila? Relief, "maine apni baat rakh di", ya kabhi apni baat manwa li. Ye honestly likho; isi wajah se pattern repeat hota hai.</li>
+      <li><b>Long-term (baad mein):</b> Guilt, Papa aur strict ho gaye, ghar ka mood kharab, headache, trust kam hua?</li>
+    </ul>
+    <div class="tip"><b>Kyun important:</b> Gussa short-term mein "kaam" karta hai, isliye brain usko repeat karta hai. Long-term cost dekhne se motivation milta hai change ka.</div>
+  </div>
+
+  <div class="card" style="border:2px dashed #e76f51; background:#fff;"><h3 style="color:#e76f51;">7 &nbsp;Break the Chain: Next time kya alag karunga?</h3>
+    Ab poori chain ko dekho aur socho: <b>kis link pe</b> main kuch different kar sakta tha? Har link pe ek skill fit hota hai:
+    <table class="plan" style="margin-top:4px;">
+      <tr><th style="width:32%">Link</th><th>Skill</th></tr>
+      <tr><td>1. Vulnerability</td><td>Neend, khana time pe, JPMR daily; headache wale din extra careful</td></tr>
+      <tr><td>2&ndash;3. Trigger / Thought</td><td>Check the Facts: "Ye no mere idea ko hai ya mujhe?" &middot; Both Can Be Right</td></tr>
+      <tr><td>4. Emotion 4&ndash;6</td><td>STOP: ruk jao, room se bahar, observe, phir decide</td></tr>
+      <tr><td>4. Emotion 7&ndash;10</td><td>TIPP: thanda paani face pe, fast stairs, paced breathing</td></tr>
+      <tr><td>5. Urge</td><td>Kuch bolne se pehle 10 tak count; baad mein DEAR MAN se baat</td></tr>
+    </table>
+  </div>
+
+  <div class="big-rule" style="background:#e76f51;">Chain analysis blame karne ke liye nahi hai.<small>Ye samajhne ke liye hai ki next time main control kaise le sakta hoon.</small></div>
+</div>
+
+<!-- ========== PAGE 4: FILLED EXAMPLE ========== -->
+<div class="page">
+  <div class="banner b-navy">
+    <div class="tag">Example &middot; Bhara hua chain analysis</div>
+    <h1>Udaharan: "Trip Wala Din"</h1>
+    <p>Ye ek example hai, taaki pata chale ki har box mein kya likhna hai. <span class="stamp">EXAMPLE</span></p>
+  </div>
+
+  <div class="card c6" style="margin-top:0;"><h3>Problem behaviour</h3>
+    <div class="ex">Maine Papa pe zor se chillaaya, "Aap kabhi meri baat nahi sunte!", phone bed pe pheka aur 2 ghante tak room lock karke baitha raha.</div></div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d1">1</div></div><div class="chain-body">
+    <div class="card c1"><h3>Vulnerability</h3>
+    <div class="ex">Raat ko sirf 5 ghante soya. Subah se headache tha. Kal test hai, padhai behind hai. Mummy ki chemo ka din tha, ghar mein sab tense the.</div></div></div></div>
+  <div class="arrow">|</div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d2">2</div></div><div class="chain-body">
+    <div class="card c2"><h3>Trigger</h3>
+    <div class="ex">Shaam 7 baje dinner pe maine bola mujhe friends ke saath trip pe jaana hai. Papa ne bola, "Nahi, abhi exams hain. Sharma ji ka beta dekho, kitna padhta hai."</div></div></div></div>
+  <div class="arrow">|</div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d3">3</div></div><div class="chain-body">
+    <div class="card c3"><h3>Thought</h3>
+    <div class="ex">"Phir se no. Inke liye main kabhi enough nahi hoon. Ye meri life control karna chahte hain. Mera idea reject = main reject."</div></div></div></div>
+  <div class="arrow">|</div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d4">4</div></div><div class="chain-body">
+    <div class="card c4"><h3>Emotion + Body</h3>
+    <div class="ex">Hurt 7/10, Insulted 8/10 (comparison se), Anger 9/10. Jaw tight, chehra garam, headache aur badh gaya, fists band.</div></div></div></div>
+  <div class="arrow">|</div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d6">5</div></div><div class="chain-body">
+    <div class="card c6"><h3>Urge &gt; Action</h3>
+    <div class="ex">Urge: plate phenk du, sab ko bata du main kitna gussa hoon. Action: aawaz unchi hui &gt; chillaaya &gt; phone pheka &gt; room lock kiya.</div></div></div></div>
+  <div class="arrow">|</div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d5">6</div></div><div class="chain-body">
+    <div class="card c5"><h3>Consequences</h3>
+    <div class="cols"><div class="col"><p class="hint"><b>Short-term</b></p><div class="ex">Thoda relief. Laga maine apni baat rakh di.</div></div>
+    <div class="col"><p class="hint"><b>Long-term</b></p><div class="ex">Guilt. Mummy royi. Papa ne bola "isi liye permission nahi dete." Trip ka chance aur kam. Raat bhar headache.</div></div></div>
+    </div></div></div>
+
+  <div class="card" style="border:2px dashed #1d4ed8; background:#fff;"><h3 style="color:#1d4ed8;">Break the chain (example)</h3>
+    <div class="ex">Link 1: Test se pehle raat ko time pe sona; headache wale din bade topics na chhedna.<br>
+    Link 3: Check the Facts: Papa ne trip ko no bola, mujhe nahi. Wo exam aur paise ko leke worried hain, aur Mummy ki wajah se bhi tense hain.<br>
+    Link 4 (anger 9/10): TIPP: washroom jaake thanda paani face pe, 4-in 6-out breathing.<br>
+    Link 5: STOP, aur next din calm hoke DEAR MAN: "Exams ke baad kya main jaa sakta hoon?"</div>
+  </div>
+</div>
+
+<!-- ========== PAGE 5: BLANK CHAIN ========== -->
+<div class="page">
+  <div class="banner b-coral">
+    <div class="tag">Worksheet 1 &middot; Meri chain analysis</div>
+    <h1>Jab Papa "No" Bolte Hain</h1>
+    <p>Ek specific incident lo aur har link slowly bharo. Guide (page 2&ndash;3) aur example (page 4) dekh sakte ho.</p>
+  </div>
+  <p class="name">Kab hua? <span class="line"></span> &nbsp; Kahaan? <span class="line"></span> &nbsp; Kaun tha? <span class="line"></span></p>
+
+  <div class="card c6" style="margin-top:0;"><h3>Problem behaviour (maine exactly kya kiya?)</h3><div class="write"></div></div>
+
+  <div class="chain-row"><div class="chain-num"><div class="dot d1">1</div></div><div class="chain-body">
+    <div class="card c1"><h3>Vulnerability</h3><p class="hint">Neend? Headache? Study pressure? Mummy ki health ki tension? Pehle koi fight?</p><div class="write"></div></div></div></div>
+  <div class="arrow">|</div>
+  <div class="chain-row"><div class="chain-num"><div class="dot d2">2</div></div><div class="chain-body">
+    <div class="card c2"><h3>Trigger</h3><p class="hint">Papa ne exactly kya bola? Camera ki tarah, sirf facts.</p><div class="write"></div></div></div></div>
+  <div class="arrow">|</div>
+  <div class="chain-row"><div class="chain-num"><div class="dot d3">3</div></div><div class="chain-body">
+    <div class="card c3"><h3>Thought</h3><p class="hint">Us "no" ka mere baare mein kya matlab nikala?</p><div class="write"></div></div></div></div>
+  <div class="arrow">|</div>
+  <div class="chain-row"><div class="chain-num"><div class="dot d4">4</div></div><div class="chain-body">
+    <div class="card c4"><h3>Emotion + Body</h3>
+    <div class="chips"><span>Anger __/10</span><span>Hurt __/10</span><span>Insulted __/10</span><span>Ignored __/10</span><span>Sad __/10</span><span>Helpless __/10</span><span>Shame __/10</span><span>_______ __/10</span></div>
+    <p class="scale" style="margin-top:4px;">Body: head &middot; jaw &middot; fists &middot; chest &middot; hot face &middot; heart fast &middot; ________</p></div></div></div>
+  <div class="arrow">|</div>
+  <div class="chain-row"><div class="chain-num"><div class="dot d6">5</div></div><div class="chain-body">
+    <div class="card c6"><h3>Urge &gt; Action</h3><p class="hint">Kya karne ka mann hua? Phir step-by-step kya kiya?</p><div class="write"></div></div></div></div>
+  <div class="arrow">|</div>
+  <div class="chain-row"><div class="chain-num"><div class="dot d5">6</div></div><div class="chain-body">
+    <div class="card c5"><h3>Consequences</h3>
+    <div class="cols"><div class="col"><p class="hint"><b>Short-term</b> (relief? baat manwa li?)</p><div class="write"></div></div>
+    <div class="col"><p class="hint"><b>Long-term</b> (guilt? Papa aur strict? headache?)</p><div class="write"></div></div></div></div></div></div>
+
+  <div class="card" style="border:2px dashed #e76f51; background:#fff;"><h3 style="color:#e76f51;">Break the chain</h3>
+    Kis link (1&ndash;6) pe main alag kar sakta tha? <span class="line" style="min-width:40px"></span> &nbsp; Kaunsa skill use karunga? <span class="line" style="min-width:200px"></span>
+  </div>
+</div>
+
+<!-- ========== PAGE 6: MIDDLE PATH ========== -->
+<div class="page">
+  <div class="banner b-teal">
+    <div class="tag">Worksheet 2 &middot; Walking the middle path</div>
+    <h1>Dono Right Ho Sakte Hain</h1>
+    <p>Ek hi situation ko do log alag tarah se dekh sakte hain, aur dono partly correct ho sakte hain.</p>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <div class="card me"><h3 style="color:#1f7a6f;">MERI SIDE</h3>
+        <p class="hint">Mujhe kya chahiye tha</p><div class="write"></div><div class="write"></div>
+        <p class="hint" style="margin-top:6px;">Ye mere liye important kyun hai</p><div class="write"></div><div class="write"></div>
+        <p class="hint" style="margin-top:6px;">Meri side mein kya true hai</p><div class="write"></div><div class="write"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card dad"><h3 style="color:#1d3557;">PAPA KI SIDE <span style="font-weight:normal;font-size:8.5pt;">(meri best guess)</span></h3>
+        <p class="hint">Unhe kya chahiye tha</p><div class="write"></div><div class="write"></div>
+        <p class="hint" style="margin-top:6px;">Unke liye kyun important ho sakta hai <span style="font-size:8pt;">(worry, paise, mera future, Mummy ki health)</span></p><div class="write"></div><div class="write"></div>
+        <p class="hint" style="margin-top:6px;">Unki side mein kya true hai</p><div class="write"></div><div class="write"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="and"><span>AND</span></div>
+
+  <div class="quote">
+    "Main chahta hoon <span class="line" style="min-width:180px"></span> <b>AND</b> Papa <span class="line" style="min-width:180px"></span>.<br>Hum dono partly right ho sakte hain."
+    <p class="hint" style="margin-top:4px;">Example: "Main apne decisions khud lena chahta hoon AND Papa mere future ko leke worried hain."</p>
+  </div>
+
+  <div class="card c5"><h3>Khud ko validate karo</h3>
+    "Ye normal hai ki mujhe <span class="line"></span> feel hua, kyunki <span class="line" style="min-width:220px"></span>."
+  </div>
+
+  <div class="card c1"><h3>Next time main kya bol sakta hoon</h3>
+    "Papa, main samajh raha hoon aap agree nahi karte. Mujhe abhi bhi <span class="line"></span> feel ho raha hai. Kya hum baad mein calmly baat kar sakte hain?"
+  </div>
+
+  <div class="big-rule">Disagree karna reject karna nahi hai.<small>Papa mere idea se disagree kar sakte hain aur phir bhi mujhse pyaar kar sakte hain.</small></div>
+</div>
+
+<!-- ========== PAGE 7: CHECK THE FACTS ========== -->
+<div class="page">
+  <div class="banner b-purple">
+    <div class="tag">Worksheet 3 &middot; Check the facts</div>
+    <h1>"No" Mere Idea Ko Ya Mujhe?</h1>
+    <p>Feelings real hoti hain, lekin hamesha facts nahi hoti. Chalo check karte hain.</p>
+  </div>
+
+  <div class="step"><div class="n"><div class="dot d3">1</div></div><div class="t">
+    <b>Unhone actually kya bola?</b> <span class="hint">(sirf wo jo camera record karta)</span><div class="write"></div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d3">2</div></div><div class="t">
+    <b>Maine us baat ka kya matlab nikala?</b><div class="write"></div>
+    <div class="meter">Main isko kitna believe karta hoon: <span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d4">3</div></div><div class="t" style="background:#fdeff0;border-color:#f0a6ab;">
+    <b>Proof ki unhone MUJHE reject kiya (sirf idea ko nahi)</b><div class="write"></div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d5">4</div></div><div class="t" style="background:#effaf7;border-color:#9fd8cb;">
+    <b>Proof ki wo meri care karte hain</b> <span class="hint">(jaise therapy ke liye laate hain, support karte hain)</span><div class="write"></div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d1">5</div></div><div class="t" style="background:#f1f6fb;border-color:#a8c5e0;">
+    <b>"No" bolne ke aur kya reasons ho sakte hain?</b>
+    <div class="write"></div><div class="write"></div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d6">6</div></div><div class="t" style="background:#fff9e6;border-color:#f2d57e;">
+    <b>Kya mera gussa facts se match karta hai?</b>
+    <div class="fork">
+      <div class="no"><b>NO, ye meri story se match karta hai, facts se nahi</b><br>Opposite action: gently wahaan se hato, body relax karo, politely baat karo.</div>
+      <div class="yes"><b>YES, facts se match karta hai</b><br>Calm hone ke baad DEAR MAN se apni need clearly rakho.</div>
+    </div></div></div>
+
+  <div class="step"><div class="n"><div class="dot d3">7</div></div><div class="t">
+    <b>Ab main isko kitna believe karta hoon?</b>
+    <div class="meter"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div></div></div>
+
+  <div class="big-rule" style="background:#6a4c93;">Papa mere idea ko no bol sakte hain, aur phir bhi meri care kar sakte hain.</div>
+</div>
+
+<!-- ========== PAGE 8: STOP + TIPP ========== -->
+<div class="page">
+  <div class="banner b-red">
+    <div class="tag">Worksheet 4 &middot; Distress tolerance</div>
+    <h1>Mera Anger Plan: STOP &amp; TIPP</h1>
+    <p>Pehle apna anger level check karo, phir sahi skill use karo.</p>
+  </div>
+
+  <p><b>Mere warning signs:</b> <span class="line" style="min-width:420px"></span></p>
+
+  <div class="zone g"><div class="lvl">0&ndash;3<small>Calm</small></div><div class="what">Sab theek hai. Roz ek baar paced breathing practice karo, taaki zaroorat pe ready rahe.</div></div>
+
+  <div class="zone y"><div class="lvl">4&ndash;6<small>Irritated</small></div><div class="what">
+    <b>STOP</b><br>
+    <span class="letter ly">S</span><b>Stop.</b> Ruk jao. Turant reply mat karo.<br>
+    <span class="letter ly">T</span><b>Take a step back.</b> Room se bahar jao. Ek slow breath lo.<br>
+    <span class="letter ly">O</span><b>Observe.</b> "Ye no mere idea ko hai ya mujhe?" Body mein kya ho raha hai?<br>
+    <span class="letter ly">P</span><b>Proceed mindfully.</b> Long-term mein mujhe kya chahiye? Phir decide karo.
+  </div></div>
+
+  <div class="zone r"><div class="lvl">7&ndash;10<small>Boiling</small></div><div class="what">
+    <b>Pehle TIPP, phir STOP</b><br>
+    <span class="letter lr">T</span><b>Temperature.</b> 30 second thanda paani face pe.<br>
+    <span class="letter lr">I</span><b>Intense exercise.</b> 2 minute fast stairs ya jumping jacks.<br>
+    <span class="letter lr">P</span><b>Paced breathing.</b> 4 count andar, 6&ndash;8 count bahar.<br>
+    <span class="letter lr">P</span><b>Paired muscle relaxation.</b> Fists aur shoulders tight karo, phir chhod do (JPMR jaisa).
+  </div></div>
+
+  <p style="margin-top:6px;">Last time TIPP use kiya tha toh sabse zyada kya help kiya: <span class="line" style="min-width:220px"></span></p>
+
+  <div class="safety"><b style="color:#c1121f;">Meri safety line</b><br>
+    Agar mujhe khud ko ya kisi aur ko hurt karne ka mann kare, toh main <span class="line" style="min-width:160px"></span> karunga aur <span class="line" style="min-width:110px"></span> ko call karunga (phone <span class="line" style="min-width:100px"></span>).
+  </div>
+
+  <table class="log">
+    <tr><th style="width:9%">Day</th><th style="width:27%">Kya hua</th><th style="width:12%">Anger pehle</th><th style="width:20%">Skill use kiya</th><th style="width:12%">Anger baad mein</th><th>Result</th></tr>
+    <tr><td>Mon</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Tue</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Wed</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Thu</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Fri</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Sat</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+    <tr><td>Sun</td><td></td><td>/10</td><td></td><td>/10</td><td></td></tr>
+  </table>
+  <p class="hint" style="margin-top:5px;">Homework: har "no" ke baad ek row bharo, roz ek "AND" sentence likho, aur is week ek full chain analysis khud karo (page 5).</p>
+</div>
+
+</body>
+</html>
