@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Assessment Handbook: BIS-11 · FFMQ-39 · OCDUS · WHO ASSIST v3.0 | Dango_Psych by Tejas Dangodra</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,500;0,600;1,400&display=swap');
+:root{
+  --bg:#fbf9fd; --surface:#ffffff; --ink:#2d2a3e; --muted:#6b6880; --line:#e7e2f0;
+  --lav:#ece6fb; --lav-d:#6a54b8; --mint:#e2f6ef; --mint-d:#2f8a6d; --peach:#fff0e6; --peach-d:#b8622a;
+  --sky:#e5f1fd; --sky-d:#2f6fae; --rose:#fde9ef; --rose-d:#b0415f; --butter:#fff8dc; --butter-d:#8a6a00;
+  --bis:#f7d9e3; --ffmq:#d9f0e6; --ocdus:#e3dcf7; --assist:#dbeafa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.7}
+a{color:var(--sky-d)}
+/* layout */
+.layout{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+nav.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:linear-gradient(180deg,#f3eefe 0%,#eef8f4 100%);border-right:1px solid var(--line);padding:22px 16px}
+.brand{font-weight:800;font-size:1.15rem;color:var(--lav-d);letter-spacing:.3px}
+.brand small{display:block;font-weight:600;color:var(--muted);font-size:.78rem;letter-spacing:0}
+nav.side h4{margin:18px 0 6px;font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+nav.side a{display:block;text-decoration:none;color:var(--ink);padding:5px 10px;border-radius:8px;font-size:.9rem}
+nav.side a:hover{background:#fff}
+nav.side a.sub{padding-left:22px;font-size:.84rem;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+main{padding:0 0 60px}
+.hero{background:linear-gradient(120deg,#efe7ff 0%,#e3f6ee 45%,#e4effd 100%);padding:54px 56px 44px;border-bottom:1px solid var(--line)}
+.hero .tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:.78rem;font-weight:700;color:var(--lav-d)}
+.hero h1{font-family:'Lora',serif;font-size:2.3rem;line-height:1.25;margin:14px 0 10px;color:#2b2550}
+.hero p{max-width:900px;color:#4a4664}
+.chips{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{border-radius:14px;padding:10px 14px;font-weight:700;font-size:.88rem;border:1px solid rgba(0,0,0,.05)}
+.wrap{max-width:1080px;padding:0 48px}
+section.chapter{padding-top:40px}
+.ch-head{border-radius:20px;padding:26px 30px;margin:10px 0 22px;border:1px solid rgba(0,0,0,.04)}
+.ch-head .num{font-size:.78rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#5d5876}
+.ch-head h2{font-family:'Lora',serif;font-size:1.9rem;color:#2b2550;margin-top:4px}
+.ch-head p{color:#4a4664;margin-top:6px}
+h3{font-size:1.22rem;margin:30px 0 10px;color:#2b2550;display:flex;align-items:center;gap:10px}
+h3 .n{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:.78rem;padding:2px 8px;color:var(--muted)}
+h4{font-size:1.02rem;margin:18px 0 6px;color:#3b3560}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 24px}
+li{margin:3px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;margin:12px 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.92rem}
+th{background:#f4f0fb;text-align:left;padding:9px 12px;font-weight:700;color:#3b3560;border-bottom:1px solid var(--line)}
+td{padding:8px 12px;border-bottom:1px solid #f0ecf6;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.box{border-radius:14px;padding:14px 18px;margin:14px 0;border:1px solid rgba(0,0,0,.05)}
+.box b.t{display:block;margin-bottom:4px;font-size:.82rem;text-transform:uppercase;letter-spacing:1px}
+.note{background:var(--sky)} .note b.t{color:var(--sky-d)}
+.clin{background:var(--mint)} .clin b.t{color:var(--mint-d)}
+.warn{background:var(--rose)} .warn b.t{color:var(--rose-d)}
+.india{background:var(--peach)} .india b.t{color:var(--peach-d)}
+.study{background:var(--butter)} .study b.t{color:var(--butter-d)}
+.verify{background:var(--lav)} .verify b.t{color:var(--lav-d)}
+.score{background:#fff;border:2px dashed #cfc5ea;border-radius:16px;padding:16px 20px;margin:14px 0}
+.score code,.mono{font-family:ui-monospace,Consolas,monospace;font-size:.9rem;background:#f6f3fc;padding:1px 6px;border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pill{display:inline-block;border-radius:20px;padding:1px 9px;font-size:.78rem;font-weight:700;margin:1px}
+.rv{background:#fbd8e2;color:#8c2443}
+.lvl-low{background:#dff3e8;color:#226b4f}.lvl-mod{background:#fff0c9;color:#7a5800}.lvl-high{background:#fbd9de;color:#922b3e}
+/* calculators */
+.calc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;box-shadow:0 4px 18px rgba(106,84,184,.06)}
+.calc h4{margin-top:0}
+.calc .items{display:grid;gap:6px;margin-top:10px}
+.calc .it{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border-radius:10px}
+.calc .it:nth-child(odd){background:#faf8fe}
+.calc .it.miss{outline:2px solid #f3b6c6}
+.calc .it .q{font-size:.9rem}
+.calc .opts{display:flex;gap:4px;flex-wrap:wrap}
+.calc .opts label{border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:.8rem;cursor:pointer;background:#fff;user-select:none}
+.calc .opts input{display:none}
+.calc .opts input:checked+span{font-weight:800}
+.calc .opts label:has(input:checked){background:var(--lav);border-color:#bfb0ee}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{font-family:inherit;font-weight:700;border:none;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--lav-d);color:#fff;font-size:.86rem}
+button.alt{background:#fff;color:var(--lav-d);border:1px solid #cfc5ea}
+.result{margin-top:12px;border-radius:14px;background:#f7f4fd;padding:14px 16px;display:none}
+.result.show{display:block}
+.ocd-it{padding:8px;border-radius:10px;margin-bottom:6px}
+.ocd-it:nth-child(odd){background:#faf8fe}
+.ocd-it select,.assist select{font-family:inherit;font-size:.86rem;padding:4px;border-radius:8px;border:1px solid var(--line);max-width:100%}
+.assist table td,.assist table th{padding:5px 6px;font-size:.82rem}
+/* worksheets */
+.worksheet{background:#fff;border:1.5px solid #d9d2ec;border-radius:16px;padding:20px 24px;margin:18px 0}
+.worksheet h4{margin-top:0}
+.ws-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px;margin:8px 0 12px;font-size:.88rem}
+.ws-meta div{border-bottom:1px solid #999;padding-bottom:2px}
+.worksheet table td{height:26px}
+.blank{display:inline-block;min-width:46px;border-bottom:1px solid #777}
+footer{margin:50px 48px 0;padding:22px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+.toTop{position:fixed;right:20px;bottom:20px;background:var(--lav-d);color:#fff;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.side{position:relative;height:auto}.wrap{padding:0 18px}.hero{padding:34px 20px}.grid2{grid-template-columns:1fr}.calc .it{grid-template-columns:28px 1fr}.calc .it .opts{grid-column:2}}
+@media print{
+  nav.side,.toTop,.btns,.no-print{display:none!important}
+  .layout{display:block} body{background:#fff;font-size:11.5pt}
+  .calc{break-inside:avoid}
+  body.printing *{visibility:hidden}
+  body.printing .print-target,body.printing .print-target *{visibility:visible}
+  body.printing .print-target{position:absolute;left:0;top:0;width:100%;border:none}
+  .worksheet{break-before:page}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="Handbook navigation">
+  <div class="brand">Dango_Psych <small>by Tejas Dangodra</small></div>
+  <h4>Start here</h4>
+  <a href="#start">How to use this handbook</a>
+  <a href="#sources">Sources &amp; verification</a>
+  <a href="#synopsis">Corrections for your synopsis</a>
+  <h4>Chapters</h4>
+  <a href="#bis"><span class="dot" style="background:#e9a3ba"></span>1 · BIS-11</a>
+  <a class="sub" href="#bis-score">Scoring key</a>
+  <a class="sub" href="#bis-psy">Reliability &amp; validity</a>
+  <a class="sub" href="#bis-calc">Calculator</a>
+  <a class="sub" href="#bis-ws">Worksheet</a>
+  <a href="#ffmq"><span class="dot" style="background:#8fd0b4"></span>2 · FFMQ-39</a>
+  <a class="sub" href="#ffmq-score">Scoring key</a>
+  <a class="sub" href="#ffmq-psy">Reliability &amp; validity</a>
+  <a class="sub" href="#ffmq-calc">Calculator</a>
+  <a class="sub" href="#ffmq-ws">Worksheet</a>
+  <a href="#ocdus"><span class="dot" style="background:#b6a6ec"></span>3 · OCDUS (heroin)</a>
+  <a class="sub" href="#ocdus-versions">Versions (13 vs 12 items)</a>
+  <a class="sub" href="#ocdus-score">Scoring key</a>
+  <a class="sub" href="#ocdus-psy">Reliability &amp; validity</a>
+  <a class="sub" href="#ocdus-calc">Calculator</a>
+  <a class="sub" href="#ocdus-ws">Worksheet</a>
+  <a href="#assist"><span class="dot" style="background:#9cc4ee"></span>4 · WHO ASSIST v3.0</a>
+  <a class="sub" href="#assist-score">Substance-specific scoring</a>
+  <a class="sub" href="#assist-psy">Reliability &amp; validity</a>
+  <a class="sub" href="#assist-calc">Calculator</a>
+  <a class="sub" href="#assist-ws">Worksheet</a>
+  <h4>Integration</h4>
+  <a href="#compare">5 · How the four tools fit together</a>
+  <a href="#india">6 · Use in Indian clinical populations</a>
+  <a href="#refs">References</a>
+  <a href="#audit">Audit log</a>
+  <h4>Companion file</h4>
+  <a href="Dango_Psych_Indian_Research_BIS_FFMQ_OCDUS_ASSIST.html">Indian research using these scales →</a>
+</nav>
+<main>
+<header class="hero" id="top">
+  <span class="tag">Dango_Psych by Tejas Dangodra · Clinical Assessment Handbook</span>
+  <h1>Craving, Impulsivity, Mindfulness &amp; Substance Involvement:<br>A Practical Training Handbook for BIS-11, FFMQ-39, OCDUS and WHO ASSIST v3.0</h1>
+  <p>Administration, verified scoring keys, worked examples, psychometrics with their source samples, interpretation limits, and working calculators. Written for clinical psychology trainees using these tools in opioid de-addiction settings in India.</p>
+  <div class="chips">
+    <span class="chip" style="background:var(--bis)">BIS-11 · Impulsivity · 30 items</span>
+    <span class="chip" style="background:var(--ffmq)">FFMQ-39 · Mindfulness · 39 items</span>
+    <span class="chip" style="background:var(--ocdus)">OCDUS · Opioid craving · 12 items</span>
+    <span class="chip" style="background:var(--assist)">ASSIST v3.0 · Substance risk · 8 questions</span>
+  </div>
+</header>
+<div class="wrap">
+
+<section class="chapter" id="start">
+  <div class="ch-head" style="background:var(--lav)"><div class="num">Start here</div><h2>How to use this handbook</h2>
+  <p>Each of the four chapters follows the same order: what the tool is, what it measures, how it is built, how to give it, how to score it, what the scores mean, how good the evidence is, and where people go wrong. Every chapter ends with a calculator and a printable scoring sheet.</p></div>
+  <div class="grid2">
+    <div class="box note"><b class="t">Box colours</b>
+      <span class="pill" style="background:var(--sky)">Blue</span> technical note ·
+      <span class="pill" style="background:var(--mint)">Green</span> clinical tip ·
+      <span class="pill" style="background:var(--rose)">Pink</span> common mistake / caution ·
+      <span class="pill" style="background:var(--peach)">Peach</span> Indian setting ·
+      <span class="pill" style="background:var(--butter)">Yellow</span> note for the B-MBRP study ·
+      <span class="pill" style="background:var(--lav)">Lavender</span> verification status</div>
+    <div class="box warn"><b class="t">Screening is not diagnosis</b>None of these four tools makes a diagnosis. An ASSIST "high risk" score, a high OCDUS score or a high BIS-11 score does not establish ICD-10/ICD-11 dependence, impulse-control disorder or any other psychiatric disorder. Diagnosis needs a clinical interview by a qualified clinician against ICD/DSM criteria.</div>
+  </div>
+</section>
+
+<section class="chapter" id="sources">
+  <h3><span class="n">0.1</span>Sources and verification status</h3>
+  <p>Scoring keys were taken from the instrument documents themselves and cross-checked against a second source. Psychometric figures were taken from the original papers wherever the full text could be read. Where a figure comes from a source I could not open in full, it is labelled.</p>
+  <table>
+    <tr><th>Instrument</th><th>Scoring key taken from</th><th>Cross-checked against</th><th>Psychometrics read from</th></tr>
+    <tr><td>BIS-11</td><td>BIS-11 English form with the Schlienz/Stanford scoring note (<span class="mono">BIS11_EN (1).pdf</span> in your repository)</td><td>Item lists on the International Society for Research on Impulsivity page (via Wikipedia) and the Millisecond Inquisit BIS-11 manual: all three agree</td><td>Patton et al. (1995) abstract and sample details; Stanford et al. (2009) <em>as cited</em> (full text not opened)</td></tr>
+    <tr><td>FFMQ-39</td><td>FFMQ form with scoring key (<span class="mono">FFMQ.pdf</span>), citing Baer et al. (2006)</td><td>Blueprint FFMQ scoring page (same 19 reverse items)</td><td>Baer et al. (2006) full text (alphas, samples, CFA)</td></tr>
+    <tr><td>OCDUS (heroin)</td><td>OCDUS heroin version with scoring (<span class="mono">OCDUS_heroin_EN (1).pdf</span>)</td><td>Franken et al. (2002) full text (factor table, item deletion)</td><td>Franken et al. (2002) full text; Chinese MMT validation (2020) full text</td></tr>
+    <tr><td>WHO ASSIST v3.0</td><td>WHO ASSIST v3.0 form (<span class="mono">ASSIST (1) (1).pdf</span>)</td><td>WHO Working Group (2002) and Humeniuk et al. (2008) full texts</td><td>Both papers, full text</td></tr>
+  </table>
+</section>
+
+<section class="chapter" id="synopsis">
+  <h3><span class="n">0.2</span>Corrections for the B-MBRP synopsis</h3>
+  <div class="box study"><b class="t">What the sources show vs. what the synopsis says</b>
+  <table>
+    <tr><th>Synopsis statement</th><th>What the source documents show</th><th>Suggested fix</th></tr>
+    <tr><td>OCDUS: 13 items, 0–4 scale, total 0–52</td><td>The heroin form in your repository has <b>12 items coded 1–5</b>. Franken et al. administered 13 items and then deleted item 10. They recommend reporting the <b>subscales, not a total</b>.</td><td>Use the 12-item form. Report Thoughts &amp; interference (6–30) and Desire &amp; control (4–20). If you keep a total (12–60), say it is a deviation and report its α in your sample.</td></tr>
+    <tr><td>OCDUS: α 0.86–0.90, test–retest r = 0.78, VAS r = 0.55–0.67</td><td>Franken (2002): α = .91 (Thoughts, after deleting item 10), .84 (Desire), .41 (Resistance). Test–retest ICC .79/.72/.79 (n = 18, 48 h). VAS r = .76 (Desire) and .41 (Thoughts).</td><td>Replace with the Franken figures (Chapter 3).</td></tr>
+    <tr><td>ASSIST: validated across 18 countries; sensitivity 0.80, specificity 0.71</td><td>Humeniuk et al. (2008) validated it in <b>7 countries</b> (India via AIIMS New Delhi). Sensitivity and specificity differ by substance and comparison (54–97% and 50–96%).</td><td>Cite substance-specific figures (Chapter 4).</td></tr>
+    <tr><td>ASSIST: test–retest r = 0.58–0.90</td><td>These are <b>kappa</b> values from the 2002 reliability study of an earlier item set, not Pearson r.</td><td>Write "test–retest κ = .58–.90 (WHO ASSIST Working Group, 2002)".</td></tr>
+    <tr><td>BIS-11 and FFMQ: "Hindi validated version available"</td><td>I found a Hindi <b>BIS-11A</b> (adolescent version, Singh et al., 2008) and a <b>Tamil</b> FFMQ-39 (Raman et al., 2024). I found no published Hindi validation of the adult BIS-11 or the FFMQ-39.</td><td>Say you translated and piloted them, and report α in your sample.</td></tr>
+  </table></div>
+</section>
+
+<!-- ============================ BIS-11 ============================ -->
+<section class="chapter" id="bis">
+  <div class="ch-head" style="background:var(--bis)"><div class="num">Chapter 1</div><h2>BIS-11 · Barratt Impulsiveness Scale, Version 11</h2>
+  <p>A 30-item self-report questionnaire of trait impulsiveness. It yields a total score, three second-order factors and six first-order factors.</p></div>
+
+  <h3><span class="n">1.1</span>Introduction, history, developers and purpose</h3>
+  <p>Ernest S. Barratt released the first version (BIS-1) in 1959. He was studying how anxiety and impulsiveness relate to psychomotor efficiency. The scale went through ten revisions. The current version, BIS-11, was published by <b>Jim H. Patton, Matthew S. Stanford and Ernest S. Barratt (1995)</b> in the <em>Journal of Clinical Psychology</em>, 51(6), 768–774.</p>
+  <p>The scale aims to measure impulsiveness as a stable personality trait, separate from momentary states. It is the most widely used self-report measure of impulsiveness in research. It has been translated and used in many countries.</p>
+
+  <h3><span class="n">1.2</span>Theoretical foundation and constructs</h3>
+  <p>Barratt saw impulsiveness as having several parts. His earlier model proposed motor, cognitive and non-planning impulsiveness. When Patton et al. factor-analysed the BIS-11, they found an <b>attentional</b> factor rather than a pure "cognitive" one.</p>
+  <table>
+    <tr><th>Second-order factor</th><th>First-order factors</th><th>Plain meaning</th></tr>
+    <tr><td><b>Attentional impulsiveness</b></td><td>Attention · Cognitive instability</td><td>Trouble keeping focus; racing or intrusive thoughts</td></tr>
+    <tr><td><b>Motor impulsiveness</b></td><td>Motor · Perseverance</td><td>Acting on the spur of the moment; inconsistent lifestyle (changing jobs, homes)</td></tr>
+    <tr><td><b>Non-planning impulsiveness</b></td><td>Self-control · Cognitive complexity</td><td>Little forethought or planning; dislike of mentally demanding tasks</td></tr>
+  </table>
+  <div class="box clin"><b class="t">Link to MBRP</b>Mindfulness training is expected to act most directly on attentional and motor impulsiveness, through the "pause" before acting and through attention training. This is why the B-MBRP synopsis predicts change on the Attentional and Motor scores. Non-planning reflects longer-standing planning habits and may change less in 3 weeks.</div>
+
+  <h3><span class="n">1.3</span>Structure, item distribution and response format</h3>
+  <table>
+    <tr><th>Feature</th><th>Detail</th></tr>
+    <tr><td>Items</td><td>30 statements</td></tr>
+    <tr><td>Response scale</td><td>4-point: <b>1 = Rarely/Never</b>, <b>2 = Occasionally</b>, <b>3 = Often</b>, <b>4 = Almost Always/Always</b></td></tr>
+    <tr><td>Reverse-scored items (11)</td><td>1, 7, 8, 9, 10, 12, 13, 15, 20, 29, 30</td></tr>
+    <tr><td>Time frame</td><td>None stated. Items describe how the person "generally" acts and thinks.</td></tr>
+    <tr><td>Time to complete</td><td>About 5–10 minutes; longer if read aloud</td></tr>
+  </table>
+
+  <h3><span class="n">1.4</span>Step-by-step administration</h3>
+  <ol>
+    <li>Check eligibility for self-report: the patient should be out of acute withdrawal and intoxication, alert, and able to understand the items. In your study this is already covered by COWS ≤ 12 and MMSE ≥ 24.</li>
+    <li>Seat the patient in a quiet room, away from other patients and from ward staff who might read the answers.</li>
+    <li>Explain the purpose in one line: "This form asks how you usually act and think. There are no right or wrong answers."</li>
+    <li>Read the standardized directions (1.5) exactly as written.</li>
+    <li>Show the four response options on a printed card and explain them with one neutral example (not a scale item).</li>
+    <li>If the patient cannot read, read each item aloud <b>exactly as written</b> and record the answer they point to or say. Do not rephrase, explain or suggest an answer.</li>
+    <li>Check the sheet for missing or double-marked items before the patient leaves.</li>
+    <li>Note the administration mode (self-read or read aloud), language and any difficulty on the sheet.</li>
+  </ol>
+
+  <h3><span class="n">1.5</span>Standardized instructions (from the form)</h3>
+  <div class="box clin"><b class="t">Read aloud</b>"People differ in the ways they act and think in different situations. This is a test to measure some of the ways in which you act and think. Read each statement and put an X on the appropriate circle on the right side of this page. Do not spend too much time on any statement. Answer quickly and honestly."</div>
+
+  <h3 id="bis-score"><span class="n">1.6</span>Complete scoring guide</h3>
+  <div class="score">
+    <h4>Step 1 · Score each item</h4>
+    <p>Normal items: keep the circled value (1–4).<br>Reverse items <span class="pill rv">1, 7, 8, 9, 10, 12, 13, 15, 20, 29, 30</span>: <code>scored value = 5 − circled value</code> (1→4, 2→3, 3→2, 4→1).</p>
+    <h4>Step 2 · Second-order factors</h4>
+    <table>
+      <tr><th>Factor</th><th>Items (R = reverse)</th><th>No.</th><th>Range</th></tr>
+      <tr><td>Attentional</td><td>5, 6, 9R, 11, 20R, 24, 26, 28</td><td>8</td><td>8–32</td></tr>
+      <tr><td>Motor</td><td>2, 3, 4, 16, 17, 19, 21, 22, 23, 25, 30R</td><td>11</td><td>11–44</td></tr>
+      <tr><td>Non-planning</td><td>1R, 7R, 8R, 10R, 12R, 13R, 14, 15R, 18, 27, 29R</td><td>11</td><td>11–44</td></tr>
+      <tr><td><b>Total</b></td><td>All 30 items (= Attentional + Motor + Non-planning)</td><td>30</td><td><b>30–120</b></td></tr>
+    </table>
+    <h4>Step 3 · First-order factors (optional)</h4>
+    <table>
+      <tr><th>First-order factor</th><th>Items</th><th>Range</th><th>Belongs to</th></tr>
+      <tr><td>Attention</td><td>5, 9R, 11, 20R, 28</td><td>5–20</td><td>Attentional</td></tr>
+      <tr><td>Cognitive instability</td><td>6, 24, 26</td><td>3–12</td><td>Attentional</td></tr>
+      <tr><td>Motor</td><td>2, 3, 4, 17, 19, 22, 25</td><td>7–28</td><td>Motor</td></tr>
+      <tr><td>Perseverance</td><td>16, 21, 23, 30R</td><td>4–16</td><td>Motor</td></tr>
+      <tr><td>Self-control</td><td>1R, 7R, 8R, 12R, 13R, 14</td><td>6–24</td><td>Non-planning</td></tr>
+      <tr><td>Cognitive complexity</td><td>10R, 15R, 18, 27, 29R</td><td>5–20</td><td>Non-planning</td></tr>
+    </table>
+    <p>Each first-order pair adds up exactly to its second-order factor. You can use this as an arithmetic check.</p>
+  </div>
+  <div class="box warn"><b class="t">Missing items</b>The published key gives no rule for prorating. The conservative practice, used in the calculator, is not to compute a subscale or total that has any missing item. Report missing data in your results. If your guide wants prorating, decide the rule before data collection, for example "mean of answered items × number of items, if no more than one item is missing per subscale", and apply it to every participant.</div>
+
+  <h3><span class="n">1.7</span>Worked numerical example</h3>
+  <p>Mr A, 29, is 10 days post-detoxification for heroin dependence. His circled answers were:</p>
+  <table>
+    <tr><th>Item</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+    <tr><th>Circled</th><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>3</td><td>1</td><td>2</td><td>2</td><td>1</td><td>3</td><td>2</td><td>2</td><td>3</td><td>2</td></tr>
+    <tr><th>Scored</th><td><b>3</b></td><td>3</td><td>3</td><td>3</td><td>2</td><td>3</td><td><b>4</b></td><td><b>3</b></td><td><b>3</b></td><td><b>4</b></td><td>3</td><td><b>3</b></td><td><b>3</b></td><td>3</td><td><b>3</b></td></tr>
+    <tr><th>Item</th><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td></tr>
+    <tr><th>Circled</th><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>3</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td>2</td><td>1</td></tr>
+    <tr><th>Scored</th><td>2</td><td>3</td><td>3</td><td>3</td><td><b>3</b></td><td>2</td><td>3</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td><td>2</td><td><b>3</b></td><td><b>4</b></td></tr>
+  </table>
+  <p class="mono">Reverse items shown in bold.</p>
+  <table>
+    <tr><th>Score</th><th>Working</th><th>Result</th></tr>
+    <tr><td>Attention</td><td>i5 2 + i9 3 + i11 3 + i20 3 + i28 2</td><td>13</td></tr>
+    <tr><td>Cognitive instability</td><td>i6 3 + i24 2 + i26 3</td><td>8</td></tr>
+    <tr><td><b>Attentional</b></td><td>13 + 8</td><td><b>21</b> (range 8–32)</td></tr>
+    <tr><td>Motor (1st order)</td><td>i2 3 + i3 3 + i4 3 + i17 3 + i19 3 + i22 3 + i25 3</td><td>21</td></tr>
+    <tr><td>Perseverance</td><td>i16 2 + i21 2 + i23 2 + i30 4</td><td>10</td></tr>
+    <tr><td><b>Motor</b></td><td>21 + 10</td><td><b>31</b> (range 11–44)</td></tr>
+    <tr><td>Self-control</td><td>i1 3 + i7 4 + i8 3 + i12 3 + i13 3 + i14 3</td><td>19</td></tr>
+    <tr><td>Cognitive complexity</td><td>i10 4 + i15 3 + i18 3 + i27 3 + i29 3</td><td>16</td></tr>
+    <tr><td><b>Non-planning</b></td><td>19 + 16</td><td><b>35</b> (range 11–44)</td></tr>
+    <tr><td><b>Total</b></td><td>21 + 31 + 35</td><td><b>87</b> (range 30–120)</td></tr>
+  </table>
+  <p>The "Load worked example" button in the BIS-11 calculator at the end of this chapter reproduces these numbers.</p>
+
+  <h3><span class="n">1.8</span>Interpretation, cut-offs and norms</h3>
+  <ul>
+    <li>Higher scores mean more self-reported impulsiveness. The BIS-11 is a <b>dimensional</b> trait measure. It has no validated diagnostic cut-off.</li>
+    <li>A convention attributed to Stanford et al. (2009) is widely cited: total ≥ 72 = "highly impulsive", 52–71 = "within normal limits", below 52 = possibly over-controlled or not answering honestly. <span class="pill" style="background:var(--lav)">Not verified against the full text in this session</span> These bands come from US samples. Do not use them as clinical categories for Indian inpatients.</li>
+    <li>For research, analyse the continuous total and second-order scores. In a pre–post design, interpret change relative to the control group, which is what your ANCOVA does, not against a fixed cut-off.</li>
+    <li>Interpret Mr A's total of 87 relative to your own sample's distribution. Do not label him "highly impulsive" as a diagnosis.</li>
+  </ul>
+  <div class="box india"><b class="t">No Indian adult norms</b>I found no published Indian norms for the adult BIS-11. Report your sample's mean and SD, and compare them only cautiously with published group means.</div>
+
+  <h3 id="bis-psy"><span class="n">1.9</span>Reliability and validity</h3>
+  <table>
+    <tr><th>Property</th><th>Value</th><th>Study and sample</th></tr>
+    <tr><td>Internal consistency (total)</td><td>α = .79 to .83</td><td>Patton et al. (1995). 412 undergraduates, 248 psychiatric inpatients (including substance-abuse patients), 73 male prison inmates</td></tr>
+    <tr><td>Factor structure</td><td>6 first-order and 3 second-order factors (principal components)</td><td>Patton et al. (1995), same samples</td></tr>
+    <tr><td>Test–retest (total)</td><td>ρ = .83 over 1 month (as cited)</td><td>Stanford et al. (2009) review. <span class="pill" style="background:var(--lav)">secondary citation</span></td></tr>
+    <tr><td>Clinical utility</td><td>The authors concluded that the total score is internally consistent and has potential clinical utility in selected patient and inmate populations. Scores were compared across the three groups; see the full paper for the group means.</td><td>Patton et al. (1995) abstract</td></tr>
+    <tr><td>Factor replication</td><td>The original structure was <b>not well replicated</b> in a US community sample</td><td>Reise et al. (2013), <em>Psychological Assessment</em></td></tr>
+    <tr><td>Factor replication in addiction</td><td>A 12-item, 3-factor structure emerged instead of the original</td><td>Patients with gambling disorder, hypersexuality and methamphetamine dependence (PubMed 24314714)</td></tr>
+    <tr><td>Opioid samples</td><td>The Chinese BIS-11 was reliable in abstinent opioid-dependent participants</td><td>Taiwan (PubMed 23683263)</td></tr>
+  </table>
+  <div class="box note"><b class="t">What this means for analysis</b>The total score is the most reliable and best-supported score. Second-order factors are widely reported. First-order factors have few items (3–7) and weaker support, so treat them as exploratory. In a sample of 60, report Cronbach's α for every score you analyse.</div>
+
+  <h3><span class="n">1.10</span>Clinical applications in opioid dependence and de-addiction</h3>
+  <ul>
+    <li>Describe trait impulsivity at intake, for case formulation and relapse-risk discussion.</li>
+    <li>Outcome measure in trials of psychological or neuromodulation treatments. Indian examples are in the companion file.</li>
+    <li>Compare substance groups. Indian studies have used it to compare alcohol and opioid dependence, and injecting and non-injecting opioid users.</li>
+    <li>Plan therapy. A high Motor score points to urge-delay skills (SOBER/STOP). A high Non-planning score points to structured relapse-prevention planning.</li>
+  </ul>
+  <div class="box warn"><b class="t">Trait measure, short interval</b>The BIS-11 was built to measure a trait. A 3-week change in inpatients may partly reflect the ward setting (no money, no access to drugs, fixed routine) and expectancy effects. Items such as 16 "change jobs", 21 "change residences" and 25 "spend or charge more than I earn" refer to long-term behaviour and cannot change in 3 weeks. Discuss this when you interpret post-test BIS change.</div>
+
+  <h3><span class="n">1.11</span>Common administration and scoring mistakes</h3>
+  <ul>
+    <li><b>Forgetting the 11 reverse items.</b> This inflates or deflates Non-planning in particular, because 8 of its 11 items are reversed.</li>
+    <li><b>Reversing with "4 − x" or "6 − x".</b> On a 1–4 scale the rule is <code>5 − x</code>.</li>
+    <li><b>Mixing first- and second-order labels.</b> "Motor" is both a first-order factor (7 items) and a second-order factor (11 items). Always say which one you mean.</li>
+    <li><b>Explaining items in your own words</b> when reading aloud, which changes the item.</li>
+    <li><b>Using the adolescent BIS-11A or the BIS-15</b> and calling it BIS-11. They are different instruments with different ranges.</li>
+    <li><b>Treating 72 as a diagnostic threshold</b> (see 1.8).</li>
+  </ul>
+
+  <h3><span class="n">1.12</span>Clinical example and interpretation</h3>
+  <div class="box clin"><b class="t">Mr A, total 87: how to write it up</b>"Mr A's BIS-11 total was 87 (possible range 30–120). His Non-planning score (35/44) was relatively higher than his Attentional score (21/32). The pattern suggests that difficulty with planning ahead and self-control is more prominent than attentional difficulty. This is a self-report trait description, not a diagnosis. Relapse-prevention work may usefully include concrete discharge planning (money, daily schedule, avoiding contact with peddlers)."</div>
+
+  <div class="calc no-print-break" id="bis-calc">
+    <h4>BIS-11 calculator</h4>
+    <p style="font-size:.88rem;color:var(--muted)">Select the option the patient circled for each item (1 = Rarely/Never … 4 = Almost Always/Always). Reverse scoring is applied automatically. Answers stay in this page and are not stored or sent anywhere.</p>
+    <div class="btns"><button onclick="calcBIS()">Calculate</button><button class="alt" onclick="loadBISExample()">Load worked example</button><button class="alt" onclick="resetCalc('bis')">Reset</button></div>
+    <div class="items" id="bis-items"></div>
+    <div class="btns"><button onclick="calcBIS()">Calculate</button></div>
+    <div class="result" id="bis-result"></div>
+  </div>
+
+  <div class="worksheet" id="bis-ws">
+    <div class="btns"><button onclick="printSection('bis-ws')">Print this worksheet</button></div>
+    <h4>BIS-11 Scoring Worksheet · Dango_Psych by Tejas Dangodra</h4>
+    <div class="ws-meta"><div>Participant ID:</div><div>Date:</div><div>Assessment: Pre / Post</div><div>Assessor (blinded RA):</div><div>Mode: Self / Read aloud</div><div>Language:</div></div>
+    <p style="font-size:.85rem">Write the circled value (C). For shaded reverse items, write S = 5 − C. Otherwise S = C.</p>
+    <table id="bis-ws-table"></table>
+    <table>
+      <tr><th>Score</th><th>Items</th><th>Sum</th><th>Range</th></tr>
+      <tr><td>Attentional</td><td>5, 6, 9R, 11, 20R, 24, 26, 28</td><td><span class="blank"></span></td><td>8–32</td></tr>
+      <tr><td>Motor</td><td>2, 3, 4, 16, 17, 19, 21, 22, 23, 25, 30R</td><td><span class="blank"></span></td><td>11–44</td></tr>
+      <tr><td>Non-planning</td><td>1R, 7R, 8R, 10R, 12R, 13R, 14, 15R, 18, 27, 29R</td><td><span class="blank"></span></td><td>11–44</td></tr>
+      <tr><td><b>Total</b></td><td>Attentional + Motor + Non-planning</td><td><span class="blank"></span></td><td>30–120</td></tr>
+    </table>
+    <p style="font-size:.82rem">Missing items: ____ &nbsp; Scored by: ________ &nbsp; Checked by (second scorer): ________</p>
+  </div>
+</section>
+
+<!-- ============================ FFMQ ============================ -->
+<section class="chapter" id="ffmq">
+  <div class="ch-head" style="background:var(--ffmq)"><div class="num">Chapter 2</div><h2>FFMQ-39 · Five Facet Mindfulness Questionnaire</h2>
+  <p>A 39-item self-report questionnaire of dispositional (everyday) mindfulness across five facets.</p></div>
+
+  <h3><span class="n">2.1</span>Introduction, history, developers and purpose</h3>
+  <p>The FFMQ was developed by <b>Ruth A. Baer, Gregory T. Smith, Jaclyn Hopkins, Jennifer Krietemeyer and Leslie Toney</b> at the University of Kentucky. It was published as "Using self-report assessment methods to explore facets of mindfulness", <em>Assessment</em>, 13(1), 27–45 (2006).</p>
+  <p>It was not written from scratch. Baer et al. pooled the items of five existing mindfulness questionnaires: the MAAS, FMI, KIMS, CAMS and the Southampton Mindfulness Questionnaire (MQ). They factor-analysed the pooled 112 items in 613 undergraduates and found five clear facets. They then kept the highest-loading items for each facet. The aim was a single tool that measures the separate skills that make up mindfulness, so that researchers can see <em>which</em> skills an intervention changes.</p>
+  <table>
+    <tr><th>Version</th><th>Items</th><th>Use</th></tr>
+    <tr><td><b>FFMQ-39</b> (Baer et al., 2006)</td><td>39</td><td>Original. Recommended for the B-MBRP study, because the study analyses facets.</td></tr>
+    <tr><td>FFMQ-24 / FFMQ-SF (Bohlmeijer et al., 2011)</td><td>24</td><td>Short form developed in adults with depression and anxiety. Use it when respondent burden is a concern.</td></tr>
+    <tr><td>FFMQ-15 (Baer et al., 2012; Gu et al., 2016)</td><td>15</td><td>Very short. Factor fit was poor in some samples, and it measures less reliably at high levels of mindfulness.</td></tr>
+  </table>
+
+  <h3><span class="n">2.2</span>Theoretical foundation and constructs</h3>
+  <table>
+    <tr><th>Facet</th><th>What it measures</th><th>Example item (number)</th></tr>
+    <tr><td><b>Observing</b> (OBS)</td><td>Noticing internal and external experiences: sensations, sounds, smells, emotions</td><td>"When I'm walking, I deliberately notice the sensations of my body moving." (1)</td></tr>
+    <tr><td><b>Describing</b> (D)</td><td>Putting experiences into words</td><td>"I'm good at finding words to describe my feelings." (2)</td></tr>
+    <tr><td><b>Acting with awareness</b> (AA)</td><td>Attending to what one is doing now, as opposed to acting on "automatic pilot"</td><td>"I find myself doing things without paying attention." (38, reverse)</td></tr>
+    <tr><td><b>Non-judging of inner experience</b> (NJ)</td><td>Not evaluating one's own thoughts and feelings as good or bad</td><td>"I tell myself I shouldn't be feeling the way I'm feeling." (10, reverse)</td></tr>
+    <tr><td><b>Non-reactivity to inner experience</b> (NR)</td><td>Letting thoughts and feelings come and go without being carried away by them</td><td>"I perceive my feelings and emotions without having to react to them." (4)</td></tr>
+  </table>
+  <div class="box note"><b class="t">The Observing facet behaves differently</b>In Baer et al. (2006), a hierarchical model with four facets loading on one "mindfulness" factor fitted well. Observing fitted the overall construct only in people with meditation experience. In non-meditators, Observing can even correlate positively with substance use and distress. Interpret Observing on its own, and do not treat a rise in Observing as automatically good.</div>
+
+  <h3><span class="n">2.3</span>Structure, item distribution and response format</h3>
+  <table>
+    <tr><th>Feature</th><th>Detail</th></tr>
+    <tr><td>Items</td><td>39 (8 per facet, except Non-reactivity with 7)</td></tr>
+    <tr><td>Response scale</td><td>5-point: <b>1 = Never or very rarely true</b>, <b>2 = Rarely true</b>, <b>3 = Sometimes true</b>, <b>4 = Often true</b>, <b>5 = Very often or always true</b></td></tr>
+    <tr><td>Reverse-scored items (19)</td><td>3, 5, 8, 10, 12, 13, 14, 16, 17, 18, 22, 23, 25, 28, 30, 34, 35, 38, 39</td></tr>
+    <tr><td>Time frame</td><td>"What is generally true for you"</td></tr>
+    <tr><td>Time to complete</td><td>About 10–15 minutes; 20–25 if read aloud</td></tr>
+  </table>
+  <div class="box note"><b class="t">Reverse items follow a pattern</b>All 8 Acting-with-awareness items and all 8 Non-judging items are reverse-scored. Describing has 3 reverse items (12, 16, 22). Observing and Non-reactivity have none.</div>
+
+  <h3><span class="n">2.4</span>Step-by-step administration</h3>
+  <ol>
+    <li>Use the same setting rules as for the BIS-11: quiet room, patient not intoxicated or in withdrawal, privacy.</li>
+    <li>Give the FFMQ after the shorter OCDUS and BIS-11, as in your synopsis order (OCDUS → BIS-11 → FFMQ). Offer a 2-minute break before it if the patient seems tired.</li>
+    <li>Read the instructions (2.5). Show a printed card with the five options.</li>
+    <li>When reading aloud, read the item exactly, then repeat the five options each time for the first few items until the patient is comfortable.</li>
+    <li>Watch for the negatively worded items ("I don't pay attention…"). Some patients answer the opposite of what they mean. If a patient seems confused, re-read the item exactly as written. Do not reword it.</li>
+    <li>Check for missing items before the patient leaves.</li>
+  </ol>
+
+  <h3><span class="n">2.5</span>Standardized instructions (from the form)</h3>
+  <div class="box clin"><b class="t">Read aloud</b>"Please rate each of the following statements with the number that best describes your own opinion of what is generally true for you." Then show the response card: "Never or very rarely true, Rarely true, Sometimes true, Often true, Very often or always true."</div>
+
+  <h3 id="ffmq-score"><span class="n">2.6</span>Complete scoring guide</h3>
+  <div class="score">
+    <h4>Step 1 · Score each item</h4>
+    <p>Normal items: keep the circled value (1–5).<br>Reverse items <span class="pill rv">3, 5, 8, 10, 12, 13, 14, 16, 17, 18, 22, 23, 25, 28, 30, 34, 35, 38, 39</span>: <code>scored value = 6 − circled value</code> (1→5, 2→4, 3→3, 4→2, 5→1).</p>
+    <h4>Step 2 · Facet scores</h4>
+    <table>
+      <tr><th>Facet</th><th>Items (R = reverse)</th><th>No.</th><th>Range</th></tr>
+      <tr><td>Observing</td><td>1, 6, 11, 15, 20, 26, 31, 36</td><td>8</td><td>8–40</td></tr>
+      <tr><td>Describing</td><td>2, 7, 12R, 16R, 22R, 27, 32, 37</td><td>8</td><td>8–40</td></tr>
+      <tr><td>Acting with awareness</td><td>5R, 8R, 13R, 18R, 23R, 28R, 34R, 38R</td><td>8</td><td>8–40</td></tr>
+      <tr><td>Non-judging</td><td>3R, 10R, 14R, 17R, 25R, 30R, 35R, 39R</td><td>8</td><td>8–40</td></tr>
+      <tr><td>Non-reactivity</td><td>4, 9, 19, 21, 24, 29, 33</td><td>7</td><td>7–35</td></tr>
+      <tr><td><b>Total FFMQ</b></td><td>Sum of the five facets (all 39 items)</td><td>39</td><td><b>39–195</b></td></tr>
+    </table>
+    <h4>Optional · Mean scores</h4>
+    <p>The form notes that some researchers divide each facet by its number of items (mean 1–5), and the total by 39. Means make facets with 7 and 8 items comparable. Pick sums or means, say which, and use them for every participant.</p>
+  </div>
+  <div class="box warn"><b class="t">Should you use the total?</b>Baer et al. designed the FFMQ to be analysed by facet. Many studies, including yours, also report a total. Because Observing behaves differently in non-meditators (2.2), consider reporting a <b>total without Observing</b> (4 facets, 31 items, range 31–155) as a sensitivity analysis. Report the five facets in every case.</div>
+
+  <h3><span class="n">2.7</span>Worked numerical example</h3>
+  <p>Mr A's circled answers on the FFMQ-39 (pre-test):</p>
+  <table>
+    <tr><th>Item</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+    <tr><th>Circled</th><td>2</td><td>3</td><td>4</td><td>2</td><td>4</td><td>3</td><td>3</td><td>4</td><td>2</td><td>4</td><td>2</td><td>3</td><td>4</td></tr>
+    <tr><th>Scored</th><td>2</td><td>3</td><td><b>2</b></td><td>2</td><td><b>2</b></td><td>3</td><td>3</td><td><b>2</b></td><td>2</td><td><b>2</b></td><td>2</td><td><b>3</b></td><td><b>2</b></td></tr>
+    <tr><th>Item</th><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+    <tr><th>Circled</th><td>4</td><td>3</td><td>3</td><td>4</td><td>4</td><td>2</td><td>3</td><td>2</td><td>3</td><td>4</td><td>2</td><td>4</td><td>3</td></tr>
+    <tr><th>Scored</th><td><b>2</b></td><td>3</td><td><b>3</b></td><td><b>2</b></td><td><b>2</b></td><td>2</td><td>3</td><td>2</td><td><b>3</b></td><td><b>2</b></td><td>2</td><td><b>2</b></td><td>3</td></tr>
+    <tr><th>Item</th><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td><td>36</td><td>37</td><td>38</td><td>39</td></tr>
+    <tr><th>Circled</th><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>3</td><td>2</td><td>4</td><td>4</td><td>2</td><td>3</td><td>4</td><td>4</td></tr>
+    <tr><th>Scored</th><td>2</td><td><b>2</b></td><td>2</td><td><b>2</b></td><td>2</td><td>3</td><td>2</td><td><b>2</b></td><td><b>2</b></td><td>2</td><td>3</td><td><b>2</b></td><td><b>2</b></td></tr>
+  </table>
+  <table>
+    <tr><th>Facet</th><th>Working (scored values)</th><th>Result</th></tr>
+    <tr><td>Observing</td><td>i1 2 + i6 3 + i11 2 + i15 3 + i20 3 + i26 3 + i31 2 + i36 2</td><td><b>20</b> / 40</td></tr>
+    <tr><td>Describing</td><td>i2 3 + i7 3 + i12 3 + i16 3 + i22 3 + i27 2 + i32 3 + i37 3</td><td><b>23</b> / 40</td></tr>
+    <tr><td>Acting with awareness</td><td>i5 2 + i8 2 + i13 2 + i18 2 + i23 2 + i28 2 + i34 2 + i38 2</td><td><b>16</b> / 40</td></tr>
+    <tr><td>Non-judging</td><td>i3 2 + i10 2 + i14 2 + i17 2 + i25 2 + i30 2 + i35 2 + i39 2</td><td><b>16</b> / 40</td></tr>
+    <tr><td>Non-reactivity</td><td>i4 2 + i9 2 + i19 2 + i21 2 + i24 2 + i29 2 + i33 2</td><td><b>14</b> / 35</td></tr>
+    <tr><td><b>Total</b></td><td>20 + 23 + 16 + 16 + 14</td><td><b>89</b> / 195</td></tr>
+  </table>
+  <p>The "Load worked example" button in the calculator reproduces these numbers.</p>
+
+  <h3><span class="n">2.8</span>Interpretation, cut-offs and norms</h3>
+  <ul>
+    <li>Higher scores mean more self-reported mindfulness on that facet.</li>
+    <li>The FFMQ has <b>no clinical cut-offs</b>. It is not a screening or diagnostic tool. Do not label a person "low mindful" from a threshold.</li>
+    <li>Interpret facet profiles. Mr A's lowest relative scores are Acting with awareness (mean 2.0 per item) and Non-judging (2.0). These are the facets MBRP most directly targets: autopilot awareness and self-criticism after lapses.</li>
+    <li>For change scores, compare groups (ANCOVA). A rise in Observing alone, without change in Non-reactivity or Non-judging, should be interpreted cautiously.</li>
+  </ul>
+
+  <h3 id="ffmq-psy"><span class="n">2.9</span>Reliability and validity</h3>
+  <table>
+    <tr><th>Property</th><th>Value</th><th>Study and sample</th></tr>
+    <tr><td>Internal consistency</td><td>Non-reactivity α = .75 · Observing .83 · Acting with awareness .87 · Describing .91 · Non-judging .87</td><td>Baer et al. (2006), Sample 1: 613 US undergraduate psychology students</td></tr>
+    <tr><td>Factor structure (EFA)</td><td>Five clear factors from the pooled 112 items</td><td>Baer et al. (2006), Sample 1</td></tr>
+    <tr><td>Factor structure (CFA)</td><td>Five-factor model fitted (CFI = .96). A hierarchical model fitted well with four facets; Observing loaded on overall mindfulness only in meditators</td><td>Baer et al. (2006): Sample 2, 268 undergraduates, plus a meditator sample (n = 190)</td></tr>
+    <tr><td>Convergent and incremental validity</td><td>Facets correlated in expected directions with related constructs, and predicted psychological symptoms beyond each other</td><td>Baer et al. (2006)</td></tr>
+    <tr><td>Construct validity in meditators</td><td>Most facets were related to meditation experience, psychological symptoms and well-being</td><td>Baer et al. (2008), <em>Assessment</em>: meditating and non-meditating samples</td></tr>
+    <tr><td>Change after mindfulness therapy</td><td>Before MBCT a 4-factor hierarchical model (without Observing) fitted best; after MBCT a 5-factor model did</td><td>Gu et al. (2016), <em>Psychological Assessment</em>: recurrent depression, FFMQ-39 and FFMQ-15</td></tr>
+    <tr><td>Discriminant validity of change</td><td>FFMQ facets rose with MBSR compared with waitlist, but they also rose with an <b>active control without meditation</b> (Health Enhancement Program). MBSR and the active control did not differ in FFMQ change.</td><td>Goldberg et al. (2016), <em>Psychol Assess</em> 28(8): 3-arm RCT, n = 130</td></tr>
+    <tr><td>Item response theory</td><td>All 39 items related strongly to their facets. The 24- and 15-item forms were less reliable at high mindfulness levels</td><td>Pelham et al. (2019), <em>Mindfulness</em>: IRT comparison of the 39/24/15-item forms</td></tr>
+    <tr><td>Indian samples</td><td>Tamil FFMQ-39: Rasch validation in 303 Tamil-speaking adults. English FFMQ: five-factor structure supported in 580 Indian university students</td><td>Raman et al. (2024), <em>Indian J Psychol Med</em>; Brahmi et al. (2025), <em>Ann Neurosci</em></td></tr>
+  </table>
+  <div class="box note"><b class="t">Test–retest</b>The original 2006 paper did not report FFMQ test–retest reliability. Do not quote a test–retest coefficient for the FFMQ-39 unless you cite the specific later study it comes from.</div>
+
+  <h3><span class="n">2.10</span>Clinical applications in opioid dependence and de-addiction</h3>
+  <ul>
+    <li><b>Mechanism or process measure</b> in MBRP trials. Bowen et al.'s (2009) MBRP pilot reported greater increases in acting with awareness in the MBRP group than with treatment as usual.</li>
+    <li><b>Treatment planning.</b> Low Non-judging suggests shame and self-criticism after lapses, which links to the abstinence-violation effect. Low Acting with awareness suggests autopilot use.</li>
+    <li><b>Clinical samples.</b> In treatment-seeking substance users, mindfulness tends to be negatively associated with substance use. In non-meditating students, Observing can correlate positively with use. Interpret Observing cautiously.</li>
+  </ul>
+
+  <h3><span class="n">2.11</span>Common administration and scoring mistakes</h3>
+  <ul>
+    <li><b>Reversing with "5 − x".</b> On a 1–5 scale the rule is <code>6 − x</code>.</li>
+    <li><b>Missing some of the 19 reverse items.</b> The most common error is not reversing the three Describing items (12, 16, 22).</li>
+    <li><b>Reporting the range as 39–195 for a facet</b>, or using 8–40 for Non-reactivity, which has 7 items (7–35).</li>
+    <li><b>Mixing FFMQ-39 with FFMQ-24/15 item numbers.</b> The short forms renumber items.</li>
+    <li><b>Explaining "non-judging" to the patient</b> during administration. This teaches the construct and biases the answers, especially at post-test in the MBRP group.</li>
+  </ul>
+  <div class="box study"><b class="t">Expect FFMQ change in your control group too</b>Your control arm (psychoeducation + TAU) is attention-matched. In Goldberg et al. (2016), the FFMQ rose just as much in an attention-matched active control as in MBSR. A null result on H₀3 would therefore not necessarily mean B-MBRP failed to build mindfulness. Plan facet-level analyses (Acting with awareness, Non-reactivity) and discuss this result in your interpretation.</div>
+  <div class="box study"><b class="t">Bias risk specific to your design</b>At post-test, MBRP participants have just learned the vocabulary the FFMQ uses ("notice", "let go", "step back"). This can raise scores through familiarity rather than real change (a response or demand effect). Keeping the assessor blind helps but does not remove it. Mention it in your limitations.</div>
+
+  <h3><span class="n">2.12</span>Clinical example and interpretation</h3>
+  <div class="box clin"><b class="t">Mr A, FFMQ total 89: how to write it up</b>"On the FFMQ-39, Mr A's total was 89 (range 39–195). His facet means were Observing 2.5, Describing 2.9, Acting with awareness 2.0, Non-judging 2.0 and Non-reactivity 2.0. This self-report profile suggests limited present-moment awareness during routine activities and a strongly self-critical stance towards his own thoughts and feelings. Both are targets of sessions 1 (autopilot) and 5 (acceptance and non-reactivity) of the B-MBRP protocol."</div>
+
+  <div class="calc" id="ffmq-calc">
+    <h4>FFMQ-39 calculator</h4>
+    <p style="font-size:.88rem;color:var(--muted)">Select the circled value for each item (1 = Never or very rarely true … 5 = Very often or always true). The 19 reverse items are reversed automatically.</p>
+    <div class="btns"><button onclick="calcFFMQ()">Calculate</button><button class="alt" onclick="loadFFMQExample()">Load worked example</button><button class="alt" onclick="resetCalc('ffmq')">Reset</button></div>
+    <div class="items" id="ffmq-items"></div>
+    <div class="btns"><button onclick="calcFFMQ()">Calculate</button></div>
+    <div class="result" id="ffmq-result"></div>
+  </div>
+
+  <div class="worksheet" id="ffmq-ws">
+    <div class="btns"><button onclick="printSection('ffmq-ws')">Print this worksheet</button></div>
+    <h4>FFMQ-39 Scoring Worksheet · Dango_Psych by Tejas Dangodra</h4>
+    <div class="ws-meta"><div>Participant ID:</div><div>Date:</div><div>Assessment: Pre / Post</div><div>Assessor (blinded RA):</div><div>Mode: Self / Read aloud</div><div>Language:</div></div>
+    <p style="font-size:.85rem">Write the circled value (C). For shaded reverse items, write S = 6 − C. Otherwise S = C.</p>
+    <table id="ffmq-ws-table"></table>
+    <table>
+      <tr><th>Facet</th><th>Items</th><th>Sum</th><th>Mean (Sum ÷ n)</th><th>Range</th></tr>
+      <tr><td>Observing</td><td>1, 6, 11, 15, 20, 26, 31, 36</td><td><span class="blank"></span></td><td>÷ 8 = <span class="blank"></span></td><td>8–40</td></tr>
+      <tr><td>Describing</td><td>2, 7, 12R, 16R, 22R, 27, 32, 37</td><td><span class="blank"></span></td><td>÷ 8 = <span class="blank"></span></td><td>8–40</td></tr>
+      <tr><td>Acting with awareness</td><td>5R, 8R, 13R, 18R, 23R, 28R, 34R, 38R</td><td><span class="blank"></span></td><td>÷ 8 = <span class="blank"></span></td><td>8–40</td></tr>
+      <tr><td>Non-judging</td><td>3R, 10R, 14R, 17R, 25R, 30R, 35R, 39R</td><td><span class="blank"></span></td><td>÷ 8 = <span class="blank"></span></td><td>8–40</td></tr>
+      <tr><td>Non-reactivity</td><td>4, 9, 19, 21, 24, 29, 33</td><td><span class="blank"></span></td><td>÷ 7 = <span class="blank"></span></td><td>7–35</td></tr>
+      <tr><td><b>Total</b></td><td>Sum of facets</td><td><span class="blank"></span></td><td>÷ 39 = <span class="blank"></span></td><td>39–195</td></tr>
+    </table>
+    <p style="font-size:.82rem">Missing items: ____ &nbsp; Scored by: ________ &nbsp; Checked by: ________</p>
+  </div>
+</section>
+
+<!-- ============================ OCDUS ============================ -->
+<section class="chapter" id="ocdus">
+  <div class="ch-head" style="background:var(--ocdus)"><div class="num">Chapter 3</div><h2>OCDUS · Obsessive Compulsive Drug Use Scale (Heroin / Opioid Version)</h2>
+  <p>A 12-item self-report questionnaire of general craving for heroin over the past week. It produces three subscale scores.</p></div>
+
+  <h3><span class="n">3.1</span>Introduction, history, developers and purpose</h3>
+  <p>The OCDUS was adapted by <b>Ingmar H. A. Franken, Vincent M. Hendriks and Wim van den Brink</b>: "Initial validation of two opiate craving questionnaires: the Obsessive Compulsive Drug Use Scale and the Desires for Drug Questionnaire", <em>Addictive Behaviors</em>, 27, 675–685 (2002).</p>
+  <p>Its lineage has three steps:</p>
+  <ol>
+    <li><b>Y-BOCS</b>: the Yale–Brown Obsessive Compulsive Scale for OCD.</li>
+    <li><b>Y-BOCS-hd</b> (Modell et al., 1992) and its self-report form, the <b>Obsessive Compulsive Drinking Scale (OCDS)</b> (Anton, Moak &amp; Latham, 1995). The OCDS has 14 items and measures alcohol craving over the past week.</li>
+    <li><b>OCDUS</b> (Franken et al., 2002): the OCDS translated into Dutch and adapted for heroin. "Alcohol" was replaced by "heroin". The two items about how often the person drank were replaced by two items about how often they felt urges. Two separate interference items (social life and leisure) were merged into one.</li>
+  </ol>
+  <p>The idea behind it is that craving resembles obsessions (recurring thoughts that are hard to stop) and compulsions (a drive to act). The OCDUS measures <b>general craving over the past week</b>. Its companion, the DDQ, measures <b>instant craving "right now"</b>.</p>
+
+  <h3 id="ocdus-versions"><span class="n">3.2</span>Versions: why you see 13, 12 and 10 items</h3>
+  <table>
+    <tr><th>Version</th><th>Items</th><th>Scoring</th><th>Source and use</th></tr>
+    <tr><td>OCDUS as administered by Franken et al.</td><td>13</td><td>3 factors</td><td>Initial Dutch study. Item 10 ("If you were prevented from using heroin when you desired to use it, how anxious or upset would you become?") loaded weakly and did not fit its factor, so the authors deleted it.</td></tr>
+    <tr><td><b>OCDUS heroin version, final</b></td><td><b>12</b></td><td>Coded 1–5; 3 subscales</td><td>The form in your repository (<span class="mono">OCDUS_heroin_EN</span>). <b>Use this one.</b> Items after old item 10 move up one number.</td></tr>
+    <tr><td>Chinese OCDUS (Yang et al., 2016; Gong et al., 2020)</td><td>13 → 10</td><td>Coded 1–5; items 6 and 13 reverse-scored in that version; 3 different factors</td><td>Chinese heroin and methadone samples. Items 5, 10 and 11 (13-item numbering) were removed after CFA.</td></tr>
+    <tr><td>OCDUS-cocaine (Lievaart et al., 2015)</td><td>—</td><td>3 factors</td><td>101 cocaine-dependent inpatients. Factor structure similar to the heroin version.</td></tr>
+    <tr><td>OCDUS-cannabis (Dekker et al., 2012)</td><td>—</td><td>3 subscales</td><td>Patients with psychosis, their siblings and controls.</td></tr>
+    <tr><td>Persian OCDUS (Hassani-Abharian et al., 2016)</td><td>—</td><td>—</td><td>Iranian heroin-dependent patients.</td></tr>
+  </table>
+  <table>
+    <tr><th>Item content (short)</th><th>Number in Franken's 13-item paper</th><th>Number on the 12-item form</th></tr>
+    <tr><td>Time occupied by thoughts</td><td>1</td><td>1</td></tr>
+    <tr><td>Frequency of thoughts</td><td>2</td><td>2</td></tr>
+    <tr><td>Thoughts interfere with social/work functioning</td><td>3</td><td>3</td></tr>
+    <tr><td>Distress caused by thoughts</td><td>4</td><td>4</td></tr>
+    <tr><td>Effort to resist thoughts</td><td>5</td><td>5</td></tr>
+    <tr><td>Success in stopping thoughts</td><td>6</td><td>6</td></tr>
+    <tr><td>How often the urge is felt</td><td>7</td><td>7</td></tr>
+    <tr><td>How much time of the day the urge is felt</td><td>8</td><td>8</td></tr>
+    <tr><td>Urge interferes with social/occupational life</td><td>9</td><td>9</td></tr>
+    <tr><td>Anxious/upset if prevented from using</td><td>10</td><td><i>deleted</i></td></tr>
+    <tr><td>Effort to resist use</td><td>11</td><td>10</td></tr>
+    <tr><td>Strength of drive in the past week</td><td>12</td><td>11</td></tr>
+    <tr><td>Control over heroin use</td><td>13</td><td>12</td></tr>
+  </table>
+  <div class="box warn"><b class="t">Do not mix numbering systems</b>Papers that use the 13-item numbering (for example, the Chinese studies) refer to items that sit at a different number on the 12-item form. Always state which form you used and which item list you scored.</div>
+
+  <h3><span class="n">3.3</span>Theoretical foundation and constructs</h3>
+  <table>
+    <tr><th>Subscale (Franken et al., 2002)</th><th>What it captures</th><th>Items (12-item form)</th></tr>
+    <tr><td><b>Heroin thoughts and interference</b></td><td>Obsessive-type thoughts about heroin, how much they distress the person, and how much they disrupt daily life</td><td>1, 2, 3, 4, 6, 9</td></tr>
+    <tr><td><b>Desire and control</b></td><td>Urge or drive to use, and perceived control over use</td><td>7, 8, 11, 12</td></tr>
+    <tr><td><b>Resistance to thoughts and intention</b></td><td>Effort made to resist thoughts and to resist use</td><td>5, 10</td></tr>
+  </table>
+  <div class="box clin"><b class="t">Link to MBRP</b>Urge surfing and decentering aim to reduce how much craving thoughts take over and interfere with life. That targets the Thoughts &amp; interference subscale. They also aim to strengthen control over acting on urges, which targets Desire &amp; control. MBRP does not ask people to fight thoughts harder, so a change on Resistance (effort to resist) is hard to predict and is not a good outcome to test.</div>
+
+  <h3><span class="n">3.4</span>Structure and response format</h3>
+  <table>
+    <tr><th>Feature</th><th>Detail</th></tr>
+    <tr><td>Items</td><td>12</td></tr>
+    <tr><td>Time frame</td><td><b>The last week</b></td></tr>
+    <tr><td>Response format</td><td>Five descriptive options per item. Each option is anchored in words ("None", "Less than 1 hour a day" … or "Not at all" … "Very much"). The patient ticks one.</td></tr>
+    <tr><td>Coding</td><td><b>1 to 5</b>, in the order the options are printed on the form. On the Franken English form, the first option is always the <i>least</i> craving and the fifth is always the <i>most</i>, including items 5, 6, 10 and 12, where the first option is a "positive" answer such as "Very much effort" or "Complete control".</td></tr>
+    <tr><td>Time to complete</td><td>About 5 minutes</td></tr>
+  </table>
+  <div class="box note"><b class="t">Is there reverse scoring?</b><b>Not on the 12-item English form, if you code by position.</b> The printed order already puts the low-craving answer first for every item. For example, item 6 "How successful are you in stopping these thoughts?" lists "Always … completely successful" first (= 1) and "Never" last (= 5). The Chinese 13-item version (Gong et al., 2020) reverse-scored items 6 and 13. This most likely means its options were printed in a different order. The paper does not reproduce the form, so I could not confirm this. <b>Rule:</b> whatever form or translation you use, check that 1 means least craving and 5 means most craving for every item before you finalise the scoring key. Keep the same option order in your Hindi translation.</div>
+
+  <h3><span class="n">3.5</span>Step-by-step administration</h3>
+  <ol>
+    <li>Give it after detoxification is complete. Franken's sample were post-detox inpatients in treatment for at least a week, which matches your inclusion rule of 7+ days post-withdrawal.</li>
+    <li>Tell the patient the time frame clearly, and repeat it: "in the last 7 days, since [name the day]".</li>
+    <li>Read the instructions (3.6).</li>
+    <li>Read each question and <b>all five option descriptions</b>. The descriptions define the answers. Do not shorten them to "a little / a lot".</li>
+    <li>Items 7 and 8 begin "If you don't use…". For inpatients who are abstinent this means "during this week, while not using". Say so if asked.</li>
+    <li>Items 3 and 9 ask about social or work functioning. Inpatients have no job on the ward. If asked, say: "your daily activities and contact with people here".</li>
+    <li>At post-test, use the same assessor, room, time of day and wording, as your protocol already plans.</li>
+  </ol>
+  <div class="box india"><b class="t">The word "heroin"</b>The form says "heroin". Many Indian patients use "smack", "brown sugar", "chitta", opium/"doda"/poppy husk, or pharmaceutical opioids (buprenorphine or pentazocine injections, tramadol, codeine syrups). If your sample includes non-heroin opioids, replace "heroin" with a consistent term, such as "your opioid (the drug you used, e.g., smack/brown sugar/injection)". Use the same term for every patient and report it as an adaptation. This is a wording change, not a new instrument, but it must be declared.</div>
+
+  <h3><span class="n">3.6</span>Standardized instructions (from the form)</h3>
+  <div class="box clin"><b class="t">Read aloud</b>"The questions below ask you about your heroin use and your attempts to control your use in the last week. Please tick the statement that best applies to you."</div>
+
+  <h3 id="ocdus-score"><span class="n">3.7</span>Complete scoring guide</h3>
+  <div class="score">
+    <h4>Step 1 · Code each item 1–5</h4>
+    <p>The first printed option = 1 … the fifth printed option = 5 (form: "Answers are coded 1 to 5"). There are no further reversals on the English 12-item form.</p>
+    <h4>Step 2 · Subscale scores (exactly as on the form)</h4>
+    <table>
+      <tr><th>Subscale</th><th>Formula</th><th>Items</th><th>Range</th><th>Status</th></tr>
+      <tr><td><b>Heroin thoughts and interference</b></td><td><code>ocd1 + ocd2 + ocd3 + ocd4 + ocd6 + ocd9</code></td><td>6</td><td>6–30</td><td>Recommended</td></tr>
+      <tr><td><b>Desire and control</b></td><td><code>ocd7 + ocd8 + ocd11 + ocd12</code></td><td>4</td><td>4–20</td><td>Recommended</td></tr>
+      <tr><td>Resistance to thoughts and intention</td><td><code>ocd5 + ocd10</code></td><td>2</td><td>2–10</td><td><b>Not recommended</b> until further validation (α = .41)</td></tr>
+    </table>
+    <h4>About a total score</h4>
+    <p>Franken et al. (2002) wrote that for now <b>only the subscales are recommended</b>, because they seem to measure different aspects of craving. A sum of all 12 items would range from <b>12 to 60</b>. If you report it, call it an unofficial composite, justify it, and report its α in your sample.</p>
+  </div>
+  <div class="box study"><b class="t">What to do in the B-MBRP study</b>Your H₀1 refers to "craving scores (OCDUS)". To match the instrument:
+  <ol>
+    <li>Make <b>Thoughts &amp; interference</b> and <b>Desire &amp; control</b> your two craving outcomes, each with its own ANCOVA (pre-test score as covariate). Consider a Bonferroni-adjusted α of .025.</li>
+    <li>Report Resistance descriptively only.</li>
+    <li>If your committee requires a single score, report the 12-item composite (12–60) as secondary.</li>
+    <li>Correct the operational definition to "12 items, coded 1–5", in place of "13 items, 0–52".</li>
+  </ol></div>
+
+  <h3><span class="n">3.8</span>Worked numerical example</h3>
+  <p>Mr A's OCDUS at pre-test (day 10 post-detox) and post-test (after 3 weeks):</p>
+  <table>
+    <tr><th>Item</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+    <tr><th>Pre (code)</th><td>3</td><td>4</td><td>3</td><td>3</td><td>4</td><td>4</td><td>3</td><td>4</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
+    <tr><th>Post (code)</th><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+  </table>
+  <table>
+    <tr><th>Subscale</th><th>Pre working</th><th>Pre</th><th>Post</th><th>Change</th></tr>
+    <tr><td>Thoughts &amp; interference</td><td>i1 3 + i2 4 + i3 3 + i4 3 + i6 4 + i9 3</td><td><b>20</b> / 30</td><td>12</td><td>−8</td></tr>
+    <tr><td>Desire &amp; control</td><td>i7 3 + i8 4 + i11 4 + i12 4</td><td><b>15</b> / 20</td><td>8</td><td>−7</td></tr>
+    <tr><td>Resistance (descriptive)</td><td>i5 4 + i10 4</td><td>8 / 10</td><td>4</td><td>−4</td></tr>
+    <tr><td>12-item composite (unofficial)</td><td>sum of all items</td><td>43 / 60</td><td>24</td><td>−19</td></tr>
+  </table>
+  <p>Mr A's pre-test item 1 = 3 means "1–3 hours a day" occupied by thoughts. Item 8 = 4 means "more than 8 times a day and during most hours of the day". The calculator reproduces both columns.</p>
+
+  <h3><span class="n">3.9</span>Interpretation, cut-offs and norms</h3>
+  <ul>
+    <li>Higher scores mean more craving in the past week.</li>
+    <li>There are <b>no published clinical cut-offs or norms</b> for the OCDUS. Do not create severity bands such as "mild/moderate/severe" from it.</li>
+    <li>Read individual items clinically. They are concrete (hours per day, times per day) and useful in therapy.</li>
+    <li>In a pre–post study, interpret group differences in adjusted post-test means (ANCOVA). An individual's change is meaningful only together with the clinical picture.</li>
+    <li>The OCDUS does <b>not</b> diagnose dependence and does not measure withdrawal. Very high scores in the first days after detox may partly reflect protracted withdrawal. Your inclusion of COWS ≤ 12 limits this.</li>
+  </ul>
+
+  <h3 id="ocdus-psy"><span class="n">3.10</span>Reliability and validity</h3>
+  <table>
+    <tr><th>Property</th><th>Value</th><th>Study and sample</th></tr>
+    <tr><td>Factor structure</td><td>3 factors with eigenvalue &gt; 1, explaining 68% of variance (PCA, promax)</td><td rowspan="5">Franken et al. (2002): <b>102 Dutch heroin-dependent, post-detox inpatients</b>, 80% male, mean age 33.9 (SD 6.7, range 22–52). 87% drug-free, 13% on prescribed methadone. All met DSM-IV heroin dependence.</td></tr>
+    <tr><td>Internal consistency</td><td>Thoughts &amp; interference α = .90 (13 items) → <b>.91</b> after deleting item 10 · Desire &amp; control <b>.84</b> · Resistance <b>.41</b></td></tr>
+    <tr><td>Test–retest (48 h, ICC)</td><td>Thoughts <b>.79</b> · Desire <b>.72</b> · Resistance <b>.79</b> (subsample n = 18)</td></tr>
+    <tr><td>Concurrent validity with a craving VAS</td><td>Desire &amp; control r = <b>.76</b> · Thoughts &amp; interference r = <b>.41</b> (both p &lt; .01)</td></tr>
+    <tr><td>Convergence with the DDQ</td><td>DDQ "desire and intention" correlated with OCDUS Thoughts r = .49 and Desire r = .59 (p &lt; .01). With Resistance, r = .26 (p = .08).</td></tr>
+    <tr><td>Construct validity (cue reactivity)</td><td>OCDUS scores correlated with attentional bias for heroin and cocaine cues more than a single-item VAS did</td><td>Studies cited in Franken et al. (2002)</td></tr>
+    <tr><td>Chinese MMT sample</td><td>Final 10 items. Total α = .87; Frequency of craving .90, Interference .87, Control .67. CFA fit: RMSEA .045, CFI .989. Correlated with withdrawal (SOWS), anxiety (STAI), depression (BDI-II) and nicotine dependence (FTND).</td><td>Gong et al. (2020), <em>BMC Psychiatry</em>: 113 patients on methadone maintenance, 72.6% male, mean age 49.9</td></tr>
+    <tr><td>Cocaine version</td><td>Good internal consistency, 1-week test–retest reliability and concurrent validity; three-factor CFA confirmed</td><td>Lievaart et al. (2015): 101 cocaine-dependent inpatients</td></tr>
+  </table>
+  <div class="box note"><b class="t">The Resistance problem is consistent across studies</b>Franken found α = .41 for Resistance. In the Chinese CFA, both "effort to resist" items were dropped (items 5 and 11 in 13-item numbering) for poor loadings. Do not test hypotheses on the Resistance score.</div>
+
+  <h3><span class="n">3.11</span>Clinical applications in opioid dependence and de-addiction</h3>
+  <ul>
+    <li><b>Outcome measure for craving-focused treatments.</b> Indian trials of rTMS, tDCS and HD-tDCS in opioid use disorder have used it (Central Institute of Psychiatry, Ranchi; see the companion file).</li>
+    <li><b>Monitoring during inpatient stay.</b> The past-week time frame suits weekly reviews.</li>
+    <li><b>Relapse-prevention planning.</b> High scores on items 3 and 9 (interference) identify patients whose daily functioning is dominated by craving. They need concrete coping plans before discharge.</li>
+    <li><b>Pairing with the DDQ or a VAS</b> when you need "right-now" craving as well, for example before and after a cue-exposure or urge-surfing exercise.</li>
+  </ul>
+
+  <h3><span class="n">3.12</span>Common administration and scoring mistakes</h3>
+  <ul>
+    <li><b>Coding 0–4 and reporting 0–52.</b> The 12-item form is coded 1–5.</li>
+    <li><b>Using Franken's 13-item numbering</b> with the 12-item form, which puts items in the wrong subscales.</li>
+    <li><b>Reverse-scoring items 6 and 12 (or 13)</b> on the English form when the option order already handles it. This double-reverses them.</li>
+    <li><b>Reporting a total as if it were the official score.</b></li>
+    <li><b>Forgetting the "last week" time frame</b>, so patients answer about their lifetime or about "now".</li>
+    <li><b>Reading only the short labels</b> ("Rarely", "Mostly") and not the descriptive anchors that define them.</li>
+    <li><b>Changing "heroin" to different words for different patients.</b></li>
+  </ul>
+
+  <h3><span class="n">3.13</span>Clinical example and interpretation</h3>
+  <div class="box clin"><b class="t">Mr A: how to write it up</b>"At baseline, Mr A reported spending 1–3 hours a day occupied by heroin-related thoughts, with urges more than 8 times a day during most hours. Thoughts &amp; interference was 20/30 and Desire &amp; control 15/20. After the intervention these were 12 and 8, a reduction in self-reported craving over the past week. This reflects subjective craving in a controlled ward setting. It does not establish reduced relapse risk after discharge."</div>
+
+  <div class="calc" id="ocdus-calc">
+    <h4>OCDUS (heroin/opioid, 12-item) calculator</h4>
+    <p style="font-size:.88rem;color:var(--muted)">Choose the option the patient ticked. Options appear in the printed order and are coded 1–5 automatically.</p>
+    <div class="btns"><button onclick="calcOCDUS()">Calculate</button><button class="alt" onclick="loadOCDUSExample('pre')">Load example (pre)</button><button class="alt" onclick="loadOCDUSExample('post')">Load example (post)</button><button class="alt" onclick="resetCalc('ocdus')">Reset</button></div>
+    <div id="ocdus-items"></div>
+    <div class="btns"><button onclick="calcOCDUS()">Calculate</button></div>
+    <div class="result" id="ocdus-result"></div>
+  </div>
+
+  <div class="worksheet" id="ocdus-ws">
+    <div class="btns"><button onclick="printSection('ocdus-ws')">Print this worksheet</button></div>
+    <h4>OCDUS (12-item) Scoring Worksheet · Dango_Psych by Tejas Dangodra</h4>
+    <div class="ws-meta"><div>Participant ID:</div><div>Date:</div><div>Assessment: Pre / Post</div><div>Assessor (blinded RA):</div><div>Time frame: last 7 days from ____</div><div>Term used for "heroin": ________</div></div>
+    <table>
+      <tr><th>Item</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>Code (1–5)</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <table>
+      <tr><th>Subscale</th><th>Items</th><th>Sum</th><th>Range</th></tr>
+      <tr><td>Heroin thoughts &amp; interference</td><td>1 + 2 + 3 + 4 + 6 + 9</td><td><span class="blank"></span></td><td>6–30</td></tr>
+      <tr><td>Desire &amp; control</td><td>7 + 8 + 11 + 12</td><td><span class="blank"></span></td><td>4–20</td></tr>
+      <tr><td>Resistance (descriptive only)</td><td>5 + 10</td><td><span class="blank"></span></td><td>2–10</td></tr>
+      <tr><td>12-item composite (unofficial, optional)</td><td>1 to 12</td><td><span class="blank"></span></td><td>12–60</td></tr>
+    </table>
+    <p style="font-size:.82rem">Check: the first printed option = 1 and the last = 5 for every item. Scored by: ________ &nbsp; Checked by: ________</p>
+  </div>
+</section>
+
+<!-- ============================ ASSIST ============================ -->
+<section class="chapter" id="assist">
+  <div class="ch-head" style="background:var(--assist)"><div class="num">Chapter 4</div><h2>WHO ASSIST v3.0 · Alcohol, Smoking and Substance Involvement Screening Test</h2>
+  <p>An interviewer-administered, 8-question screening interview. It produces a separate risk score for each of 10 substance classes.</p></div>
+
+  <h3><span class="n">4.1</span>Introduction, history, developers and purpose</h3>
+  <p>After the success of the alcohol-only AUDIT, the <b>World Health Organization</b> sponsored development of the ASSIST in 1997. An international group of researchers and clinicians built it to screen for all psychoactive substances in <b>primary health care</b> and to link screening to a brief intervention.</p>
+  <table>
+    <tr><th>Version</th><th>Key paper</th><th>What it established</th></tr>
+    <tr><td>v1.0 (12 items)</td><td>WHO ASSIST Working Group (2002), <em>Addiction</em> 97, 1183–1194</td><td>Test–retest reliability and feasibility at 9 sites, India included. Used to cut the item set down to 8.</td></tr>
+    <tr><td>v2.0 (8 items)</td><td>Humeniuk et al. (2008), <em>Addiction</em> 103, 1039–1047</td><td>Concurrent, construct and discriminative validity in 7 countries (India: AIIMS, New Delhi)</td></tr>
+    <tr><td><b>v3.0 (8 items, weighted scoring)</b></td><td>Weighting described in Humeniuk et al. (2008); WHO manual (Humeniuk et al., 2010)</td><td>Response codes weighted by their contribution to risk. Same cut-offs for all substances except alcohol. <b>This is the current version and the one to use.</b></td></tr>
+  </table>
+  <p>Purpose: to find people whose use is risky (moderate or high risk), including people who are not dependent, and to decide what level of help to offer: none, a brief intervention, or referral for further assessment and more intensive treatment.</p>
+
+  <h3><span class="n">4.2</span>Theoretical foundation and constructs</h3>
+  <p>The ASSIST measures <b>substance involvement</b>: a mix of how often a person uses, how strong their urge is, the problems use causes, failure to meet obligations, other people's concern, and failed attempts to cut down. It is a <b>risk</b> concept, not a diagnostic one. Low, moderate and high risk roughly correspond to the study's validation groups of use, abuse and dependence. The WHO intends these categories to guide the level of intervention, not to label disorders.</p>
+  <div class="box warn"><b class="t">"High risk" is not dependence</b>A specific substance involvement score of 27 or more means "high risk; refer for further assessment and more intensive treatment". It does not mean the person has ICD-10 dependence syndrome or ICD-11 opioid dependence. In your study, the opioid dependence diagnosis comes from the psychiatrist's ICD-10 assessment, not from the ASSIST.</div>
+
+  <h3><span class="n">4.3</span>Structure and response format</h3>
+  <p>10 substance classes: <b>a</b> tobacco, <b>b</b> alcohol, <b>c</b> cannabis, <b>d</b> cocaine, <b>e</b> amphetamine-type stimulants, <b>f</b> inhalants, <b>g</b> sedatives or sleeping pills, <b>h</b> hallucinogens, <b>i</b> opioids, <b>j</b> other (specify).</p>
+  <table>
+    <tr><th>Q</th><th>Content (short)</th><th>Asked about</th><th>Response codes (v3.0)</th><th>In the score?</th></tr>
+    <tr><td>1</td><td>Ever used (non-medical use only)</td><td>All 10 classes</td><td>No 0 · Yes 3</td><td><b>No</b> (screening gate)</td></tr>
+    <tr><td>2</td><td>How often used in the past 3 months</td><td>Every class ever used</td><td>Never 0 · Once or twice 2 · Monthly 3 · Weekly 4 · Daily or almost daily 6</td><td>Yes</td></tr>
+    <tr><td>3</td><td>How often a strong desire or urge to use in the past 3 months</td><td>Classes used in the past 3 months</td><td>0 · 3 · 4 · 5 · 6</td><td>Yes</td></tr>
+    <tr><td>4</td><td>How often use led to health, social, legal or financial problems in the past 3 months</td><td>Classes used in the past 3 months</td><td>0 · 4 · 5 · 6 · 7</td><td>Yes</td></tr>
+    <tr><td>5</td><td>How often failed to do what was normally expected because of use, past 3 months</td><td>Classes used in the past 3 months, <b>except tobacco</b></td><td>0 · 5 · 6 · 7 · 8</td><td>Yes (not for tobacco)</td></tr>
+    <tr><td>6</td><td>Has a friend, relative or anyone else <b>ever</b> expressed concern about your use?</td><td>Every class ever used</td><td>No, never 0 · <b>Yes, in the past 3 months 6</b> · Yes, but not in the past 3 months 3</td><td>Yes</td></tr>
+    <tr><td>7</td><td>Have you <b>ever</b> tried and failed to control, cut down or stop?</td><td>Every class ever used</td><td>No, never 0 · <b>Yes, in the past 3 months 6</b> · Yes, but not in the past 3 months 3</td><td>Yes</td></tr>
+    <tr><td>8</td><td>Have you ever used any drug by injection (non-medical use only)?</td><td>Once, not per substance</td><td>No, never 0 · Yes, in the past 3 months 2 · Yes, but not in the past 3 months 1</td><td><b>No</b> (separate injecting guidance)</td></tr>
+  </table>
+  <p>Codes for Q2–Q5 follow the columns Never · Once or twice · Monthly · Weekly · Daily or almost daily. Time: about 5–10 minutes. Longer for polysubstance users.</p>
+
+  <h3><span class="n">4.4</span>Step-by-step administration</h3>
+  <ol>
+    <li><b>Interviewer-administered only.</b> Its skip patterns make it unsuitable for self-completion on paper. Computer-assisted self-interview versions exist but are a separate format.</li>
+    <li>Read the introduction (4.5). Show a <b>drug card</b> listing local names in each class.</li>
+    <li><b>Q1</b> for all 10 classes. If all answers are "No", probe once: "Not even when you were in school?" If still no, stop.</li>
+    <li><b>Q2</b> for every class ever used. If the answer is "Never" for all classes, skip to Q6.</li>
+    <li><b>Q3, Q4 and Q5</b> only for classes used in the past 3 months (Q2 not "Never"). Do not ask Q5 for tobacco.</li>
+    <li><b>Q6 and Q7</b> for <b>every class ever used</b>, including classes not used in the past 3 months.</li>
+    <li><b>Q8</b> once. If the person injected in the past 3 months, ask about the pattern of injecting (4.7).</li>
+    <li>Calculate each specific substance involvement score and record the risk level.</li>
+  </ol>
+  <div class="box india"><b class="t">Indian drug card: suggested local names (adapt to your area)</b>
+  <ul>
+    <li><b>Opioids:</b> heroin / smack / brown sugar / chitta; opium / afeem; poppy husk / doda / post; buprenorphine or pentazocine injections used non-medically; tramadol; codeine cough syrups</li>
+    <li><b>Sedatives:</b> alprazolam, nitrazepam, diazepam and other "neend ki goli" when used non-medically</li>
+    <li><b>Cannabis:</b> ganja, charas, bhang</li>
+    <li><b>Tobacco:</b> bidi, cigarette, gutkha, khaini, hookah</li>
+    <li><b>Inhalants:</b> whitener, glue, petrol</li>
+    <li><b>Other:</b> for example pregabalin used non-medically</li>
+  </ul>
+  Do not record medicines taken <b>as prescribed</b>, such as buprenorphine, methadone or naltrexone under treatment. The WHO script says these are not recorded unless taken for other reasons, more often, or at higher doses than prescribed.</div>
+  <div class="box study"><b class="t">Time frame in inpatients</b>At pre-test your patients have been on the ward for about 2+ weeks, so "the past 3 months" is mostly the period before admission. This is what you want for baseline severity. Record the admission date on the form. Your protocol correctly does not repeat the ASSIST at post-test: 3 weeks later the window would overlap almost completely.</div>
+
+  <h3><span class="n">4.5</span>Standardized instructions (WHO v3.0 introduction)</h3>
+  <div class="box clin"><b class="t">Read to the patient</b>"Thank you for agreeing to take part in this brief interview about alcohol, tobacco products and other drugs. I am going to ask you some questions about your experience of using these substances across your lifetime and in the past three months. These substances can be smoked, swallowed, snorted, inhaled, injected or taken in the form of pills (show drug card). Some of the substances listed may be prescribed by a doctor (like amphetamines, sedatives, pain medications). For this interview, we will not record medications that are used as prescribed by your doctor. However, if you have taken such medications for reasons other than prescription, or taken them more frequently or at higher doses than prescribed, please let me know. While we are also interested in knowing about your use of various illicit drugs, please be assured that information on such use will be treated as strictly confidential."</div>
+
+  <h3 id="assist-score"><span class="n">4.6</span>Substance-specific scoring</h3>
+  <div class="score">
+    <h4>Formula (from the v3.0 form)</h4>
+    <p>For each substance, add Q2 to Q7 inclusive. Do <b>not</b> include Q1 or Q8.</p>
+    <p><code>SSI(substance) = Q2 + Q3 + Q4 + Q5 + Q6 + Q7</code><br><code>SSI(tobacco) = Q2a + Q3a + Q4a + Q6a + Q7a</code> (Q5 is not coded for tobacco)</p>
+    <p>A substance not used in the past 3 months gets 0 for Q2–Q5, so its score comes only from Q6 and Q7 (0, 3, 6, 9 or 12).</p>
+    <h4>Possible ranges</h4>
+    <p>Most substances: 0 to <b>39</b> (6 + 6 + 7 + 8 + 6 + 6). Tobacco: 0 to <b>31</b>.</p>
+    <h4>Risk levels and intervention (v3.0 form)</h4>
+    <table>
+      <tr><th>Substance</th><th><span class="pill lvl-low">Low</span> no intervention</th><th><span class="pill lvl-mod">Moderate</span> brief intervention</th><th><span class="pill lvl-high">High</span> more intensive treatment*</th></tr>
+      <tr><td><b>Alcohol</b></td><td><b>0–10</b></td><td><b>11–26</b></td><td>27+</td></tr>
+      <tr><td>Tobacco, cannabis, cocaine, amphetamine-type stimulants, inhalants, sedatives, hallucinogens, <b>opioids</b>, other drugs</td><td>0–3</td><td>4–26</td><td>27+</td></tr>
+    </table>
+    <p style="font-size:.85rem">*Further assessment and more intensive treatment may be provided in primary care or by a specialist drug and alcohol treatment service.</p>
+  </div>
+
+  <h3><span class="n">4.7</span>Injecting (Q8) guidance</h3>
+  <table>
+    <tr><th>Pattern of injecting in the past 3 months</th><th>Intervention guideline</th></tr>
+    <tr><td>Once weekly or less, <b>or</b> fewer than 3 days in a row</td><td>Brief intervention, including the "risks associated with injecting" card</td></tr>
+    <tr><td>More than once per week, <b>or</b> 3 or more days in a row</td><td>Further assessment and more intensive treatment</td></tr>
+  </table>
+  <div class="box clin"><b class="t">Injecting in Indian opioid samples</b>Injecting (heroin, buprenorphine or pentazocine) is linked to HIV and HCV risk. A "Yes, in the past 3 months" answer on Q8 should trigger referral for blood-borne virus testing under your centre's protocol, separate from the research.</div>
+
+  <h3><span class="n">4.8</span>Worked numerical example</h3>
+  <p>Mr A reports lifetime use of tobacco, alcohol, cannabis and opioids. He used cannabis only more than 3 months ago. He injected buprenorphine on about 4 days a week in the 3 months before admission.</p>
+  <table>
+    <tr><th>Substance</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th><th>Q7</th><th>SSI</th><th>Risk</th></tr>
+    <tr><td>a Tobacco (bidi daily)</td><td>Daily 6</td><td>Daily 6</td><td>Never 0</td><td>— (not coded)</td><td>Yes, past 3 m 6</td><td>Yes, past 3 m 6</td><td><b>24</b></td><td><span class="pill lvl-mod">Moderate</span></td></tr>
+    <tr><td>b Alcohol</td><td>Monthly 3</td><td>Once/twice 3</td><td>Once/twice 4</td><td>Never 0</td><td>Yes, not past 3 m 3</td><td>No 0</td><td><b>13</b></td><td><span class="pill lvl-mod">Moderate</span> (alcohol 11–26)</td></tr>
+    <tr><td>c Cannabis</td><td>Never 0</td><td colspan="3"><i>skipped: not used in past 3 months</i></td><td>Yes, not past 3 m 3</td><td>No 0</td><td><b>3</b></td><td><span class="pill lvl-low">Low</span></td></tr>
+    <tr><td>i Opioids</td><td>Daily 6</td><td>Daily 6</td><td>Daily 7</td><td>Weekly 7</td><td>Yes, past 3 m 6</td><td>Yes, past 3 m 6</td><td><b>38</b></td><td><span class="pill lvl-high">High</span></td></tr>
+  </table>
+  <p>Q8 = "Yes, in the past 3 months" (2) with injecting on more than one day a week, which points to further assessment and more intensive treatment. Q8 is not added to any score.</p>
+  <div class="box warn"><b class="t">Teaching points from this example</b>A score of 13 is moderate for alcohol and would also be moderate for any other drug. A score of 10, however, is low for alcohol but moderate for any other drug, because alcohol has its own thresholds. Cannabis scores 3 from Q6 alone, even though it was not used recently. Tobacco cannot exceed 31.</div>
+
+  <h3><span class="n">4.9</span>Interpretation</h3>
+  <ul>
+    <li>Interpret <b>each substance separately</b>. There is no single "ASSIST score" for a person under v3.0 cut-offs.</li>
+    <li>The Total Substance Involvement score (TSI) was used in the v2.0 validation. The v3.0 risk bands apply to <b>specific</b> substance scores only. Do not apply 4 / 27 to a sum across substances.</li>
+    <li>Risk categories guide the <b>level of intervention</b>. They do not give a diagnosis, a dependence severity rating or a withdrawal assessment.</li>
+    <li>In a de-addiction inpatient sample, nearly everyone will be "high risk" for opioids. This is a ceiling effect: the ASSIST was designed to separate low, moderate and high risk in primary care, not to grade severity among people already diagnosed as dependent.</li>
+  </ul>
+  <div class="box study"><b class="t">Stratifying randomization on ASSIST</b>If nearly all participants have an opioid score of 27 or more, stratifying on "opioid risk category" puts everyone in one stratum and achieves nothing. Better options: stratify on the <b>opioid score median</b> (for example ≤ 35 vs &gt; 35, decided after a pilot); on <b>Q8 injecting in the past 3 months</b> (yes/no); or on the <b>number of other substances at moderate/high risk</b>. Pre-specify the rule in your protocol.</div>
+
+  <h3 id="assist-psy"><span class="n">4.10</span>Reliability and validity</h3>
+  <h4>Reliability: WHO ASSIST Working Group (2002), v1.0 items</h4>
+  <p>Sample: <b>236</b> participants at 9 sites (Australia, Brazil, India, Ireland, Israel, Palestinian Territories, Puerto Rico, UK, Zimbabwe). 53.6% male, mean age 34, about 10 years of education. 60% were recruited from alcohol and drug treatment services. Mean test–retest interval was 2.16 days.</p>
+  <table>
+    <tr><th>Statistic</th><th>Value</th></tr>
+    <tr><td>Test–retest κ, by item (averaged across drugs)</td><td>.58 (regretted what was done under the influence) to .90 (ever used)</td></tr>
+    <tr><td>Test–retest κ, by substance class (averaged across items)</td><td>.61 (sedatives) to <b>.78 (opioids)</b></td></tr>
+    <tr><td>Internal consistency (α, 10 candidate items)</td><td>Cannabis .85 · Cocaine .91 · Sedatives .87 · <b>Opioids .85</b> · Tobacco .73 · Alcohol .92</td></tr>
+    <tr><td>Feasibility</td><td>96% of participants enjoyed the interview; 81% thought its length was "just right"</td></tr>
+  </table>
+  <h4>Validity: Humeniuk et al. (2008), v2.0</h4>
+  <p>Sample: <b>1,047</b> participants (697 from primary health care, 350 from drug treatment) in 7 countries: Australia, Brazil, India (AIIMS, New Delhi), Thailand, UK, USA, Zimbabwe. The Indian subsample was 96% male.</p>
+  <table>
+    <tr><th>Type</th><th>Result</th></tr>
+    <tr><td>Concurrent validity</td><td>ASI-Lite r = .76–.88 · SDS r = .59 · AUDIT r = .82 · RTQ (tobacco) r = .78. Higher scores in people with MINI-Plus abuse or dependence diagnoses (p &lt; .001). Correlation with MINI-Plus dependence severity r = .76; with abuse severity r = .75.</td></tr>
+    <tr><td>Self-report vs hair analysis (opioids)</td><td>Sensitivity 91%, specificity 80% (n = 110)</td></tr>
+    <tr><td>Construct validity</td><td>Total score correlated with MAP physical and psychological problems (r = .57) and recent injecting on RISC (r = .48). Higher scores in participants with ADHD and ASPD.</td></tr>
+    <tr><td>Internal consistency (α)</td><td>Total .89 · Tobacco .80 · Alcohol .84 · Cannabis .86 · Cocaine .93 · ATS .94 · Inhalants .93 · Sedatives .89 · Hallucinogens .77 · <b>Opioids .94</b></td></tr>
+    <tr><td>Discriminative validity, opioids (ROC, v2.0 scores)</td><td>Use vs abuse: AUC .97 (sensitivity 94%, specificity 96%). Abuse vs dependence: AUC .74 (76%, 65%).</td></tr>
+  </table>
+  <div class="box warn"><b class="t">Do not use the v2.0 ROC cut-offs</b>Humeniuk et al. (2008) report cut-offs such as 14.5 for opioid abuse vs dependence. These refer to unweighted v2.0 scores. For v3.0, use only the form cut-offs: 4 / 27, and 11 / 27 for alcohol. The authors themselves direct users to v3.0.</div>
+
+  <h3><span class="n">4.11</span>Clinical applications in opioid dependence and de-addiction</h3>
+  <ul>
+    <li><b>Polysubstance profile at intake.</b> It identifies co-use of tobacco, alcohol, sedatives or pregabalin that needs attention in TAU.</li>
+    <li><b>Describing the sample in research</b> and checking that groups are equivalent at baseline.</li>
+    <li><b>Linking to brief interventions</b> for secondary substances (the ASSIST-linked brief intervention).</li>
+    <li><b>Injecting risk</b> (Q8), for harm-reduction referral.</li>
+  </ul>
+
+  <h3><span class="n">4.12</span>Common administration and scoring mistakes</h3>
+  <ul>
+    <li><b>Adding Q1 or Q8 to the score.</b></li>
+    <li><b>Scoring Q5 for tobacco.</b></li>
+    <li><b>Using unweighted 0–4 codes</b> (v2.0 style) in place of the v3.0 codes printed on the form.</li>
+    <li><b>Skipping Q6 and Q7 for substances used only in the past</b>, which loses up to 12 points.</li>
+    <li><b>Coding Q6 and Q7 as 0 / 3 / 6 in printed order.</b> "Yes, in the past 3 months" = 6 and "Yes, but not in the past 3 months" = 3, even though the printed column order is 0, 6, 3.</li>
+    <li><b>Using the alcohol thresholds (11 / 27) for other drugs</b>, or the reverse.</li>
+    <li><b>Counting prescribed opioid substitution</b> as non-medical opioid use.</li>
+    <li><b>Letting the patient fill it in alone.</b></li>
+    <li><b>Reporting "high risk" as "dependent".</b></li>
+  </ul>
+
+  <h3><span class="n">4.13</span>Clinical example and interpretation</h3>
+  <div class="box clin"><b class="t">Mr A: how to write it up</b>"On the WHO ASSIST v3.0 (reference period: the 3 months before admission), Mr A's specific substance involvement scores were: opioids 38 (high risk), tobacco 24 (moderate), alcohol 13 (moderate), cannabis 3 (low). He reported injecting in the past 3 months more than once a week. Recommendations: continue specialist treatment for opioids; brief intervention for tobacco and alcohol; referral for HIV/HCV testing. Screening scores are not diagnoses; opioid dependence was diagnosed separately on ICD-10 criteria."</div>
+
+  <div class="calc assist" id="assist-calc">
+    <h4>WHO ASSIST v3.0 calculator</h4>
+    <p style="font-size:.88rem;color:var(--muted)">Tick Q1 for each substance ever used. Q3–Q5 are disabled when Q2 = Never. Q5 is disabled for tobacco. The scores use the v3.0 codes from the WHO form.</p>
+    <div class="btns"><button onclick="calcASSIST()">Calculate</button><button class="alt" onclick="loadASSISTExample()">Load worked example</button><button class="alt" onclick="resetASSIST()">Reset</button></div>
+    <div style="overflow-x:auto"><table id="assist-table"></table></div>
+    <p style="margin-top:8px"><b>Q8. Ever used any drug by injection (non-medical)?</b>
+      <select id="assist-q8"><option value="">—</option><option value="0">No, never (0)</option><option value="2">Yes, in the past 3 months (2)</option><option value="1">Yes, but not in the past 3 months (1)</option></select>
+      &nbsp; If past 3 months, pattern:
+      <select id="assist-q8p"><option value="">—</option><option value="low">Once weekly or less, or fewer than 3 days in a row</option><option value="high">More than once per week, or 3 or more days in a row</option></select></p>
+    <div class="btns"><button onclick="calcASSIST()">Calculate</button></div>
+    <div class="result" id="assist-result"></div>
+  </div>
+
+  <div class="worksheet" id="assist-ws">
+    <div class="btns"><button onclick="printSection('assist-ws')">Print this worksheet</button></div>
+    <h4>WHO ASSIST v3.0 Scoring Worksheet · Dango_Psych by Tejas Dangodra</h4>
+    <div class="ws-meta"><div>Participant ID:</div><div>Date:</div><div>Admission date:</div><div>Interviewer:</div><div>Clinic:</div><div>Language:</div></div>
+    <table>
+      <tr><th>Substance</th><th>Q1 (0/3)</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th><th>Q6</th><th>Q7</th><th>SSI = Q2–Q7</th><th>Risk (L/M/H)</th></tr>
+      <tr><td>a Tobacco</td><td></td><td></td><td></td><td></td><td style="background:#eee">not coded</td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>b Alcohol</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td><b>0–10 / 11–26 / 27+</b></td></tr>
+      <tr><td>c Cannabis</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>d Cocaine</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>e Amphetamine-type</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>f Inhalants</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>g Sedatives</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>h Hallucinogens</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>i Opioids</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+      <tr><td>j Other: ______</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>0–3 / 4–26 / 27+</td></tr>
+    </table>
+    <p style="font-size:.85rem">Codes: Q2 0/2/3/4/6 · Q3 0/3/4/5/6 · Q4 0/4/5/6/7 · Q5 0/5/6/7/8 · Q6 &amp; Q7 never 0 / past 3 m <b>6</b> / earlier <b>3</b>. Q1 and Q8 are not added.<br>Q8 injection: 0 / 2 (past 3 m) / 1 (earlier). Pattern: ≤ weekly or &lt; 3 days in a row → BI + injecting card · &gt; weekly or ≥ 3 days in a row → further assessment.</p>
+  </div>
+</section>
+
+<!-- ============================ COMPARE ============================ -->
+<section class="chapter" id="compare">
+  <div class="ch-head" style="background:linear-gradient(90deg,var(--bis),var(--ffmq),var(--ocdus),var(--assist))"><div class="num">Chapter 5</div><h2>How the four instruments differ and complement one another</h2>
+  <p>Each tool answers a different question. Together they describe what a person uses, how strongly they want it, how they tend to act, and the skills MBRP is trying to build.</p></div>
+  <table>
+    <tr><th></th><th>WHO ASSIST v3.0</th><th>OCDUS</th><th>BIS-11</th><th>FFMQ-39</th></tr>
+    <tr><td><b>Question it answers</b></td><td>Which substances, and at what risk level?</td><td>How strong has craving been this week?</td><td>How impulsive is this person in general?</td><td>Which mindfulness skills does this person report?</td></tr>
+    <tr><td><b>Construct type</b></td><td>Substance involvement / risk</td><td>State-like craving (past week)</td><td>Trait</td><td>Disposition (trainable)</td></tr>
+    <tr><td><b>Format</b></td><td>Interview, 8 questions × 10 substances</td><td>Self-report, 12 items</td><td>Self-report, 30 items</td><td>Self-report, 39 items</td></tr>
+    <tr><td><b>Time frame</b></td><td>Past 3 months and lifetime</td><td>Last week</td><td>General</td><td>General</td></tr>
+    <tr><td><b>Coding</b></td><td>Weighted 0–8 per question</td><td>1–5</td><td>1–4</td><td>1–5</td></tr>
+    <tr><td><b>Reverse items</b></td><td>None (weighted codes)</td><td>None on the English form (option order)</td><td>11</td><td>19</td></tr>
+    <tr><td><b>Main scores</b></td><td>Score per substance (0–39; tobacco 0–31)</td><td>Thoughts 6–30 · Desire 4–20 (Resistance 2–10)</td><td>Total 30–120 · 3 second-order factors</td><td>5 facets · total 39–195</td></tr>
+    <tr><td><b>Cut-offs</b></td><td>Yes: risk bands linked to intervention</td><td>None</td><td>Conventional bands only (US)</td><td>None</td></tr>
+    <tr><td><b>Role in B-MBRP study</b></td><td>Baseline description and stratification (pre only)</td><td>Primary outcome (DV1)</td><td>Outcome (DV2)</td><td>Outcome / mechanism (DV3)</td></tr>
+    <tr><td><b>Expected sensitivity to a 3-week intervention</b></td><td>Not applicable (not repeated)</td><td>High: designed to track change</td><td>Low to moderate (trait)</td><td>Moderate; may also change in the active control</td></tr>
+    <tr><td><b>Diagnostic?</b></td><td colspan="4" style="text-align:center"><b>No. None of the four is a diagnostic instrument.</b></td></tr>
+  </table>
+  <h3><span class="n">5.1</span>How they fit together in a relapse model</h3>
+  <div class="grid2">
+    <div class="box note"><b class="t">The chain MBRP targets</b><b>Trigger</b> (cue, emotion) → <b>craving</b> (OCDUS) → <b>impulsive action</b> without a pause (BIS-11, Motor/Attentional) → <b>use / lapse</b>. Mindfulness skills (FFMQ: Acting with awareness, Non-reactivity, Non-judging) are expected to weaken the craving → action link and to reduce shame after a lapse.</div>
+    <div class="box clin"><b class="t">Reading a profile together</b>High OCDUS with low BIS Motor suggests strong urges in a person who usually pauses before acting; work on urge surfing. High BIS Motor with moderate OCDUS suggests that even modest urges lead to action; work on SOBER/STOP. Low FFMQ Non-judging suggests shame after lapses; address the abstinence-violation effect. A high-risk ASSIST for sedatives or alcohol flags a second substance that can trigger opioid relapse.</div>
+  </div>
+  <div class="box study"><b class="t">Analysis suggestions that follow from this chapter</b>
+  <ol>
+    <li>Run a separate ANCOVA for each outcome score (OCDUS Thoughts, OCDUS Desire, BIS total, FFMQ total), with its pre-test as covariate. Adjust α for multiple outcomes.</li>
+    <li>As exploratory analyses: BIS Attentional and Motor; FFMQ Acting with awareness and Non-reactivity (the facets your synopsis predicts will change).</li>
+    <li>Report Cronbach's α in your own sample at pre-test for every score. This matters because the Hindi forms are new translations.</li>
+    <li>Use the ASSIST only to describe the sample and for stratification. Do not use it as an outcome.</li>
+  </ol></div>
+</section>
+
+<!-- ============================ INDIA ============================ -->
+<section class="chapter" id="india">
+  <div class="ch-head" style="background:var(--peach)"><div class="num">Chapter 6</div><h2>Limitations and applicability to Indian clinical populations</h2>
+  <p>Practical issues when you use these tools with male, opioid-dependent inpatients at a district-level de-addiction centre in Madhya Pradesh.</p></div>
+  <table>
+    <tr><th>Issue</th><th>Affects</th><th>What to do</th></tr>
+    <tr><td><b>No validated Hindi adult versions found</b> (only BIS-11A Hindi for adolescents, and a Tamil FFMQ)</td><td>BIS-11, FFMQ, OCDUS</td><td>Forward translation by 2 people → reconciliation → back-translation → expert review → cognitive interviews with 5–10 patients → pilot. Keep the response-option order. Report α in your sample.</td></tr>
+    <tr><td><b>Literacy</b> (inclusion: 5th standard)</td><td>All self-reports</td><td>Read every item aloud for everyone, or for nobody, so the mode is the same across participants. Use large-font response cards.</td></tr>
+    <tr><td><b>Negatively worded and reverse items</b></td><td>FFMQ (19), BIS (11)</td><td>Low-literacy respondents often answer negatively worded items inconsistently (acquiescence). Check for patients who pick the same option everywhere. Report α with and without them as a sensitivity check.</td></tr>
+    <tr><td><b>Culturally unfamiliar items</b></td><td>BIS 11 ("squirm at plays or lectures"), 28 ("theater"), 10 ("save regularly"), 13 ("job security"); FFMQ 6 ("shower or bath"), 31 ("art")</td><td>Agree on culturally equivalent wording during translation (e.g., "religious discourse/katha or meeting" for "lecture"; "bathing" for "shower or bath"). Record the changes.</td></tr>
+    <tr><td><b>Ward setting</b></td><td>BIS 16, 21, 25; OCDUS 3, 9</td><td>Inpatients cannot change jobs or homes and have no work. Tell patients to answer about how they usually are (BIS) or about their life on the ward this week (OCDUS 3, 9). Use the same explanation for everyone.</td></tr>
+    <tr><td><b>Local opioid names</b></td><td>OCDUS, ASSIST</td><td>Use one fixed term on the OCDUS (3.5). Use a local drug card for the ASSIST (4.4).</td></tr>
+    <tr><td><b>Social desirability and fear of consequences</b> (family, police, discharge)</td><td>All, especially ASSIST and OCDUS</td><td>Use a blinded RA, ID codes only, and say clearly that answers do not affect treatment or discharge. Your protocol already includes these.</td></tr>
+    <tr><td><b>No Indian norms</b></td><td>All four</td><td>Interpret within your sample and between your groups. Do not apply Western bands to individuals.</td></tr>
+    <tr><td><b>Male-only, single centre</b></td><td>Generalisation</td><td>Already listed in your limitations. Item-level behaviour may differ in women and in outpatients.</td></tr>
+    <tr><td><b>Ceiling on ASSIST opioids</b></td><td>ASSIST</td><td>See 4.9: stratify on another variable.</td></tr>
+  </table>
+  <p>Published Indian studies that have used each scale, with their samples, are collected in the companion file: <a href="Dango_Psych_Indian_Research_BIS_FFMQ_OCDUS_ASSIST.html"><b>Indian research using BIS-11, FFMQ, OCDUS and ASSIST</b></a>.</p>
+</section>
+
+<!-- ============================ REFERENCES ============================ -->
+<section class="chapter" id="refs">
+  <div class="ch-head" style="background:var(--lav)"><div class="num">References</div><h2>References (APA 7)</h2></div>
+  <h4>BIS-11</h4>
+  <ul>
+    <li>Patton, J. H., Stanford, M. S., &amp; Barratt, E. S. (1995). Factor structure of the Barratt Impulsiveness Scale. <em>Journal of Clinical Psychology, 51</em>(6), 768–774. https://doi.org/10.1002/1097-4679(199511)51:6&lt;768::AID-JCLP2270510607&gt;3.0.CO;2-1</li>
+    <li>Stanford, M. S., Mathias, C. W., Dougherty, D. M., Lake, S. L., Anderson, N. E., &amp; Patton, J. H. (2009). Fifty years of the Barratt Impulsiveness Scale: An update and review. <em>Personality and Individual Differences, 47</em>(5), 385–395. https://doi.org/10.1016/j.paid.2009.04.008</li>
+    <li>Reise, S. P., Moore, T. M., Sabb, F. W., Brown, A. K., &amp; London, E. D. (2013). The Barratt Impulsiveness Scale–11: Reassessment of its structure in a community sample. <em>Psychological Assessment, 25</em>(2), 631–642. https://doi.org/10.1037/a0032161</li>
+    <li>Reid, R. C., Cyders, M. A., Moghaddam, J. F., &amp; Fong, T. W. (2014). Psychometric properties of the Barratt Impulsiveness Scale in patients with gambling disorders, hypersexuality, and methamphetamine dependence. <em>Addictive Behaviors, 39</em>(11), 1640–1645.</li>
+    <li>Huang, C. Y., Li, C. S., Fang, S. C., Wu, C. S., &amp; Liao, D. L. (2013). The reliability of the Chinese version of the Barratt Impulsiveness Scale version 11, in abstinent, opioid-dependent participants in Taiwan. <em>Journal of the Chinese Medical Association, 76</em>(5), 289–295.</li>
+    <li>Singh, P., Solanki, R. K., &amp; Bhatnagar, P. S. (2008). BIS-11A-Hindi version: A preliminary study of impulsivity in rural and urban Indian adolescents. <em>Indian Journal of Psychiatry, 50</em>(2), 96–99.</li>
+  </ul>
+  <h4>FFMQ</h4>
+  <ul>
+    <li>Baer, R. A., Smith, G. T., Hopkins, J., Krietemeyer, J., &amp; Toney, L. (2006). Using self-report assessment methods to explore facets of mindfulness. <em>Assessment, 13</em>(1), 27–45. https://doi.org/10.1177/1073191105283504</li>
+    <li>Baer, R. A., Smith, G. T., Lykins, E., Button, D., Krietemeyer, J., Sauer, S., Walsh, E., Duggan, D., &amp; Williams, J. M. G. (2008). Construct validity of the Five Facet Mindfulness Questionnaire in meditating and nonmeditating samples. <em>Assessment, 15</em>(3), 329–342. https://doi.org/10.1177/1073191107313003</li>
+    <li>Bohlmeijer, E., ten Klooster, P. M., Fledderus, M., Veehof, M., &amp; Baer, R. (2011). Psychometric properties of the Five Facet Mindfulness Questionnaire in depressed adults and development of a short form. <em>Assessment, 18</em>(3), 308–320.</li>
+    <li>Gu, J., Strauss, C., Crane, C., Barnhofer, T., Karl, A., Cavanagh, K., &amp; Kuyken, W. (2016). Examining the factor structure of the 39-item and 15-item versions of the Five Facet Mindfulness Questionnaire before and after mindfulness-based cognitive therapy for people with recurrent depression. <em>Psychological Assessment, 28</em>(7), 791–802.</li>
+    <li>Goldberg, S. B., Wielgosz, J., Dahl, C., Schuyler, B., MacCoon, D. S., Rosenkranz, M., Lutz, A., Sebranek, C. A., &amp; Davidson, R. J. (2016). Does the Five Facet Mindfulness Questionnaire measure what we think it does? Construct validity evidence from an active controlled randomized clinical trial. <em>Psychological Assessment, 28</em>(8), 1009–1014.</li>
+    <li>Pelham, W. E., Gonzalez, O., Metcalf, S. A., Whicker, C. L., Scherer, E. A., Witkiewitz, K., Marsch, L. A., &amp; Mackinnon, D. P. (2019). Item response theory analysis of the Five Facet Mindfulness Questionnaire and its short forms. <em>Mindfulness, 10</em>(8), 1615–1628.</li>
+    <li>Eisenlohr-Moul, T. A., Walsh, E. C., Charnigo, R. J., Lynam, D. R., &amp; Baer, R. A. (2012). The "what" and the "how" of dispositional mindfulness: Using interactions among subscales of the Five-Facet Mindfulness Questionnaire to understand its relation to substance use. <em>Assessment, 19</em>(3), 276–286.</li>
+    <li>Bowen, S., &amp; Enkema, M. C. (2014). Relationship between dispositional mindfulness and substance use: Findings from a clinical sample. <em>Addictive Behaviors, 39</em>(3), 532–537.</li>
+    <li>Bowen, S., Chawla, N., Collins, S. E., Witkiewitz, K., Hsu, S., Grow, J., Clifasefi, S., Garner, M., Douglass, A., Larimer, M. E., &amp; Marlatt, A. (2009). Mindfulness-based relapse prevention for substance use disorders: A pilot efficacy trial. <em>Substance Abuse, 30</em>(4), 295–305.</li>
+    <li>Raman, K., Siegert, R. J., Bharatharaj, J., &amp; Krägeloh, C. U. (2024). Validation of a Tamil version of the Five Facet Mindfulness Questionnaire using Rasch analysis. <em>Indian Journal of Psychological Medicine, 46</em>(2), 147–158.</li>
+    <li>Brahmi, M., Soni, D., Ali, A., Sharma, G., &amp; Kumar, J. (2025). Construct validity, dimensionality, and internal consistency of psycho-social questionnaires in Indian young adults: A cross-sectional EFA-PCA-based study. <em>Annals of Neurosciences</em>. https://doi.org/10.1177/09727531251347182</li>
+  </ul>
+  <h4>OCDUS</h4>
+  <ul>
+    <li>Franken, I. H. A., Hendriks, V. M., &amp; van den Brink, W. (2002). Initial validation of two opiate craving questionnaires: The Obsessive Compulsive Drug Use Scale and the Desires for Drug Questionnaire. <em>Addictive Behaviors, 27</em>(5), 675–685. https://doi.org/10.1016/S0306-4603(01)00201-5</li>
+    <li>Anton, R. F., Moak, D. H., &amp; Latham, P. (1995). The Obsessive Compulsive Drinking Scale: A self-rated instrument for the quantification of thoughts about alcohol and drinking behavior. <em>Alcoholism: Clinical and Experimental Research, 19</em>(1), 92–99.</li>
+    <li>Gong, H., Zhang, Y., Ren, Q., Zhou, Z., Zhou, H., Sun, X., Zhang, C., Voon, V., Zhao, M., &amp; Yu, S. (2020). The Chinese version of obsessive compulsive drug use scale: Validation in outpatient methadone maintenance treatment program. <em>BMC Psychiatry, 20</em>(1), 465.</li>
+    <li>Lievaart, M., Erciyes, F., van der Veen, F. M., van de Wetering, B. J., Muris, P., &amp; Franken, I. H. (2015). Validation of the cocaine versions of the Obsessive Compulsive Drug Use Scale and the Desires for Drug Questionnaire. <em>American Journal of Drug and Alcohol Abuse, 41</em>(4), 358–365.</li>
+    <li>Dekker, N., Koeter, M., van den Brink, W., &amp; GROUP Investigators. (2012). Craving for cannabis in patients with psychotic disorder, their non-affected siblings and healthy controls: Psychometric analysis of the Obsessive Compulsive Drug Use Scale. <em>International Journal of Methods in Psychiatric Research, 21</em>(4), 286–300.</li>
+    <li>Hassani-Abharian, P., Mokri, A., Ganjgahi, H., Oghabian, M. A., &amp; Ekhtiari, H. (2016). Validation for Persian versions of "Desire for Drug Questionnaire" and "Obsessive Compulsive Drug Use Scale" in heroin dependents. <em>Archives of Iranian Medicine, 19</em>(9), 659–665.</li>
+    <li>Yang, C., Wei, W., Vrana, K. E., et al. (2016). Validation of the Obsessive Compulsive Drug Use Scale (OCDUS) among male heroin addicts in China. <em>International Journal of Mental Health and Addiction</em>. https://doi.org/10.1007/s11469-016-9635-9</li>
+  </ul>
+  <h4>WHO ASSIST</h4>
+  <ul>
+    <li>WHO ASSIST Working Group. (2002). The Alcohol, Smoking and Substance Involvement Screening Test (ASSIST): Development, reliability and feasibility. <em>Addiction, 97</em>(9), 1183–1194.</li>
+    <li>Humeniuk, R., Ali, R., Babor, T. F., Farrell, M., Formigoni, M. L., Jittiwutikarn, J., de Lacerda, R. B., Ling, W., Marsden, J., Monteiro, M., Nhiwatiwa, S., Pal, H., Poznyak, V., &amp; Simon, S. (2008). Validation of the Alcohol, Smoking and Substance Involvement Screening Test (ASSIST). <em>Addiction, 103</em>(6), 1039–1047. https://doi.org/10.1111/j.1360-0443.2007.02114.x</li>
+    <li>Humeniuk, R., Henry-Edwards, S., Ali, R., Poznyak, V., &amp; Monteiro, M. (2010). <em>The Alcohol, Smoking and Substance Involvement Screening Test (ASSIST): Manual for use in primary care</em>. World Health Organization.</li>
+  </ul>
+</section>
+
+<!-- ============================ AUDIT ============================ -->
+<section class="chapter" id="audit">
+  <div class="ch-head" style="background:var(--mint)"><div class="num">Audit log</div><h2>What was checked before release</h2></div>
+  <table>
+    <tr><th>Check</th><th>Method</th><th>Result</th></tr>
+    <tr><td>BIS-11 item allocation</td><td>Every item 1–30 appears exactly once in the second-order factors and once in the first-order factors. The first-order pairs combine exactly into the second-order factors.</td><td>Passed (automated)</td></tr>
+    <tr><td>BIS-11 reverse key</td><td>Repository form, ISRI list and Millisecond manual compared</td><td>All three agree: 1, 7, 8, 9, 10, 12, 13, 15, 20, 29, 30</td></tr>
+    <tr><td>FFMQ item allocation</td><td>Every item 1–39 appears exactly once across the five facets</td><td>Passed (automated)</td></tr>
+    <tr><td>FFMQ reverse key</td><td>Repository form vs a second published scoring page</td><td>Same 19 items</td></tr>
+    <tr><td>OCDUS allocation</td><td>Items 1–12 each appear once. Mapping to Franken's 13-item table checked item by item.</td><td>Passed</td></tr>
+    <tr><td>OCDUS coding direction</td><td>All 12 items' option order read on the repository form</td><td>Option 1 is the least craving on every item</td></tr>
+    <tr><td>ASSIST codes and cut-offs</td><td>Read from the WHO v3.0 form. Maximums recalculated (39; tobacco 31).</td><td>Passed</td></tr>
+    <tr><td>Worked examples</td><td>Computed independently in Python, then checked against the JavaScript calculators run in Node.js</td><td>Identical results (see the delivery note)</td></tr>
+    <tr><td>Psychometric coefficients</td><td>Read from the full text of Franken (2002), Baer (2006), WHO (2002), Humeniuk (2008) and Gong (2020). Patton (1995) from its abstract and secondary sources.</td><td>Stanford (2009) test–retest and cut-off bands are labelled as secondary citations</td></tr>
+  </table>
+  <div class="box verify"><b class="t">Still to verify before your thesis</b>
+  <ol>
+    <li>Stanford et al. (2009): the 1-month test–retest of .83 and the 72/52 bands. Check them in the full paper.</li>
+    <li>Whether WHO or NDDTC distributes an official Hindi ASSIST v3.0. If so, cite it.</li>
+    <li>Permission from the authors (Stanford for the BIS-11, Baer for the FFMQ, Franken for the OCDUS) to translate and use the scales.</li>
+  </ol></div>
+</section>
+</div><!-- /wrap -->
+<footer>
+  <b>Dango_Psych by Tejas Dangodra</b> · Clinical Assessment Handbook: BIS-11 · FFMQ-39 · OCDUS · WHO ASSIST v3.0<br>
+  Prepared for clinical psychology training and research. Instrument copyrights remain with their authors and publishers (BIS-11: Patton, Stanford &amp; Barratt; FFMQ: Baer et al.; OCDUS: Franken et al.; ASSIST: World Health Organization). Item text is included for non-commercial training and research use. Calculators run entirely in your browser; no data is stored or sent.<br>
+  © <span id="yr"></span> Tejas Dangodra.
+</footer>
+</main>
+</div>
+<a class="toTop" href="#top" title="Back to top" style="font-size:.72rem">TOP</a>
+<script>
+/* Dango_Psych scoring engine: verified keys (see Audit log). Pure functions are exported for testing. */
+var KEYS = {
+  bis: {
+    rev: [1,7,8,9,10,12,13,15,20,29,30],
+    second: {"Attentional":[5,6,9,11,20,24,26,28],"Motor":[2,3,4,16,17,19,21,22,23,25,30],"Non-planning":[1,7,8,10,12,13,14,15,18,27,29]},
+    first: {"Attention":[5,9,11,20,28],"Cognitive instability":[6,24,26],"Motor (1st order)":[2,3,4,17,19,22,25],"Perseverance":[16,21,23,30],"Self-control":[1,7,8,12,13,14],"Cognitive complexity":[10,15,18,27,29]}
+  },
+  ffmq: {
+    rev: [3,5,8,10,12,13,14,16,17,18,22,23,25,28,30,34,35,38,39],
+    facets: {"Observing":[1,6,11,15,20,26,31,36],"Describing":[2,7,12,16,22,27,32,37],"Acting with awareness":[5,8,13,18,23,28,34,38],"Non-judging":[3,10,14,17,25,30,35,39],"Non-reactivity":[4,9,19,21,24,29,33]}
+  },
+  ocdus: {
+    subs: {"Heroin thoughts & interference":[1,2,3,4,6,9],"Desire & control":[7,8,11,12],"Resistance (descriptive only)":[5,10]}
+  },
+  assist: {
+    subs: ["a. Tobacco","b. Alcohol","c. Cannabis","d. Cocaine","e. Amphetamine-type stimulants","f. Inhalants","g. Sedatives / sleeping pills","h. Hallucinogens","i. Opioids","j. Other"],
+    codes: {Q2:[0,2,3,4,6],Q3:[0,3,4,5,6],Q4:[0,4,5,6,7],Q5:[0,5,6,7,8]},
+    freqLabels: ["Never","Once or twice","Monthly","Weekly","Daily/almost daily"],
+    q67: [["No, never",0],["Yes, in the past 3 months",6],["Yes, but not in the past 3 months",3]]
+  }
+};
+function sumItems(scored, items){ var s=0; for (var i=0;i<items.length;i++){ s+=scored[items[i]]; } return s; }
+function scoreBIS(raw){ // raw: {1..30: 1-4}
+  var sc={}; for (var i=1;i<=30;i++){ sc[i] = KEYS.bis.rev.indexOf(i)>=0 ? 5-raw[i] : raw[i]; }
+  var out={scored:sc, second:{}, first:{}, total:0};
+  for (var k in KEYS.bis.second) out.second[k]=sumItems(sc,KEYS.bis.second[k]);
+  for (var k2 in KEYS.bis.first) out.first[k2]=sumItems(sc,KEYS.bis.first[k2]);
+  for (var j=1;j<=30;j++) out.total+=sc[j];
+  return out;
+}
+function scoreFFMQ(raw){ // raw: {1..39: 1-5}
+  var sc={}; for (var i=1;i<=39;i++){ sc[i] = KEYS.ffmq.rev.indexOf(i)>=0 ? 6-raw[i] : raw[i]; }
+  var out={scored:sc, facets:{}, total:0};
+  for (var k in KEYS.ffmq.facets) out.facets[k]=sumItems(sc,KEYS.ffmq.facets[k]);
+  for (var j=1;j<=39;j++) out.total+=sc[j];
+  return out;
+}
+function scoreOCDUS(raw){ // raw: {1..12: 1-5}
+  var out={subs:{}, composite:0};
+  for (var k in KEYS.ocdus.subs) out.subs[k]=sumItems(raw,KEYS.ocdus.subs[k]);
+  for (var j=1;j<=12;j++) out.composite+=raw[j];
+  return out;
+}
+function assistRisk(subIndex, score){
+  if (subIndex===1) return score<=10 ? "Low" : (score<=26 ? "Moderate" : "High");
+  return score<=3 ? "Low" : (score<=26 ? "Moderate" : "High");
+}
+function scoreASSISTSub(subIndex, r){ // r: {Q1:bool, Q2..Q7: weighted codes (already v3.0 values)}
+  if (!r.Q1) return null;
+  var used3m = r.Q2 > 0;
+  var s = r.Q2 + (used3m ? r.Q3 + r.Q4 + (subIndex===0 ? 0 : r.Q5) : 0) + r.Q6 + r.Q7;
+  return {score:s, risk:assistRisk(subIndex,s)};
+}
+if (typeof module !== "undefined" && typeof window === "undefined") module.exports = {KEYS:KEYS, scoreBIS:scoreBIS, scoreFFMQ:scoreFFMQ, scoreOCDUS:scoreOCDUS, scoreASSISTSub:scoreASSISTSub, assistRisk:assistRisk};
+
+/* UI layer for the Dango_Psych calculators. Item text from the instrument forms. */
+var BIS_ITEMS = ["I plan tasks carefully.","I do things without thinking.","I make-up my mind quickly.","I am happy-go-lucky.","I don't \u201cpay attention.\u201d","I have \u201cracing\u201d thoughts.","I plan trips well ahead of time.","I am self controlled.","I concentrate easily.","I save regularly.","I \u201csquirm\u201d at plays or lectures.","I am a careful thinker.","I plan for job security.","I say things without thinking.","I like to think about complex problems.","I change jobs.","I act \u201con impulse.\u201d","I get easily bored when solving thought problems.","I act on the spur of the moment.","I am a steady thinker.","I change residences.","I buy things on impulse.","I can only think about one thing at a time.","I change hobbies.","I spend or charge more than I earn.","I often have extraneous thoughts when thinking.","I am more interested in the present than the future.","I am restless at the theater or lectures.","I like puzzles.","I am future oriented."];
+var BIS_OPTS = ["Rarely/Never","Occasionally","Often","Almost always"];
+var FFMQ_ITEMS = ["When I'm walking, I deliberately notice the sensations of my body moving.","I'm good at finding words to describe my feelings.","I criticize myself for having irrational or inappropriate emotions.","I perceive my feelings and emotions without having to react to them.","When I do things, my mind wanders off and I'm easily distracted.","When I take a shower or bath, I stay alert to the sensations of water on my body.","I can easily put my beliefs, opinions, and expectations into words.","I don't pay attention to what I'm doing because I'm daydreaming, worrying, or otherwise distracted.","I watch my feelings without getting lost in them.","I tell myself I shouldn't be feeling the way I'm feeling.","I notice how foods and drinks affect my thoughts, bodily sensations, and emotions.","It's hard for me to find the words to describe what I'm thinking.","I am easily distracted.","I believe some of my thoughts are abnormal or bad and I shouldn't think that way.","I pay attention to sensations, such as the wind in my hair or sun on my face.","I have trouble thinking of the right words to express how I feel about things.","I make judgments about whether my thoughts are good or bad.","I find it difficult to stay focused on what's happening in the present.","When I have distressing thoughts or images, I \u201cstep back\u201d and am aware of the thought or image without getting taken over by it.","I pay attention to sounds, such as clocks ticking, birds chirping, or cars passing.","In difficult situations, I can pause without immediately reacting.","When I have a sensation in my body, it's difficult for me to describe it because I can't find the right words.","It seems I am \u201crunning on automatic\u201d without much awareness of what I'm doing.","When I have distressing thoughts or images, I feel calm soon after.","I tell myself that I shouldn't be thinking the way I'm thinking.","I notice the smells and aromas of things.","Even when I'm feeling terribly upset, I can find a way to put it into words.","I rush through activities without being really attentive to them.","When I have distressing thoughts or images, I am able just to notice them without reacting.","I think some of my emotions are bad or inappropriate and I shouldn't feel them.","I notice visual elements in art or nature, such as colors, shapes, textures, or patterns of light and shadow.","My natural tendency is to put my experiences into words.","When I have distressing thoughts or images, I just notice them and let them go.","I do jobs or tasks automatically without being aware of what I'm doing.","When I have distressing thoughts or images, I judge myself as good or bad depending what the thought or image is about.","I pay attention to how my emotions affect my thoughts and behavior.","I can usually describe how I feel at the moment in considerable detail.","I find myself doing things without paying attention.","I disapprove of myself when I have irrational ideas."];
+var FFMQ_OPTS = ["Never/very rarely","Rarely","Sometimes","Often","Very often/always"];
+var FFMQ_FACET_OF = {}; (function(){ for (var f in KEYS.ffmq.facets) KEYS.ffmq.facets[f].forEach(function(i){ FFMQ_FACET_OF[i]=f; }); })();
+var OCDUS_ITEMS = [
+ ["How much of your time, when you are not using, is occupied by ideas, thoughts, impulses, or images related to heroin use?",["None","Less than 1 hour a day","1-3 hours a day","4-8 hours a day","Greater than 8 hours a day"]],
+ ["How frequently do these thoughts related to heroin occur?",["Never \u2013 I don't have those thoughts","Rarely \u2013 no more than 8 times a day","Sometimes \u2013 more than 8 times a day but most hours of the day are free of those thoughts","Mostly \u2013 more than 8 times a day and during most hours of the day","Always \u2013 too numerous to count; an hour rarely passes without several such thoughts"]],
+ ["How much do these thoughts related to heroin interfere with your social or work functioning?",["Not at all \u2013 never interfere, I can function normally","A little bit \u2013 slightly interfere, overall performance not impaired","Somewhat \u2013 definitely interfere, but I can still manage","Much \u2013 cause substantial impairment","Very much \u2013 interfere completely"]],
+ ["How much distress or disturbance do these thoughts related to heroin cause?",["Not at all \u2013 none","A little bit \u2013 mild, infrequent and not too disturbing","Somewhat \u2013 moderate, frequent and disturbing, but still manageable","Much \u2013 severe, very frequent and very disturbing","Very much \u2013 extreme, nearly constant, and disabling distress"]],
+ ["How much of an effort do you make to resist these thoughts related to heroin or try to disregard or turn your attention away from these thoughts? (effort, not success)",["Very much \u2013 thoughts so minimal I don't need to resist; if I have them I always resist","Much \u2013 I try to resist most of the time","Some \u2013 I make some effort to resist","A little bit \u2013 I give in to all such thoughts without attempting to control them, but with some reluctance","Not at all \u2013 I completely and willingly give in to all such thoughts"]],
+ ["How successful are you in stopping or diverting these thoughts related to heroin?",["Always \u2013 completely successful","Mostly \u2013 usually able, with some effort and concentration","Sometimes \u2013 sometimes able","Rarely \u2013 rarely successful; can only divert with difficulty","Never \u2013 rarely able to divert such thoughts even momentarily"]],
+ ["If you don't use, how often do you feel the urge or drive to use heroin?",["Never","Less than 1 hour a day","1-3 hours a day","4-8 hours a day","Greater than 8 hours a day"]],
+ ["If you don't use, how much time of the day do you feel the urge or drive to use heroin?",["Never \u2013 I don't have those urges or drives","Rarely \u2013 no more than 8 times a day","Sometimes \u2013 more than 8 times a day but most hours of the day are free of those urges","Mostly \u2013 more than 8 times a day and during most hours of the day","Always \u2013 too numerous to count; an hour rarely passes without several such urges"]],
+ ["How much does the urge to use heroin interfere with your social life or occupational activities?",["Not at all \u2013 never interfere, I can function normally","A little bit \u2013 slightly interfere, overall performance not impaired","Somewhat \u2013 definitely interfere, but I can still manage","Much \u2013 cause substantial impairment","Very much \u2013 interfere completely"]],
+ ["How much of an effort do you make to resist the use of heroin?",["Very much \u2013 use so minimal I don't need to resist; if I use, I always try to resist","Much \u2013 I try to resist most of the time","Some \u2013 I make some effort to resist","A little bit \u2013 I give in to almost all heroin use without attempting to control it, but with some reluctance","Not at all \u2013 I completely and willingly give in to all heroin use"]],
+ ["How strong was the drive to use heroin in the past week?",["Not at all \u2013 no drive","A little bit \u2013 some pressure to use","Strong \u2013 strong pressure to use","Very strong \u2013 very strong drive to use","Overpowering \u2013 completely involuntary and overpowering"]],
+ ["How much control do you have over your heroin use?",["Very much \u2013 I have complete control","Much \u2013 usually able to exercise voluntary control","Some \u2013 I can control it only with difficulty","A little bit \u2013 I must use and can only delay with difficulty","Not at all \u2013 rarely able to delay use even momentarily"]]
+];
+var EX = {
+  bis: [2,3,3,3,2,3,1,2,2,1, 3,2,2,3,2,2,3,3,3,2, 2,3,2,2,3,3,3,2,2,1],
+  ffmq: [2,3,4,2,4,3,3,4,2,4, 2,3,4,4,3,3,4,4,2,3, 2,3,4,2,4,3,2,4,2,4, 2,3,2,4,4,2,3,4,4],
+  ocdusPre: [3,4,3,3,4,4,3,4,3,4,4,4],
+  ocdusPost: [2,2,2,2,2,2,2,2,2,2,2,2]
+};
+
+function buildLikert(containerId, prefix, items, opts, revList, tagFn){
+  var c=document.getElementById(containerId); var h="";
+  items.forEach(function(t,idx){ var n=idx+1; var rv=revList.indexOf(n)>=0;
+    h+='<div class="it" id="'+prefix+'-row-'+n+'"><b>'+n+'</b><div class="q">'+t+(rv?' <span class="pill rv">R</span>':'')+(tagFn?' <span class="pill" style="background:#eef">'+tagFn(n)+'</span>':'')+'</div><div class="opts">';
+    opts.forEach(function(o,v){ h+='<label title="'+o+'"><input type="radio" name="'+prefix+n+'" value="'+(v+1)+'"><span>'+(v+1)+' '+o+'</span></label>'; });
+    h+='</div></div>'; });
+  c.innerHTML=h;
+}
+function readLikert(prefix, n){ var raw={}, miss=[];
+  for (var i=1;i<=n;i++){ var el=document.querySelector('input[name="'+prefix+i+'"]:checked'); var row=document.getElementById(prefix+'-row-'+i);
+    if(el){ raw[i]=parseInt(el.value,10); if(row) row.classList.remove('miss'); } else { miss.push(i); if(row) row.classList.add('miss'); } }
+  return {raw:raw, miss:miss};
+}
+function setLikert(prefix, arr){ arr.forEach(function(v,idx){ var el=document.querySelector('input[name="'+prefix+(idx+1)+'"][value="'+v+'"]'); if(el) el.checked=true; }); }
+function missingMsg(miss){ return '<div class="box warn" style="margin:0"><b class="t">Incomplete</b>'+miss.length+' item(s) unanswered: '+miss.join(', ')+'. Scores are not computed when items are missing (see the missing-data note in this chapter).</div>'; }
+function show(id, html){ var r=document.getElementById(id); r.innerHTML=html; r.classList.add('show'); }
+function rowsTable(rows){ return '<table>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return (i===0?'<td><b>':'<td>')+c+(i===0?'</b></td>':'</td>');}).join('')+'</tr>';}).join('')+'</table>'; }
+
+function calcBIS(){ var d=readLikert('bis',30); if(d.miss.length) return show('bis-result',missingMsg(d.miss));
+  var r=scoreBIS(d.raw); var rng={"Attentional":"8\u201332","Motor":"11\u201344","Non-planning":"11\u201344"}; var r1={"Attention":"5\u201320","Cognitive instability":"3\u201312","Motor (1st order)":"7\u201328","Perseverance":"4\u201316","Self-control":"6\u201324","Cognitive complexity":"5\u201320"};
+  var rows=[["Score","Value","Range"]]; for (var k in r.second) rows.push([k+" impulsiveness", r.second[k], rng[k]]); rows.push(["TOTAL", r.total, "30\u2013120"]);
+  var rows1=[["First-order factor","Value","Range"]]; for (var k2 in r.first) rows1.push([k2, r.first[k2], r1[k2]]);
+  show('bis-result','<h4 style="margin-top:0">BIS-11 results</h4>'+rowsTable(rows)+rowsTable(rows1)+'<p style="font-size:.85rem">Scored item values (after reversal): '+Object.keys(r.scored).map(function(i){return i+':'+r.scored[i];}).join(' ')+'</p><div class="box note" style="margin:6px 0 0"><b class="t">Interpretation</b>Dimensional trait score. Higher = more self-reported impulsiveness. No validated diagnostic cut-off; interpret relative to your sample and between groups.</div>');
+}
+function loadBISExample(){ setLikert('bis',EX.bis); calcBIS(); }
+function calcFFMQ(){ var d=readLikert('ffmq',39); if(d.miss.length) return show('ffmq-result',missingMsg(d.miss));
+  var r=scoreFFMQ(d.raw); var rows=[["Facet","Sum","Mean per item","Range"]];
+  for (var k in r.facets){ var n=KEYS.ffmq.facets[k].length; rows.push([k, r.facets[k], (r.facets[k]/n).toFixed(2), n+"\u2013"+(5*n)]); }
+  rows.push(["TOTAL", r.total, (r.total/39).toFixed(2), "39\u2013195"]);
+  rows.push(["Total without Observing (sensitivity)", r.total-r.facets["Observing"], ((r.total-r.facets["Observing"])/31).toFixed(2), "31\u2013155"]);
+  show('ffmq-result','<h4 style="margin-top:0">FFMQ-39 results</h4>'+rowsTable(rows)+'<div class="box note" style="margin:6px 0 0"><b class="t">Interpretation</b>No clinical cut-offs. Interpret the facet profile; treat Observing separately in non-meditators.</div>');
+}
+function loadFFMQExample(){ setLikert('ffmq',EX.ffmq); calcFFMQ(); }
+function buildOCDUS(){ var c=document.getElementById('ocdus-items'); var h='';
+  OCDUS_ITEMS.forEach(function(it,idx){ var n=idx+1; h+='<div class="ocd-it" id="ocdus-row-'+n+'"><b>'+n+'.</b> '+it[0]+'<br><select id="ocdus-s'+n+'"><option value="">\u2014 select \u2014</option>';
+    it[1].forEach(function(o,v){ h+='<option value="'+(v+1)+'">'+(v+1)+' = '+o+'</option>'; }); h+='</select></div>'; });
+  c.innerHTML=h; }
+function calcOCDUS(){ var raw={}, miss=[]; for (var i=1;i<=12;i++){ var v=document.getElementById('ocdus-s'+i).value; var row=document.getElementById('ocdus-row-'+i);
+    if(v){raw[i]=parseInt(v,10); row.classList.remove('miss'); row.style.outline='';} else {miss.push(i); row.style.outline='2px solid #f3b6c6';} }
+  if(miss.length) return show('ocdus-result',missingMsg(miss));
+  var r=scoreOCDUS(raw); var rng={"Heroin thoughts & interference":"6\u201330","Desire & control":"4\u201320","Resistance (descriptive only)":"2\u201310"};
+  var rows=[["Subscale","Score","Range"]]; for (var k in r.subs) rows.push([k, r.subs[k], rng[k]]); rows.push(["12-item composite (unofficial)", r.composite, "12\u201360"]);
+  show('ocdus-result','<h4 style="margin-top:0">OCDUS results</h4>'+rowsTable(rows)+'<div class="box note" style="margin:6px 0 0"><b class="t">Interpretation</b>Craving in the last week. No published cut-offs or norms. Franken et al. (2002) recommend the subscales; Resistance has low reliability (\u03b1 = .41).</div>');
+}
+function loadOCDUSExample(which){ var arr = which==='post'?EX.ocdusPost:EX.ocdusPre; arr.forEach(function(v,i){ document.getElementById('ocdus-s'+(i+1)).value=String(v); }); calcOCDUS(); }
+
+function buildASSIST(){ var t=document.getElementById('assist-table'); var A=KEYS.assist;
+  var h='<tr><th>Substance</th><th>Q1 ever used</th><th>Q2 freq. past 3 m</th><th>Q3 urge</th><th>Q4 problems</th><th>Q5 failed duties</th><th>Q6 concern by others</th><th>Q7 failed to cut down</th><th>SSI</th><th>Risk</th></tr>';
+  A.subs.forEach(function(s,si){ h+='<tr><td><b>'+s+'</b></td><td><input type="checkbox" id="as-'+si+'-Q1" onchange="assistGate('+si+')"></td>';
+    ['Q2','Q3','Q4','Q5'].forEach(function(q){ h+='<td><select id="as-'+si+'-'+q+'" disabled onchange="assistGate('+si+')">';
+      A.codes[q].forEach(function(code,ci){ h+='<option value="'+code+'">'+A.freqLabels[ci]+' ('+code+')</option>'; }); h+='</select></td>'; });
+    ['Q6','Q7'].forEach(function(q){ h+='<td><select id="as-'+si+'-'+q+'" disabled>'; A.q67.forEach(function(o){ h+='<option value="'+o[1]+'">'+o[0]+' ('+o[1]+')</option>'; }); h+='</select></td>'; });
+    h+='<td id="as-'+si+'-ssi">\u2014</td><td id="as-'+si+'-risk">\u2014</td></tr>'; });
+  t.innerHTML=h; }
+function assistGate(si){ var ever=document.getElementById('as-'+si+'-Q1').checked; var q2=document.getElementById('as-'+si+'-Q2');
+  q2.disabled=!ever; document.getElementById('as-'+si+'-Q6').disabled=!ever; document.getElementById('as-'+si+'-Q7').disabled=!ever;
+  if(!ever){ ['Q2','Q3','Q4','Q5','Q6','Q7'].forEach(function(q){ var e=document.getElementById('as-'+si+'-'+q); e.value='0'; e.disabled=true; }); return; }
+  var used=parseInt(q2.value,10)>0;
+  ['Q3','Q4','Q5'].forEach(function(q){ var e=document.getElementById('as-'+si+'-'+q); var dis=!used || (q==='Q5' && si===0); e.disabled=dis; if(dis) e.value='0'; });
+}
+function calcASSIST(){ var A=KEYS.assist, out=[], any=false;
+  A.subs.forEach(function(s,si){ var r={Q1:document.getElementById('as-'+si+'-Q1').checked};
+    ['Q2','Q3','Q4','Q5','Q6','Q7'].forEach(function(q){ r[q]=parseInt(document.getElementById('as-'+si+'-'+q).value,10)||0; });
+    var res=scoreASSISTSub(si,r); var cs=document.getElementById('as-'+si+'-ssi'), cr=document.getElementById('as-'+si+'-risk');
+    if(!res){ cs.textContent='\u2014'; cr.textContent='not used'; return; } any=true;
+    var cls=res.risk==='Low'?'lvl-low':(res.risk==='Moderate'?'lvl-mod':'lvl-high');
+    cs.innerHTML='<b>'+res.score+'</b>'; cr.innerHTML='<span class="pill '+cls+'">'+res.risk+'</span>';
+    var act=res.risk==='Low'?'No intervention':(res.risk==='Moderate'?'Brief intervention':'Further assessment and more intensive treatment');
+    out.push([s, res.score, '<span class="pill '+cls+'">'+res.risk+'</span>', act]); });
+  var q8=document.getElementById('assist-q8').value, q8p=document.getElementById('assist-q8p').value, inj='Not answered';
+  if(q8==='0') inj='Never injected'; else if(q8==='1') inj='Injected, but not in the past 3 months'; else if(q8==='2') inj = q8p==='high' ? 'Injected in past 3 months, more than weekly or 3+ days in a row \u2192 further assessment and more intensive treatment' : (q8p==='low' ? 'Injected in past 3 months, weekly or less / fewer than 3 days in a row \u2192 brief intervention + injecting-risks card' : 'Injected in past 3 months: ask about the pattern');
+  if(!any) return show('assist-result','<div class="box warn" style="margin:0"><b class="t">No substances</b>Q1 is "No" for all classes. Probe: "Not even when you were in school?" If still no, stop the interview.</div>');
+  show('assist-result','<h4 style="margin-top:0">ASSIST v3.0 results</h4>'+rowsTable([["Substance","SSI","Risk","Intervention (WHO)"]].concat(out))+'<p><b>Q8 injecting:</b> '+inj+' (not added to any score)</p><div class="box warn" style="margin:6px 0 0"><b class="t">Not a diagnosis</b>Risk levels guide the level of intervention only. Alcohol uses 0\u201310 / 11\u201326 / 27+; all other substances 0\u20133 / 4\u201326 / 27+.</div>');
+}
+function resetASSIST(){ KEYS.assist.subs.forEach(function(s,si){ document.getElementById('as-'+si+'-Q1').checked=false; assistGate(si); document.getElementById('as-'+si+'-ssi').textContent='\u2014'; document.getElementById('as-'+si+'-risk').textContent='\u2014'; });
+  document.getElementById('assist-q8').value=''; document.getElementById('assist-q8p').value=''; document.getElementById('assist-result').classList.remove('show'); }
+function loadASSISTExample(){ resetASSIST();
+  var ex={0:{Q2:6,Q3:6,Q4:0,Q6:6,Q7:6},1:{Q2:3,Q3:3,Q4:4,Q5:0,Q6:3,Q7:0},2:{Q2:0,Q6:3,Q7:0},8:{Q2:6,Q3:6,Q4:7,Q5:7,Q6:6,Q7:6}};
+  Object.keys(ex).forEach(function(k){ var si=parseInt(k,10); document.getElementById('as-'+si+'-Q1').checked=true; assistGate(si);
+    document.getElementById('as-'+si+'-Q2').value=String(ex[k].Q2); assistGate(si);
+    ['Q3','Q4','Q5','Q6','Q7'].forEach(function(q){ if(ex[k][q]!==undefined){ var e=document.getElementById('as-'+si+'-'+q); if(!e.disabled) e.value=String(ex[k][q]); } }); });
+  document.getElementById('assist-q8').value='2'; document.getElementById('assist-q8p').value='high'; calcASSIST(); }
+
+function resetCalc(which){ document.querySelectorAll('#'+which+'-calc input[type=radio]').forEach(function(e){e.checked=false;});
+  document.querySelectorAll('#'+which+'-calc select').forEach(function(e){e.value='';});
+  document.querySelectorAll('#'+which+'-calc .miss').forEach(function(e){e.classList.remove('miss');});
+  document.querySelectorAll('#'+which+'-calc .ocd-it').forEach(function(e){e.style.outline='';});
+  document.getElementById(which+'-result').classList.remove('show'); }
+function buildWSTable(id, n, rev, perRow){ var t=document.getElementById(id); var h='';
+  for (var start=1; start<=n; start+=perRow){ var end=Math.min(n,start+perRow-1); var r1='<tr><th>Item</th>', r2='<tr><th>C</th>', r3='<tr><th>S</th>';
+    for (var i=start;i<=end;i++){ var isR=rev.indexOf(i)>=0, st=isR?' style="background:#fbe3ea"':''; r1+='<td'+st+'><b>'+i+(isR?'R':'')+'</b></td>'; r2+='<td'+st+'></td>'; r3+='<td'+st+'></td>'; }
+    h+=r1+'</tr>'+r2+'</tr>'+r3+'</tr>'; }
+  t.innerHTML=h; }
+function printSection(id){ var el=document.getElementById(id); el.classList.add('print-target'); document.body.classList.add('printing');
+  window.print(); setTimeout(function(){ el.classList.remove('print-target'); document.body.classList.remove('printing'); }, 500); }
+document.addEventListener('DOMContentLoaded', function(){
+  buildLikert('bis-items','bis',BIS_ITEMS,BIS_OPTS,KEYS.bis.rev,null);
+  buildLikert('ffmq-items','ffmq',FFMQ_ITEMS,FFMQ_OPTS,KEYS.ffmq.rev,function(n){ return FFMQ_FACET_OF[n]; });
+  buildOCDUS(); buildASSIST(); KEYS.assist.subs.forEach(function(s,si){ assistGate(si); });
+  buildWSTable('bis-ws-table',30,KEYS.bis.rev,15); buildWSTable('ffmq-ws-table',39,KEYS.ffmq.rev,13);
+  var y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+});
+
+</script>
+</body>
+</html>
